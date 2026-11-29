@@ -9,7 +9,7 @@ import de.vocabscan.ui.components.TransferOptionsSheet
 
 @Composable
 fun DeckImportSheet(isFlashcards: Boolean, busy: Boolean, onDismiss: () -> Unit,
-    onScan: () -> Unit, onPhoto: () -> Unit, onImportText: () -> Unit) {
+    onScan: () -> Unit, onPhoto: () -> Unit, onImportText: () -> Unit, onImportJson: () -> Unit = {}) {
     TransferOptionsSheet("Importieren", buildList {
         if (!isFlashcards) {
             add(TransferOption("Arbeitsblatt scannen", Icons.Outlined.DocumentScanner,
@@ -17,6 +17,9 @@ fun DeckImportSheet(isFlashcards: Boolean, busy: Boolean, onDismiss: () -> Unit,
             add(TransferOption("Bilder importieren", Icons.Outlined.PhotoLibrary,
                 enabled = !busy, onClick = onPhoto))
         }
+        add(TransferOption("KI-Prompt / JSON", Icons.Outlined.AutoAwesome,
+            description = "Prompt kopieren oder fertiges JSON importieren",
+            enabled = !busy, onClick = onImportJson))
         add(TransferOption("Text oder CSV importieren", Icons.Outlined.Description,
             enabled = !busy, onClick = onImportText))
     }, onDismiss)

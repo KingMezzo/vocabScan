@@ -23,12 +23,12 @@ class TransferOptionsTest {
                 scanPages = emptyList(), scanFile = { Uri.EMPTY }, onEdit = {}, onFavorite = {},
                 onShareQr = { calls += "qr" }, onShareCsv = { calls += "csv" },
                 onScan = { calls += "scan" }, onPhoto = { calls += "photo" },
-                onImportText = { calls += "text" }, onStudy = {}, onPractice = {}, onPracticeAll = {},
+                onImportJson = { calls += "json" }, onImportText = { calls += "text" }, onStudy = {}, onPractice = {}, onPracticeAll = {},
                 onStudyScan = {}, onTransfer = { _, _, _ -> })
         } }
         compose.onNodeWithText("Arbeitsblatt scannen").assertDoesNotExist()
         compose.onNodeWithText("Bilder importieren").assertDoesNotExist()
-        listOf("Arbeitsblatt scannen", "Bilder importieren", "Text oder CSV importieren").forEach { method ->
+        listOf("Arbeitsblatt scannen", "Bilder importieren", "Text oder CSV importieren", "KI-Prompt / JSON").forEach { method ->
             compose.onNodeWithText("Importieren").performClick()
             compose.onNodeWithText(method).performClick()
             compose.onNodeWithText(method).assertDoesNotExist()
@@ -41,20 +41,20 @@ class TransferOptionsTest {
         }
         compose.onNodeWithText("Liste exportieren").performClick()
         compose.onNodeWithText("QR-Code").assertIsEnabled().performClick()
-        compose.runOnIdle { assertEquals(listOf("scan", "photo", "text", "csv", "qr"), calls) }
+        compose.runOnIdle { assertEquals(listOf("scan", "photo", "text", "json", "csv", "qr"), calls) }
     }
 
     @Test fun libraryImportSelectionKeepsAllCallbacks() {
         val calls = mutableListOf<String>()
         compose.setContent { VocabTheme(ThemeMode.LIGHT) {
-            LibraryAddSheet({}, {}, {}, { calls += "qr" }, { calls += "csv" }, { calls += "restore" })
+            LibraryAddSheet({}, {}, {}, { calls += "qr" }, { calls += "csv" }, { calls += "restore" }, onJson = { calls += "json" })
         } }
         compose.onNodeWithText("QR-Code").assertDoesNotExist()
         compose.onNodeWithText("Importieren").performClick()
-        listOf("QR-Code", "CSV-Datei", "Sicherung wiederherstellen").forEach { method ->
+        listOf("QR-Code", "CSV-Datei", "Sicherung wiederherstellen", "KI-Prompt / JSON").forEach { method ->
             compose.onNodeWithText(method).performClick()
         }
-        compose.runOnIdle { assertEquals(listOf("qr", "csv", "restore"), calls) }
+        compose.runOnIdle { assertEquals(listOf("qr", "csv", "restore", "json"), calls) }
         compose.onNodeWithText("Zurück").performClick()
         compose.onNodeWithText("Neue Liste").assertIsDisplayed()
     }
@@ -67,7 +67,9 @@ class TransferOptionsTest {
         compose.onNodeWithText("Arbeitsblatt scannen").assertDoesNotExist()
         compose.onNodeWithText("Bilder importieren").assertDoesNotExist()
         compose.onNodeWithText("Text oder CSV importieren").assertIsEnabled()
+        compose.onNodeWithText("KI-Prompt / JSON").assertIsEnabled()
         compose.runOnIdle { busy.value = true }
         compose.onNodeWithText("Text oder CSV importieren").assertIsNotEnabled()
+        compose.onNodeWithText("KI-Prompt / JSON").assertIsNotEnabled()
     }
 }

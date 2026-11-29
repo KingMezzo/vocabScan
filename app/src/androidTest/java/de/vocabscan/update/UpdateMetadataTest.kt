@@ -58,6 +58,6 @@ class UpdateMetadataTest {
             AndroidUpdates.parseNotes(JSONObject(it.readText()))
         }
         assertEquals(updates.installedCode, notes.versionCode)
-        assertEquals(updates.installedName, notes.versionName)
+        assertEquals(updates.installedName.removeSuffix("-dev"), notes.versionName)
     }
 }

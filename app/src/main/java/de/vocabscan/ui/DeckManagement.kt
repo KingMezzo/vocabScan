@@ -132,13 +132,15 @@ fun FolderNameDialog(initial: Folder?, folders: List<Folder>, busy: Boolean, onD
 @Composable
 fun LibraryAddSheet(onDismiss: () -> Unit, onCreate: () -> Unit, onFolder: () -> Unit,
     onQr: () -> Unit, onCsv: () -> Unit, onRestore: () -> Unit, busy: Boolean = false,
-    initiallyImporting: Boolean = false) {
+    initiallyImporting: Boolean = false, onJson: () -> Unit = {}) {
     var importing by rememberSaveable { mutableStateOf(initiallyImporting) }
     TransferOptionsSheet(
         title = if (importing) "Importieren" else "Zur Bibliothek hinzufügen",
         onDismiss = onDismiss,
         onBack = if (importing) ({ importing = false }) else null,
         options = if (importing) listOf(
+            TransferOption("KI-Prompt / JSON", Icons.Outlined.AutoAwesome,
+                description = "Mit KI aus Lernmaterialien eine Liste erstellen", enabled = !busy, onClick = onJson),
             TransferOption("QR-Code", Icons.Outlined.QrCodeScanner,
                 description = "Eine geteilte Liste scannen", enabled = !busy, onClick = onQr),
             TransferOption("CSV-Datei", Icons.Outlined.Description,

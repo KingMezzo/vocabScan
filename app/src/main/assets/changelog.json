@@ -1,9 +1,9 @@
 {
-  "versionCode": 18,
-  "versionName": "1.0.2",
+  "versionCode": 21,
+  "versionName": "1.2.0",
   "changelog": [
-    "Latein als Lernsprache auf beiden Seiten einer Sprachliste wählen – auch Latein zu Latein.",
-    "Lateinische Vokabeln lernen, scannen und per CSV, QR-Code oder vollständiger Sicherung austauschen.",
-    "Die Sprachauswahl lässt sich auch bei großer Schrift vollständig durchblättern."
+    "KI-Prompt für eigene Lernmaterialien kopieren: Sprachpaare oder allgemeine Lernkarten wählen.",
+    "Versioniertes JSON aus Zwischenablage, Datei oder Android-Teilen-Dialog mit Vorschau importieren.",
+    "Karten vollständig prüfen, identische Paare überspringen und zu passenden Listen hinzufügen."
   ]
 }

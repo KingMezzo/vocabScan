@@ -67,6 +67,16 @@ Android 8.0+ · Deutsch, Englisch, Französisch & Latein · Hell- und Dunkelmodu
 
 Am besten klappt die Erkennung mit **gedruckten Zwei-Spalten-Tabellen**. Handschrift braucht mehr Nacharbeit.
 
+### Mit KI importieren
+
+1. In der Bibliothek oder einer Liste **Importieren → KI-Prompt / JSON** öffnen.
+2. **Sprache** mit zwei Sprachseiten oder **Lernkarten** auswählen und den fertigen **Prompt kopieren**. In einer bestehenden Liste sind Kartenart und Sprachen bereits vorgegeben.
+3. Den Prompt zusammen mit eigenen Lernmaterialien in eine KI wie ChatGPT oder Claude einfügen.
+4. Die JSON-Antwort kopieren und in der App **JSON einfügen → Aus Zwischenablage** wählen. Alternativ eine JSON-Datei öffnen oder JSON-Text bzw. eine JSON-Datei über Android mit VocabScan teilen.
+5. Vorschau prüfen und **Importieren** antippen. Die Bibliothek legt eine neue Liste an; innerhalb einer Liste werden passende Karten hinzugefügt. Identische Begriff-Antwort-Paare werden übersprungen.
+
+Die App ruft selbst keine KI auf und benötigt dafür keinen API-Schlüssel. [JSON-Format und Beispiele](docs/json-import.md).
+
 ### Lernen & Wiederholen
 
 - Antworten eintippen oder Karten umdrehen und selbst bewerten.
@@ -97,6 +107,7 @@ Am besten klappt die Erkennung mit **gedruckten Zwei-Spalten-Tabellen**. Handsch
 | Format | Wofür? | Enthalten |
 | --- | --- | --- |
 | **QR-Code** | Eine Liste direkt weitergeben; große Listen über mehrere Codes | Liste ohne Lernverlauf |
+| **JSON-Import** | KI-Ergebnisse, Text oder JSON-Dateien importieren | Karten, Sprachen und optionale Notizen, ohne Lernstände und Bilder |
 | **CSV** | Listen als Datei importieren, exportieren oder teilen | Karten und Notizen, ohne Lernstände und Bilder |
 | **ZIP** | Vollständige Sicherung oder Umzug auf ein anderes Gerät | Listen, Lernstände, Bewertungen und Scanbilder |
 
