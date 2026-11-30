@@ -12,6 +12,8 @@ import java.util.UUID
 object JsonDeckCodec {
     const val MAX_BYTES = 1_000_000
     const val MAX_WORDS = 300
+    const val MAX_FLASHCARD_TERM_CHARS = 200
+    const val MAX_FLASHCARD_ANSWER_CHARS = 1000
 
     fun readText(reader: Reader): String {
         val result = StringBuilder()
@@ -73,6 +75,10 @@ object JsonDeckCodec {
                     val term = row.string("term").trim()
                     val translation = row.string("translation").trim()
                     require(term.isNotEmpty() && translation.isNotEmpty()) { "Beide Kartenseiten müssen ausgefüllt sein." }
+                    if (type.isFlashcards) require(term.length <= MAX_FLASHCARD_TERM_CHARS &&
+                        translation.length <= MAX_FLASHCARD_ANSWER_CHARS) {
+                        "Frage oder Antwort ist zu lang. Bitte die KI um kürzere Lernkarten bitten."
+                    }
                     Vocabulary(UUID.randomUUID().toString(), "", term, translation,
                         note = row.optionalString("note"),
                         termAlternatives = row.optionalString("termAlternatives"),

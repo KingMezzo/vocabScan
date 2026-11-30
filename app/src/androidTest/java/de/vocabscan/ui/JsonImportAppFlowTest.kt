@@ -5,6 +5,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import androidx.compose.ui.test.*
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -117,7 +118,7 @@ class JsonImportAppFlowTest {
                     .startsWith("Erstelle aus den Lernmaterialien, die ich bereits in diesem Chat"))
             }
             compose.onNodeWithContentDescription("Zurück").performClick()
-            compose.onNodeWithText("Import vorbereiten").assertIsDisplayed()
+            compose.onNodeWithText("Vokabeln vorbereiten").assertIsDisplayed()
             compose.onNodeWithContentDescription("Import schließen").performClick()
         }
     }
@@ -137,6 +138,14 @@ class JsonImportAppFlowTest {
                 compose.onNodeWithText("Noch nicht").performClick()
                 compose.onNodeWithText("Weiter").performClick()
                 compose.onNodeWithText("Lernkarten", substring = false).performClick()
+                compose.onNodeWithContentDescription("Ungefähre Anzahl der Lernkarten").performScrollTo()
+                    .performSemanticsAction(SemanticsActions.SetProgress) { it(4f) }
+                compose.onNodeWithText("Ungefähr 4 Lernkarten").assertExists()
+                compose.onNodeWithContentDescription("Ungefähre Anzahl der Lernkarten")
+                    .performSemanticsAction(SemanticsActions.SetProgress) { it(60f) }
+                compose.onNodeWithText("Stichpunkte").performScrollTo().performClick()
+                scenario.recreate()
+                compose.onNodeWithText("Ungefähr 60 Lernkarten").assertExists()
                 compose.onNodeWithText("Prompt kopieren").assertIsDisplayed().performClick()
                 compose.onNodeWithText("KI-Antwort einfügen").assertIsDisplayed()
                 compose.onNodeWithText("Prompt kopiert.").assertIsDisplayed()
@@ -144,6 +153,9 @@ class JsonImportAppFlowTest {
                     val clipboard = it.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                     val prompt = clipboard.primaryClip!!.getItemAt(0).text.toString()
                     assertTrue(prompt.contains("\"type\": \"LERNKARTEN\""))
+                    assertTrue(prompt.contains("Etwa 60 Karten"))
+                    assertTrue(prompt.contains("300 Zeichen für translation"))
+                    assertTrue(prompt.length <= 2200)
                     clipboard.setPrimaryClip(ClipData.newPlainText("JSON", data(name)))
                 }
                 compose.onNodeWithText("Antwort aus Zwischenablage einfügen").assertIsDisplayed().performClick()
@@ -161,7 +173,7 @@ class JsonImportAppFlowTest {
                 // Flashcard lists group transfer methods under their existing actions sheet.
                 compose.onNodeWithText("Weitere Listenaktionen").performClick()
                 compose.onNodeWithText("Importieren").performClick()
-                compose.onNodeWithText("Lernmaterialien importieren").performClick()
+                compose.onNodeWithText("Lernkarten aus Materialien").performClick()
                 compose.onNodeWithText("KI-Antwort bereits vorhanden").performClick()
                 compose.onNodeWithText("Zielliste: " + name).assertExists()
                 compose.onNodeWithText("Antwort aus Zwischenablage einfügen").assertIsDisplayed().performClick()

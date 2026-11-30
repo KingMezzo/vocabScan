@@ -28,7 +28,7 @@ class TransferOptionsTest {
         } }
         compose.onNodeWithText("Arbeitsblatt scannen").assertDoesNotExist()
         compose.onNodeWithText("Bilder importieren").assertDoesNotExist()
-        listOf("Arbeitsblatt scannen", "Bilder importieren", "Text oder CSV importieren", "Lernmaterialien importieren").forEach { method ->
+        listOf("Arbeitsblatt scannen", "Bilder importieren", "Text oder CSV importieren", "Vokabeln aus Materialien").forEach { method ->
             compose.onNodeWithText("Importieren").performClick()
             compose.onNodeWithText(method).performClick()
             compose.onNodeWithText(method).assertDoesNotExist()
@@ -67,9 +67,9 @@ class TransferOptionsTest {
         compose.onNodeWithText("Arbeitsblatt scannen").assertDoesNotExist()
         compose.onNodeWithText("Bilder importieren").assertDoesNotExist()
         compose.onNodeWithText("Text oder CSV importieren").assertIsEnabled()
-        compose.onNodeWithText("Lernmaterialien importieren").assertIsEnabled()
+        compose.onNodeWithText("Lernkarten aus Materialien").assertIsEnabled()
         compose.runOnIdle { busy.value = true }
         compose.onNodeWithText("Text oder CSV importieren").assertIsNotEnabled()
-        compose.onNodeWithText("Lernmaterialien importieren").assertIsNotEnabled()
+        compose.onNodeWithText("Lernkarten aus Materialien").assertIsNotEnabled()
     }
 }

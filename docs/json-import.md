@@ -61,3 +61,5 @@ Für allgemeine Lernkarten sind `type: "LERNKARTEN"`, `language: ""` und `target
 Der KI-Prompt wird lokal aus Kartenart und Sprachpaar erzeugt. Die App sendet keine Lernmaterialien an einen KI-Dienst.
 
 Vor dem Kopieren wird gefragt, ob die Materialien bereits im gewählten KI-Chat liegen. Die Anweisung verwendet entweder diesen Chat-Kontext oder die manuell derselben Nachricht beigefügten Materialien. Nach dem Kopieren öffnet sich automatisch die Antwort-Eingabe. Die Anweisung fordert bei mehr als 300 Karten oder 1 MB eine Aufteilung ohne stillschweigende Kürzung.
+
+Bei Lernkarten kann vor dem Kopieren eine ungefähre Anzahl von 4 bis 60 und der Detailgrad gewählt werden. Die Anzahl ist für die KI nur ein Richtwert. Der kompakte Prompt begrenzt die Vorderseite auf 200 Zeichen und die Rückseite je nach Detailgrad auf 300 (Stichpunkte), 600 (kurze Sätze) oder 1000 Zeichen (detaillierte Sätze). Der JSON-Decoder akzeptiert bei Lernkarten höchstens 200 bzw. 1000 Zeichen pro Seite; das Format bleibt Version 1. Diese Grenzwerte betreffen nicht den Import von Sprachlisten.

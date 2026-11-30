@@ -14,18 +14,19 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import de.vocabscan.data.DeckType
 import de.vocabscan.ui.ThemeMode
 import de.vocabscan.ui.VocabTheme
 
 /** Short visual route between the user's AI chat and VocabScan. */
 @Composable
-internal fun ImportFlowOverview() {
+internal fun ImportFlowOverview(type: DeckType? = null) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         ImportFlowStation(1, Icons.Outlined.Forum, "Lernmaterialien im KI-Chat", "ChatGPT, Claude, …")
         FlowArrow()
         ImportFlowStation(2, Icons.Outlined.ContentCopy, "Hier Prompt kopieren", "Im KI-Chat einfügen")
         FlowArrow()
-        ImportFlowStation(3, Icons.Outlined.ContentPaste, "KI-Antwort hier einfügen", "Vokabeln oder Lernkarten übernehmen")
+        ImportFlowStation(3, Icons.Outlined.ContentPaste, "KI-Antwort hier einfügen", if (type == null) "Vokabeln oder Lernkarten übernehmen" else if (type.isFlashcards) "Lernkarten übernehmen" else "Vokabeln übernehmen")
     }
 }
 

@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.net.Uri
+import kotlin.math.roundToInt
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -29,6 +30,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -59,11 +62,15 @@ fun JsonImportDialog(
     var target by rememberSaveable(draft.token) {
         mutableStateOf(StudyLanguage.fromCode(draft.target?.targetLanguage ?: "de"))
     }
+    var approximateCount by rememberSaveable(draft.token) { mutableIntStateOf(20) }
+    var detail by rememberSaveable(draft.token) { mutableStateOf(FlashcardDetail.SHORT_SENTENCES) }
     var showPrompt by rememberSaveable(draft.token) { mutableStateOf(false) }
     var notice by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val clipboard = remember(context) { context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager }
-    val prompt = remember(type, source, target, materialsInChat) { AiImportPrompt.create(type, source, target, materialsInChat == true) }
+    val prompt = remember(type, source, target, materialsInChat, approximateCount, detail) {
+        AiImportPrompt.create(type, source, target, materialsInChat == true, FlashcardPromptOptions(approximateCount, detail))
+    }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) { notice = null; onReadFile(uri) }
     }
@@ -83,7 +90,9 @@ fun JsonImportDialog(
             Scaffold(
                 modifier = Modifier.imePadding(),
                 topBar = { TopAppBar(
-                    title = { AppScreenTitle(when (step) { 0 -> "Lernmaterialien importieren"; 1 -> "Import vorbereiten"; else -> "KI-Antwort einfügen" }) },
+                    title = { AppScreenTitle(when (step) { 0 -> if (draft.target == null) "Lernmaterialien importieren"
+                        else if (type.isFlashcards) "Lernkarten aus Materialien" else "Vokabeln aus Materialien"
+                        1 -> if (type.isFlashcards) "Lernkarten vorbereiten" else "Vokabeln vorbereiten"; else -> "KI-Antwort einfügen" }) },
                     navigationIcon = { IconButton(onClick = { back() }, enabled = !busy) {
                         Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Zurück")
                     } },
@@ -139,7 +148,7 @@ fun JsonImportDialog(
                         Column(Modifier.widthIn(max = 760.dp).fillMaxWidth(),
                             verticalArrangement = Arrangement.spacedBy(24.dp)) {
                             if (page == 0) {
-                                ImportFlowOverview()
+                                ImportFlowOverview(draft.target?.type)
                                 Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Text("Materialien schon im KI-Chat?",
                                         style = MaterialTheme.typography.titleMedium)
@@ -188,6 +197,9 @@ fun JsonImportDialog(
                                         }
                                     }
                                 }
+                                if (type.isFlashcards) FlashcardPromptSettings(
+                                    approximateCount, detail, !busy,
+                                    onCountChange = { approximateCount = it }, onDetailChange = { detail = it })
                                 TextButton(onClick = { showPrompt = !showPrompt }) {
                                     Text(if (showPrompt) "Prompt ausblenden" else "Prompt ansehen")
                                 }
@@ -298,4 +310,42 @@ private fun JsonImportPreview(shared: SharedDeck) {
 @Preview(name = "Vorbereitung · Dunkel", showBackground = true)
 @Composable private fun ImportPreparationDarkPreview() = VocabTheme(ThemeMode.DARK) {
     JsonImportDialog(JsonImportDraft(), false, {}, {}, {}, {}, previewStep = 1)
+}
+
+@Composable
+private fun FlashcardPromptSettings(
+    count: Int, detail: FlashcardDetail, enabled: Boolean,
+    onCountChange: (Int) -> Unit, onDetailChange: (FlashcardDetail) -> Unit,
+) {
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text("Ungefähr $count Lernkarten", style = MaterialTheme.typography.titleMedium)
+            Slider(value = count.toFloat(), onValueChange = { onCountChange(it.roundToInt().coerceIn(4, 60)) },
+                valueRange = 4f..60f, steps = 55, enabled = enabled, modifier = Modifier.fillMaxWidth()
+                    .semantics { contentDescription = "Ungefähre Anzahl der Lernkarten" })
+            Text("Richtwert", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(Modifier.selectableGroup()) {
+                Text("Detailgrad", style = MaterialTheme.typography.titleMedium)
+                FlashcardDetail.entries.forEach { option ->
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .selectable(detail == option, enabled = enabled, role = Role.RadioButton,
+                            onClick = { onDetailChange(option) }),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        RadioButton(selected = detail == option, onClick = null, enabled = enabled)
+                        Text(option.label)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Preview(name = "Lernkarten-Prompt · Hell", showBackground = true)
+@Composable private fun CardPromptSettingsLightPreview() = VocabTheme(ThemeMode.LIGHT) {
+    FlashcardPromptSettings(20, FlashcardDetail.SHORT_SENTENCES, true, {}, {})
+}
+@Preview(name = "Lernkarten-Prompt · Dunkel", showBackground = true)
+@Composable private fun CardPromptSettingsDarkPreview() = VocabTheme(ThemeMode.DARK) {
+    FlashcardPromptSettings(60, FlashcardDetail.DETAILED_SENTENCES, true, {}, {})
 }

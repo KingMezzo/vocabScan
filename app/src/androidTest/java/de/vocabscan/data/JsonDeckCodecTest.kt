@@ -45,17 +45,29 @@ class JsonDeckCodecTest {
         DeckType.entries.forEach { type ->
             StudyLanguage.entries.forEach { source ->
                 StudyLanguage.entries.forEach { target ->
-                    for (inChat in listOf(true, false)) {
-                    val prompt = AiImportPrompt.create(type, source, target, inChat)
-                    val example = prompt.substring(prompt.indexOf("{"), prompt.lastIndexOf("}") + 1)
-                    val decoded = JsonDeckCodec.decode(example)
-                    assertEquals(type, decoded.type)
-                    assertEquals(if (type.isFlashcards) "" else source.code, decoded.language)
-                    assertEquals(if (type.isFlashcards) "" else target.code, decoded.targetLanguage)
+                    for (inChat in listOf(true, false)) for (detail in FlashcardDetail.entries) {
+                        val prompt = AiImportPrompt.create(type, source, target, inChat, FlashcardPromptOptions(60, detail))
+                        val example = prompt.substring(prompt.indexOf("{"), prompt.lastIndexOf("}") + 1)
+                        val decoded = JsonDeckCodec.decode(example)
+                        assertEquals(type, decoded.type)
+                        assertEquals(if (type.isFlashcards) "" else source.code, decoded.language)
+                        assertEquals(if (type.isFlashcards) "" else target.code, decoded.targetLanguage)
                     }
                 }
             }
         }
+    }
+
+    @Test fun flashcardTextLimitsAcceptBoundariesAndRejectOversizeAnswersWithoutChangingVocabularyImports() {
+        fun card(front: Int, back: Int) = sample().put("type", "LERNKARTEN").put("language", "").put("targetLanguage", "")
+            .put("words", JSONArray().put(JSONObject().put("term", "F".repeat(front)).put("translation", "A".repeat(back))))
+        val accepted = JsonDeckCodec.decode(card(200, 1000).toString())
+        assertEquals(1000, accepted.words.single().translation.length)
+        assertTrue(runCatching { JsonDeckCodec.decode(card(201, 1000).toString()) }.isFailure)
+        assertTrue(runCatching { JsonDeckCodec.decode(card(200, 1001).toString()) }.isFailure)
+        val vocabulary = sample().put("words", JSONArray().put(
+            JSONObject().put("term", "word").put("translation", "A".repeat(1001))))
+        assertEquals(1001, JsonDeckCodec.decode(vocabulary.toString()).words.single().translation.length)
     }
 
     @Test fun rejectsWrongTypesMissingFieldsFutureVersionsAndInvalidCards() {

@@ -39,4 +39,25 @@ class AiImportPromptTest {
         assertFalse(prompt.contains("Latein"))
         assertFalse(prompt.contains("Französisch"))
     }
+    @Test fun flashcardOptionsAreGuidelinesAndAllPromptsStayCompact() {
+        for (detail in FlashcardDetail.entries) for (count in listOf(4, 20, 60)) for (inChat in listOf(false, true)) {
+            val prompt = AiImportPrompt.create(DeckType.LERNKARTEN, StudyLanguage.ENGLISH, StudyLanguage.GERMAN,
+                inChat, FlashcardPromptOptions(count, detail))
+            assertTrue(prompt.contains("Etwa $count Karten"))
+            assertTrue(prompt.contains("NUR ein unverbindlicher Richtwert"))
+            assertTrue(prompt.contains(detail.instruction))
+            assertTrue(prompt.contains("200 Zeichen für term"))
+            assertTrue(prompt.contains(detail.maxAnswerCharacters.toString() + " Zeichen für translation"))
+            assertTrue("Prompt too long: " + prompt.length, prompt.length <= 2200)
+        }
+        for (source in StudyLanguage.entries) for (target in StudyLanguage.entries) {
+            val first = AiImportPrompt.create(DeckType.SPRACHE, source, target, options = FlashcardPromptOptions(4, FlashcardDetail.BULLETS))
+            val second = AiImportPrompt.create(DeckType.SPRACHE, source, target, options = FlashcardPromptOptions(60, FlashcardDetail.DETAILED_SENTENCES))
+            assertEquals(first, second)
+            assertTrue(first.length <= 2200)
+        }
+        assertTrue(runCatching { FlashcardPromptOptions(3) }.isFailure)
+        assertTrue(runCatching { FlashcardPromptOptions(61) }.isFailure)
+    }
+
 }
