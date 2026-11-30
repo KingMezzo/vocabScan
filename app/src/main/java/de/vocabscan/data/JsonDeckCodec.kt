@@ -59,12 +59,19 @@ object JsonDeckCodec {
             require(name.isNotEmpty()) { "Der Listenname fehlt." }
             val type = DeckType.entries.firstOrNull { it.name == obj.string("type") }
                 ?: throw IllegalArgumentException("Als Typ SPRACHE oder LERNKARTEN verwenden.")
-            val language = obj.string("language")
-            val target = obj.string("targetLanguage")
-            require(type.acceptsLanguages(language, target)) {
-                if (type.isFlashcards) "Bei Lernkarten müssen beide Sprachcodes leer sein."
-                else "Als Sprachcodes sind en, fr, de und la erlaubt."
+            val suppliedLanguage = obj.string("language")
+            val suppliedTarget = obj.string("targetLanguage")
+            // AI tools sometimes put the material's language in these unused flashcard fields.
+            // Normalize only known language codes; the stored flashcard model keeps both empty.
+            if (type.isFlashcards) {
+                val accepted = StudyLanguage.entries.map { it.code }.toSet() + ""
+                require(suppliedLanguage in accepted && suppliedTarget in accepted) {
+                    "Unbekannter Sprachcode. Bei Lernkarten language und targetLanguage als leere Strings angeben."
+                }
             }
+            val language = if (type.isFlashcards) "" else suppliedLanguage
+            val target = if (type.isFlashcards) "" else suppliedTarget
+            require(type.acceptsLanguages(language, target)) { "Als Sprachcodes sind en, fr, de und la erlaubt." }
             val array = obj.get("words") as? JSONArray
                 ?: throw IllegalArgumentException("Das Feld words muss ein Array sein.")
             require(array.length() in 1..MAX_WORDS) { "Der Import muss 1 bis $MAX_WORDS Karten enthalten." }

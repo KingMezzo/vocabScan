@@ -49,8 +49,12 @@ class JsonImportRepositoryTest {
     }
 
     @Test fun flashcardsKeepMultilineAnswersAndMatchingLanguagePairsCanBeEqual() = runTest {
-        val cards = repository.importJson(json(DeckType.LERNKARTEN, "", "").toString())
-        assertEquals(DeckType.LERNKARTEN, database.vocabDao().deckById(cards.deckId)!!.type)
+        val cards = repository.importJson(json(DeckType.LERNKARTEN, "de", "").toString())
+        val imported = database.vocabDao().deckById(cards.deckId)!!
+        assertEquals(DeckType.LERNKARTEN, imported.type)
+        assertEquals("", imported.language)
+        assertEquals("", imported.targetLanguage)
+        assertEquals(0, repository.importJson(json(DeckType.LERNKARTEN, "de", "").toString(), targetDeckId = cards.deckId).imported)
         val same = repository.importJson(json(source = "la", target = "la").toString())
         assertEquals("la", database.vocabDao().deckById(same.deckId)!!.targetLanguage)
     }

@@ -23,7 +23,7 @@ object AiImportPrompt {
             "Erstelle aus den Lernmaterialien, die ich bereits in diesem Chat bereitgestellt habe, eine $kind für VocabScan. Ist die Materialauswahl unklar, frage nach."
         else "Erstelle aus den Lernmaterialien, die ich dieser Nachricht anhänge oder darunter einfüge, eine $kind für VocabScan."
         val task = when {
-            cards -> "Eine klare Frage oder ein Begriff pro Vorderseite, eine eigenständig verständliche Antwort pro Rückseite; Sprache des Materials. Etwa " +
+            cards -> """Eine klare Frage oder ein Begriff pro Vorderseite, eine eigenständig verständliche Antwort pro Rückseite. Inhaltssprache wie Material; language und targetLanguage bei LERNKARTEN immer "" (leer), auch bei deutschem Inhalt. Etwa """ +
                 options.approximateCount + " Karten: NUR ein unverbindlicher Richtwert, keine feste Vorgabe. Je nach Material sind weniger oder mehr sinnvoll; nichts zum Auffüllen erfinden. " +
                 options.detail.instruction + ". Maximal 200 Zeichen für term und " + options.detail.maxAnswerCharacters +
                 " Zeichen für translation pro Karte, einschließlich Leerzeichen und Zeilenumbrüchen."

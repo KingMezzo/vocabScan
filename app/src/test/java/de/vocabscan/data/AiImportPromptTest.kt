@@ -32,6 +32,7 @@ class AiImportPromptTest {
         assertTrue(prompt.contains("\"type\": \"LERNKARTEN\""))
         assertTrue(prompt.contains("\"language\": \"\""))
         assertTrue(prompt.contains("\"targetLanguage\": \"\""))
+        assertTrue(prompt.contains("language und targetLanguage bei LERNKARTEN immer \"\" (leer), auch bei deutschem Inhalt"))
         assertTrue(prompt.contains("termAlternatives"))
         assertTrue(prompt.contains("translationAlternatives"))
         assertTrue(prompt.contains("Grenze von 300 Karten oder 1 MB"))

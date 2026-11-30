@@ -75,11 +75,29 @@ class JsonDeckCodecTest {
         assertEquals(1001, JsonDeckCodec.decode(vocabulary.toString()).words.single().translation.length)
     }
 
+    @Test fun flashcardsNormalizeKnownContentLanguagesButLanguageDecksKeepTheirPair() {
+        val codes = listOf("", "de", "en", "fr", "la")
+        for (source in codes) for (target in codes) {
+            val obj = sample().put("type", "LERNKARTEN").put("language", source).put("targetLanguage", target)
+            val decoded = JsonDeckCodec.decode(obj.toString())
+            assertEquals("", decoded.language)
+            assertEquals("", decoded.targetLanguage)
+            assertEquals("apple", decoded.words.single().term)
+            assertEquals("pomme", decoded.words.single().translation)
+        }
+        assertEquals("en", JsonDeckCodec.decode(sample().toString()).language)
+        assertEquals("fr", JsonDeckCodec.decode(sample().toString()).targetLanguage)
+        for (field in listOf("language", "targetLanguage")) {
+            assertTrue(runCatching { JsonDeckCodec.decode(sample().put("type", "LERNKARTEN").put(field, "xx").toString()) }.isFailure)
+            assertTrue(runCatching { JsonDeckCodec.decode(sample().put("type", "LERNKARTEN").put(field, JSONObject.NULL).toString()) }.isFailure)
+        }
+    }
+
     @Test fun rejectsWrongTypesMissingFieldsFutureVersionsAndInvalidCards() {
         val cases = listOf(
             sample().put("format", "other"), sample().put("version", 2), sample().put("version", "1"),
             sample().put("name", " "), sample().put("language", "xx"), sample().put("targetLanguage", "xx"),
-            sample().put("type", "OTHER"), sample().put("type", "LERNKARTEN"),
+            sample().put("type", "OTHER"), sample().put("type", "LERNKARTEN").put("language", "xx"),
             sample().put("words", JSONArray()), sample().put("words", JSONObject()),
             sample().apply { remove("targetLanguage") },
             sample().apply { getJSONArray("words").getJSONObject(0).put("term", 123) },
