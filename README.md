@@ -73,7 +73,7 @@ Am besten klappt die Erkennung mit **gedruckten Zwei-Spalten-Tabellen**. Handsch
 2. Die Grafik zeigt den Ablauf: Materialien im KI-Chat → Prompt hier kopieren → KI-Antwort hier einfügen. Kurz auswählen, ob die Materialien schon im Chat liegen.
 3. Kartenart und Sprachen wählen. Für Lernkarten lassen sich die ungefähre Anzahl (4–60, nur ein Richtwert) und Stichpunkte, kurze oder detaillierte Sätze einstellen. **Prompt kopieren** antippen. Die App wechselt fließend zur Antwort-Eingabe.
 4. Die Anweisung im KI-Chat einfügen. Falls die Materialien dort fehlen, Dateien oder Bilder manuell an dieselbe Nachricht anhängen oder den Lerntext darunter einfügen.
-5. Die vollständige KI-Antwort kopieren, zur App zurückkehren und **Antwort aus Zwischenablage einfügen** wählen.
+5. Im JSON-Codefenster der KI **Kopieren** wählen, zur App zurückkehren und **Antwort aus Zwischenablage einfügen** wählen.
 6. Vorschau prüfen und **Vokabeln importieren** bzw. **Lernkarten importieren** antippen. Identische Paare werden übersprungen.
 
 Bereits vorhandene Antworten lassen sich direkt einfügen, als JSON-Datei öffnen oder über Android mit VocabScan teilen. Pro Import sind bis zu 300 Karten und 1 MB möglich.

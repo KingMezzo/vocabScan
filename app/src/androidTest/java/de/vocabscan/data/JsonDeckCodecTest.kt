@@ -47,8 +47,13 @@ class JsonDeckCodecTest {
                 StudyLanguage.entries.forEach { target ->
                     for (inChat in listOf(true, false)) for (detail in FlashcardDetail.entries) {
                         val prompt = AiImportPrompt.create(type, source, target, inChat, FlashcardPromptOptions(60, detail))
-                        val example = prompt.substring(prompt.indexOf("{"), prompt.lastIndexOf("}") + 1)
-                        val decoded = JsonDeckCodec.decode(example)
+                        val fence = "\u0060".repeat(3)
+                        val start = prompt.indexOf(fence + "json")
+                        val end = prompt.indexOf(fence, start + fence.length) + fence.length
+                        val copiedBlock = prompt.substring(start, end)
+                        val decoded = JsonDeckCodec.decode(copiedBlock)
+                        val copiedCodeOnly = copiedBlock.lines().drop(1).dropLast(1).joinToString("\n")
+                        assertEquals(decoded.words.single().term, JsonDeckCodec.decode(copiedCodeOnly).words.single().term)
                         assertEquals(type, decoded.type)
                         assertEquals(if (type.isFlashcards) "" else source.code, decoded.language)
                         assertEquals(if (type.isFlashcards) "" else target.code, decoded.targetLanguage)

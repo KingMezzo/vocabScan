@@ -60,4 +60,17 @@ class AiImportPromptTest {
         assertTrue(runCatching { FlashcardPromptOptions(61) }.isFailure)
     }
 
+    @Test fun everyPromptRequestsExactlyOneCopyableJsonCodeBlock() {
+        val fence = "\u0060".repeat(3)
+        for (type in DeckType.entries) for (inChat in listOf(false, true)) {
+            val prompt = AiImportPrompt.create(type, StudyLanguage.ENGLISH, StudyLanguage.GERMAN, inChat)
+            assertTrue(prompt.contains("genau einem kopierbaren JSON-Codeblock"))
+            assertTrue(prompt.contains("Sprachkennung json"))
+            assertEquals(1, prompt.lines().count { it == fence + "json" })
+            assertEquals(1, prompt.lines().count { it == fence })
+            assertFalse(prompt.contains("ohne Markdown"))
+            assertTrue(prompt.length <= 2200)
+        }
+    }
+
 }
