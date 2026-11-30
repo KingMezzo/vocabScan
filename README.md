@@ -70,8 +70,8 @@ Am besten klappt die Erkennung mit **gedruckten Zwei-Spalten-Tabellen**. Handsch
 ### Mit KI importieren
 
 1. In der Bibliothek oder einer Liste **Importieren → Lernmaterialien importieren** öffnen.
-2. Angeben, ob die Lernmaterialien bereits im gewünschten KI-Chat vorhanden sind.
-3. Kartenart und Sprachen wählen und **Anweisung kopieren** antippen. Die App wechselt fließend zur Antwort-Eingabe.
+2. Die Grafik zeigt den Ablauf: Materialien im KI-Chat → Prompt hier kopieren → KI-Antwort hier einfügen. Kurz auswählen, ob die Materialien schon im Chat liegen.
+3. Kartenart und Sprachen wählen und **Prompt kopieren** antippen. Die App wechselt fließend zur Antwort-Eingabe.
 4. Die Anweisung im KI-Chat einfügen. Falls die Materialien dort fehlen, Dateien oder Bilder manuell an dieselbe Nachricht anhängen oder den Lerntext darunter einfügen.
 5. Die vollständige KI-Antwort kopieren, zur App zurückkehren und **Antwort aus Zwischenablage einfügen** wählen.
 6. Vorschau prüfen und **Vokabeln importieren** bzw. **Lernkarten importieren** antippen. Identische Paare werden übersprungen.

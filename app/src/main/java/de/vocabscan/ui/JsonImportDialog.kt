@@ -37,6 +37,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import de.vocabscan.data.*
 import de.vocabscan.ui.components.StudyLanguageField
+import de.vocabscan.ui.components.ImportFlowOverview
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -112,12 +113,12 @@ fun JsonImportDialog(
                                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                                 ) { Text(when (step) {
                                     0 -> "Weiter"
-                                    1 -> "Anweisung kopieren"
+                                    1 -> "Prompt kopieren"
                                     else -> if (draft.shared == null) "Antwort aus Zwischenablage einfügen"
                                         else if (draft.shared.type.isFlashcards) "Lernkarten importieren" else "Vokabeln importieren"
                                 }) }
                                 if (step < 2) TextButton(onClick = { step = 2; copied = false }, enabled = !busy) {
-                                    Text("Ich habe bereits eine KI-Antwort")
+                                    Text("KI-Antwort bereits vorhanden")
                                 }
                             }
                         }
@@ -137,19 +138,16 @@ fun JsonImportDialog(
                         Column(Modifier.widthIn(max = 760.dp).fillMaxWidth(),
                             verticalArrangement = Arrangement.spacedBy(24.dp)) {
                             if (page == 0) {
-                                Text(if (draft.target?.isFlashcards == true) "Lernmaterialien als Lernkarten importieren"
-                                    else "Lernmaterialien als Vokabeln importieren", style = MaterialTheme.typography.titleLarge)
-                                Text("Lass eine KI deine Materialien aufbereiten und übernimm die Antwort in deine Liste.",
-                                    style = MaterialTheme.typography.bodyLarge)
+                                ImportFlowOverview()
                                 Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text("Sind deine Lernmaterialien bereits in dem KI-Chat, den du verwenden möchtest?",
+                                    Text("Materialien schon im KI-Chat?",
                                         style = MaterialTheme.typography.titleMedium)
-                                    listOf(true to "Ja, die Materialien sind bereits im Chat.",
-                                        false to "Nein, ich muss sie noch hinzufügen.").forEach { (value, label) ->
+                                    listOf(true to "Ja, bereits im Chat",
+                                        false to "Noch nicht").forEach { (value, label) ->
                                         OutlinedCard(Modifier.fillMaxWidth().selectable(
                                             selected = materialsInChat == value, enabled = !busy, role = Role.RadioButton,
                                             onClick = { materialsInChat = value })) {
-                                            Row(Modifier.heightIn(min = 64.dp).padding(16.dp),
+                                            Row(Modifier.heightIn(min = 48.dp).padding(horizontal = 16.dp, vertical = 8.dp),
                                                 verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                 RadioButton(selected = materialsInChat == value, onClick = null, enabled = !busy)
@@ -159,8 +157,8 @@ fun JsonImportDialog(
                                     }
                                 }
                             } else if (page == 1) {
-                                Text(if (materialsInChat == true) "Die Anweisung verwendet die Lernmaterialien aus deinem bestehenden KI-Chat."
-                                    else "Füge die Anweisung in eine KI ein. Hänge deine Dateien oder Bilder manuell an dieselbe Nachricht an oder füge deinen Lerntext darunter ein.",
+                                Text(if (materialsInChat == true) "Vorhandene Materialien im KI-Chat verwenden."
+                                    else "Materialien an deine KI-Nachricht anhängen.",
                                     style = MaterialTheme.typography.bodyLarge)
                                 OutlinedCard(Modifier.fillMaxWidth()) {
                                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -189,30 +187,23 @@ fun JsonImportDialog(
                                         }
                                     }
                                 }
-                                OutlinedCard(Modifier.fillMaxWidth()) {
-                                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        Text("Deine fertige Anweisung", style = MaterialTheme.typography.titleMedium)
-                                        Text("Für ChatGPT, Claude oder eine andere KI. Kartenart und Sprachen sind in der Anweisung bereits enthalten.",
-                                            style = MaterialTheme.typography.bodyMedium)
-                                        TextButton(onClick = { showPrompt = !showPrompt }) {
-                                            Text(if (showPrompt) "Anweisung ausblenden" else "Anweisung ansehen")
-                                        }
-                                        if (showPrompt) SelectionContainer {
-                                            Text(prompt, style = MaterialTheme.typography.bodySmall,
-                                                modifier = Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()))
-                                        }
-                                    }
+                                TextButton(onClick = { showPrompt = !showPrompt }) {
+                                    Text(if (showPrompt) "Prompt ausblenden" else "Prompt ansehen")
+                                }
+                                if (showPrompt) SelectionContainer {
+                                    Text(prompt, style = MaterialTheme.typography.bodySmall,
+                                        modifier = Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()))
                                 }
                             } else {
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    if (copied) Text("Anweisung kopiert.", style = MaterialTheme.typography.titleMedium,
+                                    if (copied) Text("Prompt kopiert.", style = MaterialTheme.typography.titleMedium,
                                         color = MaterialTheme.colorScheme.primary)
                                     Text(when {
-                                        copied && materialsInChat == true -> "Öffne deinen bestehenden KI-Chat und füge die Anweisung ein. Kopiere anschließend die vollständige Antwort und kehre hierher zurück."
-                                        copied -> "Füge die Anweisung in einen KI-Chat ein. Hänge deine Lernmaterialien manuell an dieselbe Nachricht an oder füge sie darunter ein. Kopiere anschließend die vollständige Antwort und kehre hierher zurück."
-                                        else -> "Füge die vollständige KI-Antwort ein und prüfe die Vorschau."
+                                        copied && materialsInChat == true -> "Im KI-Chat einfügen → KI-Antwort kopieren."
+                                        copied -> "Im KI-Chat einfügen + Materialien anhängen."
+                                        else -> "KI-Antwort einfügen und prüfen."
                                     }, style = MaterialTheme.typography.bodyLarge)
-                                    Text(if (draft.target == null) "Beim Import wird eine neue Liste angelegt."
+                                    Text(if (draft.target == null) "Neue Liste"
                                         else "Zielliste: " + draft.target.name, style = MaterialTheme.typography.bodyMedium)
                                 }
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
