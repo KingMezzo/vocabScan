@@ -49,7 +49,7 @@ class FlashcardUiTest {
             CreateDeckDialog({}, { _, _, _, type -> saved = type })
         } } }
         compose.onNodeWithText("Name der Liste").assertDoesNotExist()
-        compose.onNodeWithText("Lernkarten (Begriff + Erklärung)").performClick()
+        compose.onNodeWithText("Lernkarten").performClick()
         compose.onNodeWithText("Weiter").performClick()
         compose.onNodeWithText("Erstellen").assertIsNotEnabled()
         compose.onNodeWithText("Name der Liste").performTextInput("Fachbegriffe Recht")
@@ -57,6 +57,22 @@ class FlashcardUiTest {
         compose.onNodeWithText("Französisch").assertDoesNotExist()
         compose.onNodeWithText("Erstellen").performClick()
         assertEquals(DeckType.LERNKARTEN, saved)
+    }
+
+    @Test fun languageCreationReturnsToTypePickerAndCanSwitchToFlashcards() {
+        compose.setContent { VocabTheme(ThemeMode.LIGHT) {
+            CreateDeckDialog({}, { _, _, _, _ -> })
+        } }
+        compose.onNodeWithText("Sprache lernen").performClick()
+        compose.onNodeWithText("Weiter").performClick()
+        compose.onNodeWithText("Neue Sprachliste").assertIsDisplayed()
+        compose.onNodeWithText("Abbrechen").assertDoesNotExist()
+        compose.onNodeWithText("Zurück").performClick()
+        compose.onNodeWithText("Neue Liste").assertIsDisplayed()
+        compose.onNodeWithText("Lernkarten").performClick()
+        compose.onNodeWithText("Weiter").performClick()
+        compose.onNodeWithText("Neue Lernkartenliste").assertIsDisplayed()
+        compose.onNodeWithText("Lernrichtung").assertDoesNotExist()
     }
 
     @Test fun editorSavesMultilineExplanationAndHidesTranslationAlternatives() {

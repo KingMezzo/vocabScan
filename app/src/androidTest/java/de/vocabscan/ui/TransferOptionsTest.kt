@@ -23,13 +23,13 @@ class TransferOptionsTest {
                 scanPages = emptyList(), scanFile = { Uri.EMPTY }, onEdit = {}, onFavorite = {},
                 onShareQr = { calls += "qr" }, onShareCsv = { calls += "csv" },
                 onScan = { calls += "scan" }, onPhoto = { calls += "photo" },
-                onImportText = { calls += "text" }, onStudy = {}, onPractice = {}, onPracticeAll = {},
+                onImportJson = { calls += "json" }, onImportText = { calls += "text" }, onStudy = {}, onPractice = {}, onPracticeAll = {},
                 onStudyScan = {}, onTransfer = { _, _, _ -> })
         } }
         compose.onNodeWithText("Arbeitsblatt scannen").assertDoesNotExist()
-        compose.onNodeWithText("Bilder importieren").assertDoesNotExist()
-        listOf("Arbeitsblatt scannen", "Bilder importieren", "Text oder CSV importieren").forEach { method ->
-            compose.onNodeWithText("Importieren").performClick()
+        compose.onNodeWithText("Bild scannen").assertDoesNotExist()
+        listOf("Arbeitsblatt scannen", "Bild scannen", "Aus Text oder CSV importieren", "Vokabeln aus Materialien").forEach { method ->
+            compose.onNodeWithText("Vokabeln Importieren").performClick()
             compose.onNodeWithText(method).performClick()
             compose.onNodeWithText(method).assertDoesNotExist()
         }
@@ -41,20 +41,20 @@ class TransferOptionsTest {
         }
         compose.onNodeWithText("Liste exportieren").performClick()
         compose.onNodeWithText("QR-Code").assertIsEnabled().performClick()
-        compose.runOnIdle { assertEquals(listOf("scan", "photo", "text", "csv", "qr"), calls) }
+        compose.runOnIdle { assertEquals(listOf("scan", "photo", "text", "json", "csv", "qr"), calls) }
     }
 
     @Test fun libraryImportSelectionKeepsAllCallbacks() {
         val calls = mutableListOf<String>()
         compose.setContent { VocabTheme(ThemeMode.LIGHT) {
-            LibraryAddSheet({}, {}, {}, { calls += "qr" }, { calls += "csv" }, { calls += "restore" })
+            LibraryAddSheet({}, {}, {}, { calls += "qr" }, { calls += "csv" }, { calls += "restore" }, onJson = { calls += "json" })
         } }
         compose.onNodeWithText("QR-Code").assertDoesNotExist()
-        compose.onNodeWithText("Importieren").performClick()
-        listOf("QR-Code", "CSV-Datei", "Sicherung wiederherstellen").forEach { method ->
+        compose.onNodeWithText("Liste importieren").performClick()
+        listOf("QR-Code", "CSV-Datei", "Sicherung wiederherstellen", "Lernmaterialien importieren").forEach { method ->
             compose.onNodeWithText(method).performClick()
         }
-        compose.runOnIdle { assertEquals(listOf("qr", "csv", "restore"), calls) }
+        compose.runOnIdle { assertEquals(listOf("qr", "csv", "restore", "json"), calls) }
         compose.onNodeWithText("Zurück").performClick()
         compose.onNodeWithText("Neue Liste").assertIsDisplayed()
     }
@@ -65,9 +65,38 @@ class TransferOptionsTest {
             DeckImportSheet(true, busy.value, {}, {}, {}, {})
         } }
         compose.onNodeWithText("Arbeitsblatt scannen").assertDoesNotExist()
-        compose.onNodeWithText("Bilder importieren").assertDoesNotExist()
-        compose.onNodeWithText("Text oder CSV importieren").assertIsEnabled()
+        compose.onNodeWithText("Bild scannen").assertDoesNotExist()
+        compose.onNodeWithText("Aus Text oder CSV importieren").assertIsEnabled()
+        compose.onNodeWithText("Lernkarten aus Materialien").assertIsEnabled()
         compose.runOnIdle { busy.value = true }
-        compose.onNodeWithText("Text oder CSV importieren").assertIsNotEnabled()
+        compose.onNodeWithText("Aus Text oder CSV importieren").assertIsNotEnabled()
+        compose.onNodeWithText("Lernkarten aus Materialien").assertIsNotEnabled()
     }
+    @Test fun emptyFlashcardListShowsTransfersDirectlyAndFilledListMovesThemIntoActions() {
+        val deck = Deck("cards", "Biologie", "", type = DeckType.LERNKARTEN)
+        val data = mutableStateOf(DeckWithVocabulary(deck, emptyList()))
+        val calls = mutableListOf<String>()
+        compose.setContent { VocabTheme(ThemeMode.DARK) {
+            DeckScreen(data.value, listOf(deck), emptyList(), busy = false,
+                scanPages = emptyList(), scanFile = { Uri.EMPTY }, onEdit = {}, onFavorite = {},
+                onShareQr = {}, onShareCsv = { calls += "export" }, onScan = {}, onPhoto = {},
+                onImportText = { calls += "import" }, onStudy = {}, onPractice = {}, onPracticeAll = {},
+                onStudyScan = {}, onTransfer = { _, _, _ -> })
+        } }
+        compose.onNodeWithText("Weitere Listenaktionen").assertDoesNotExist()
+        compose.onNodeWithText("Lernkarten Importieren").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Aus Text oder CSV importieren").performClick()
+        compose.onNodeWithText("Liste exportieren").assertIsDisplayed().performClick()
+        compose.onNodeWithText("CSV").performClick()
+        compose.runOnIdle {
+            assertEquals(listOf("import", "export"), calls)
+            data.value = data.value.copy(words = listOf(Vocabulary("w", deck.id, "Zelle", "Baustein")))
+        }
+        compose.onNodeWithText("Lernkarten Importieren").assertDoesNotExist()
+        compose.onNodeWithText("Liste exportieren").assertDoesNotExist()
+        compose.onNodeWithText("Weitere Listenaktionen").performClick()
+        compose.onNodeWithText("Lernkarten Importieren").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Liste exportieren").performScrollTo().assertIsDisplayed()
+    }
+
 }

@@ -365,6 +365,23 @@ class VocabRepository(private val database: VocabDatabase) {
         id
     }
 
+    /** Decode everything before writing; a bad card never leaves a partial import. */
+    suspend fun importJson(text: String, targetDeckId: String? = null, folderId: String? = null): JsonImportResult {
+        val shared = JsonDeckCodec.decode(text)
+        return database.withTransaction {
+            val target = targetDeckId?.let { dao.deckById(it) ?: error("Liste nicht gefunden") }
+            if (target != null) JsonDeckCodec.requireCompatible(shared, target)
+            val seen = target?.let { dao.wordsForDeck(it.id).map { word -> pairKey(word.term, word.translation) } }
+                .orEmpty().toMutableSet()
+            val unique = shared.words.filter { seen.add(pairKey(it.term, it.translation)) }
+            val id = target?.id ?: importSharedDeck(shared.name, shared.language, unique, folderId, shared.type, shared.targetLanguage)
+            if (target != null) dao.insertWords(unique.map {
+                it.copy(id = UUID.randomUUID().toString(), deckId = id, createdAt = System.currentTimeMillis())
+            })
+            JsonImportResult(id, unique.size, shared.words.size - unique.size)
+        }
+    }
+
     suspend fun importCardText(deckId: String, text: String, delimiter: Char): Int {
         val rows = CsvCodec.decodeCards(text, delimiter)
         return database.withTransaction {

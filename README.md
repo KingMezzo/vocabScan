@@ -67,6 +67,19 @@ Android 8.0+ · Deutsch, Englisch, Französisch & Latein · Hell- und Dunkelmodu
 
 Am besten klappt die Erkennung mit **gedruckten Zwei-Spalten-Tabellen**. Handschrift braucht mehr Nacharbeit.
 
+### Mit KI importieren
+
+1. In der Bibliothek **Liste importieren → Lernmaterialien importieren** öffnen. Über **Vokabeln Importieren** bzw. **Lernkarten Importieren** heißt der Einstieg passend **Vokabeln aus Materialien** oder **Lernkarten aus Materialien**.
+2. Die Grafik zeigt den Ablauf: Materialien im KI-Chat → Prompt hier kopieren → KI-Antwort hier einfügen. Kurz auswählen, ob die Materialien schon im Chat liegen.
+3. Kartenart und Sprachen wählen. Für Lernkarten lassen sich die ungefähre Anzahl (4–60, nur ein Richtwert) und Stichpunkte, kurze oder detaillierte Sätze einstellen. **Prompt kopieren** antippen. Die App wechselt fließend zur Antwort-Eingabe.
+4. Die Anweisung im KI-Chat einfügen. Falls die Materialien dort fehlen, Dateien oder Bilder manuell an dieselbe Nachricht anhängen oder den Lerntext darunter einfügen.
+5. Im JSON-Codefenster der KI **Kopieren** wählen, zur App zurückkehren und **Antwort aus Zwischenablage einfügen** wählen.
+6. Vorschau prüfen und **Vokabeln importieren** bzw. **Lernkarten importieren** antippen. Identische Paare werden übersprungen.
+
+Bereits vorhandene Antworten lassen sich direkt einfügen, als JSON-Datei öffnen oder über Android mit VocabScan teilen. Pro Import sind bis zu 300 Karten und 1 MB möglich.
+
+Die App ruft selbst keine KI auf und benötigt dafür keinen API-Schlüssel. [JSON-Format und Beispiele](docs/json-import.md).
+
 ### Lernen & Wiederholen
 
 - Antworten eintippen oder Karten umdrehen und selbst bewerten.
@@ -97,6 +110,7 @@ Am besten klappt die Erkennung mit **gedruckten Zwei-Spalten-Tabellen**. Handsch
 | Format | Wofür? | Enthalten |
 | --- | --- | --- |
 | **QR-Code** | Eine Liste direkt weitergeben; große Listen über mehrere Codes | Liste ohne Lernverlauf |
+| **JSON-Import** | KI-Ergebnisse, Text oder JSON-Dateien importieren | Karten, Sprachen und optionale Notizen, ohne Lernstände und Bilder |
 | **CSV** | Listen als Datei importieren, exportieren oder teilen | Karten und Notizen, ohne Lernstände und Bilder |
 | **ZIP** | Vollständige Sicherung oder Umzug auf ein anderes Gerät | Listen, Lernstände, Bewertungen und Scanbilder |
 

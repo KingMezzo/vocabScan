@@ -1,6 +1,12 @@
 package de.vocabscan.ui
 
 import android.content.Context
+import android.content.Intent
+import de.vocabscan.data.JsonDeckCodec
+import de.vocabscan.data.JsonShare
+import de.vocabscan.data.SharedDeck
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import android.os.SystemClock
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -32,6 +38,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.onStart
@@ -63,7 +70,15 @@ data class StudySession(
         },
     )
 }
+data class JsonImportDraft(
+    val target: Deck? = null, val folderId: String? = null,
+    val text: String = "", val shared: SharedDeck? = null, val error: String? = null,
+    val loading: Boolean = false, val fromShare: Boolean = false,
+    val token: String = UUID.randomUUID().toString(),
+)
+
 data class EditorState(
+    val jsonImport: JsonImportDraft? = null,
     val canUndoImport: Boolean = false,
     val busy: Boolean = false,
     val draft: ImportDraft? = null,
@@ -102,6 +117,8 @@ class VocabViewModel(
     val scanPages = repository.scanPages.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val selectedDeckId = savedState.getStateFlow<String?>("selectedDeckId", null)
     private val mutableState = MutableStateFlow(EditorState())
+    private var jsonJob: Job? = null
+    private var shareJob: Job? = null
     private val importHistory = ArrayDeque<ImportDraft>()
     private var lastImportEditKey: String? = null
     private val temporaryScans = mutableSetOf<Uri>()
@@ -254,6 +271,98 @@ class VocabViewModel(
         selectDeck(id)
         showMessage("${words.size} Karten per QR-Code importiert.")
     }
+    fun openJsonImport(target: Deck? = null, folderId: String? = null) {
+        jsonJob?.cancel()
+        mutableState.update { it.copy(jsonImport = JsonImportDraft(target, folderId)) }
+    }
+
+    fun closeJsonImport() {
+        if (mutableState.value.busy) return
+        jsonJob?.cancel()
+        mutableState.update { it.copy(jsonImport = null) }
+    }
+
+    fun updateJsonText(text: String) {
+        if (mutableState.value.busy) return
+        val draft = mutableState.value.jsonImport ?: return
+        jsonJob?.cancel()
+        if (text.length > JsonDeckCodec.MAX_BYTES) {
+            mutableState.update { it.copy(jsonImport = draft.copy(text = "", shared = null,
+                loading = false, error = "Das JSON ist zu groß (maximal 1 MB).")) }
+            return
+        }
+        mutableState.update { it.copy(jsonImport = draft.copy(text = text, shared = null,
+            error = null, loading = text.isNotBlank())) }
+        if (text.isBlank()) return
+        jsonJob = viewModelScope.launch {
+            delay(200)
+            val result = withContext(Dispatchers.Default) {
+                runCatching {
+                    JsonDeckCodec.decode(text).also { shared ->
+                        draft.target?.let { JsonDeckCodec.requireCompatible(shared, it) }
+                    }
+                }
+            }
+            mutableState.update { state -> state.copy(jsonImport = state.jsonImport?.let {
+                if (it.token != draft.token || it.text != text) it else it.copy(
+                    shared = result.getOrNull(), error = result.exceptionOrNull()?.message, loading = false)
+            }) }
+        }
+    }
+
+    fun readJsonFile(uri: Uri) {
+        loadJsonText {
+            require(uri.scheme in setOf("content", "file")) { "Diese Datei kann nicht geöffnet werden." }
+            context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use(JsonDeckCodec::readText)
+                ?: error("Datei konnte nicht geöffnet werden.")
+        }
+    }
+
+    fun receiveJsonShare(intent: Intent) {
+        shareJob?.cancel()
+        shareJob = viewModelScope.launch {
+            state.first { !it.busy }
+            openJsonImport()
+            mutableState.update { it.copy(jsonImport = it.jsonImport?.copy(fromShare = true)) }
+            loadJsonText { JsonShare.read(context, intent) }
+        }
+    }
+
+    private fun loadJsonText(read: () -> String) {
+        if (mutableState.value.busy) return
+        val draft = mutableState.value.jsonImport ?: return
+        jsonJob?.cancel()
+        mutableState.update { it.copy(jsonImport = draft.copy(loading = true, shared = null, error = null)) }
+        jsonJob = viewModelScope.launch {
+            try {
+                val text = withContext(Dispatchers.IO) { read() }
+                updateJsonText(text)
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (error: Exception) {
+                mutableState.update { it.copy(jsonImport = it.jsonImport?.copy(loading = false,
+                    error = error.message ?: "JSON konnte nicht gelesen werden.")) }
+            }
+        }
+    }
+
+    fun confirmJsonImport(onSaved: () -> Unit) = operation {
+        val draft = mutableState.value.jsonImport ?: return@operation
+        if (draft.shared == null || draft.loading) return@operation
+        try {
+            val result = withContext(Dispatchers.IO) { repository.importJson(draft.text, draft.target?.id, draft.folderId) }
+            selectDeck(result.deckId)
+            val shared = draft.shared
+            val deck = draft.target ?: Deck("", shared.name, shared.language, type = shared.type, targetLanguage = shared.targetLanguage)
+            mutableState.update { it.copy(jsonImport = null,
+                message = deck.countLabel(result.imported) + " importiert. ${result.skipped} identische Paare übersprungen.") }
+            onSaved()
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (error: Exception) {
+            mutableState.update { it.copy(jsonImport = it.jsonImport?.copy(
+                error = error.message ?: "Import fehlgeschlagen. Bitte erneut versuchen.")) }
+        }
+    }
+
     fun importCardText(deckId: String, text: String, delimiter: Char, onSaved: () -> Unit) = operation {
         val count = repository.importCardText(deckId, text, delimiter)
         onSaved()

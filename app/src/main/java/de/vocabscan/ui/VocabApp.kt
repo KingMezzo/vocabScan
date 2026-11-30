@@ -45,6 +45,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import de.vocabscan.VocabScanApplication
+import de.vocabscan.ui.components.AppScreenTitle
 import de.vocabscan.ui.components.ReleaseNotesDialog
 import de.vocabscan.ui.components.UpdateDialog
 import androidx.core.content.ContextCompat
@@ -401,7 +402,7 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-                title = { Text(when {
+                title = { AppScreenTitle(when {
                     state.draft != null -> "Import prüfen"
                     showWordEditor && state.session != null -> if (editingDeck?.deck?.isFlashcards == true) "Karte bearbeiten" else "Vokabel bearbeiten"
                     state.session != null -> "Lernen"
@@ -414,7 +415,7 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
                     currentTab == MainTab.LIBRARY && libraryFolder != null -> "Bibliothek"
                     currentTab == MainTab.LEARN || currentTab == MainTab.LIBRARY -> "VocabScan"
                     else -> currentTab.title
-                }, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                }) },
                 navigationIcon = {
                     if (selectedId != null || showGlobalSearch || (currentTab == MainTab.LIBRARY && (libraryFolderId != null || libraryArchived)) ||
                         showWordEditor || state.draft != null || state.session != null || state.summary != null) IconButton(
@@ -620,6 +621,7 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
                     onManage = { managedDeckId = selected.deck.id },
                     onAddWord = { editingWordId = null; showWordEditor = true },
                     onImportText = { showCardTextImport = true },
+                    onImportJson = { model.openJsonImport(selected.deck) },
                     onShareQr = { shareQrDeckId = selected.deck.id },
                     onShareCsv = { shareCsv(setOf(selected.deck.id)) },
                     onStudy = {
@@ -805,6 +807,7 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
     }
     if (showLibraryAdd) LibraryAddSheet(onDismiss = { showLibraryAdd = false },
         busy = locked,
+        onJson = { showLibraryAdd = false; model.openJsonImport(folderId = libraryFolderId) },
         onCreate = { model.clearMessage(); showLibraryAdd = false; libraryArchived = false; showDeckDialog = true },
         onFolder = { showLibraryAdd = false; showFolderDialog = true },
         onQr = { showLibraryAdd = false; libraryArchived = false; beginQrImport() },
@@ -850,6 +853,14 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
         dismissButton = { TextButton(onClick = { qrPending = null; qrCollector = DeckQrCodec.Collector() }) { Text("Abbrechen") } },
     ) }
 
+    state.jsonImport?.let { draft ->
+        JsonImportDialog(draft, locked, onDismiss = model::closeJsonImport,
+            onTextChange = model::updateJsonText, onReadFile = model::readJsonFile,
+            onImport = { model.confirmJsonImport {
+                currentTab = MainTab.LIBRARY
+                showWordEditor = false; detailWordId = null; showGlobalSearch = false
+            } })
+    }
     if (showCardTextImport && selected != null) CardTextImportDialog(locked,
         onDismiss = { showCardTextImport = false }, onReadFile = model::readCardFile,
         onImport = { text, delimiter -> model.importCardText(selected.deck.id, text, delimiter) { showCardTextImport = false } })

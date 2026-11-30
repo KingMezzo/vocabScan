@@ -16,7 +16,7 @@ import de.vocabscan.data.StudyLanguage
 @Composable
 fun DeckDialog(initial: Deck?, onDismiss: () -> Unit, onSave: (String, StudyLanguage, StudyLanguage) -> Unit,
     busy: Boolean = false, previewName: String = "", previewTarget: StudyLanguage = StudyLanguage.GERMAN,
-    errorMessage: String? = null) {
+    errorMessage: String? = null, dismissLabel: String = "Abbrechen") {
     var name by rememberSaveable(initial?.id) { mutableStateOf(initial?.name ?: previewName) }
     var languageCode by rememberSaveable(initial?.id) { mutableStateOf(initial?.language ?: "en") }
     var targetCode by rememberSaveable(initial?.id) { mutableStateOf(initial?.targetLanguage ?: previewTarget.code) }
@@ -42,7 +42,7 @@ fun DeckDialog(initial: Deck?, onDismiss: () -> Unit, onSave: (String, StudyLang
         },
         confirmButton = { Button(onClick = { onSave(name, StudyLanguage.fromCode(languageCode), StudyLanguage.fromCode(targetCode)) },
             enabled = !busy && name.isNotBlank()) { Text(if (initial == null) "Liste erstellen" else "Speichern") } },
-        dismissButton = { TextButton(onClick = onDismiss, enabled = !busy) { Text("Abbrechen") } },
+        dismissButton = { TextButton(onClick = onDismiss, enabled = !busy) { Text(dismissLabel) } },
     )
 }
 
