@@ -139,7 +139,7 @@ fun LibraryAddSheet(onDismiss: () -> Unit, onCreate: () -> Unit, onFolder: () ->
         onDismiss = onDismiss,
         onBack = if (importing) ({ importing = false }) else null,
         options = if (importing) listOf(
-            TransferOption("KI-Prompt / JSON", Icons.Outlined.AutoAwesome,
+            TransferOption("Lernmaterialien importieren", Icons.Outlined.AutoAwesome,
                 description = "Mit KI aus Lernmaterialien eine Liste erstellen", enabled = !busy, onClick = onJson),
             TransferOption("QR-Code", Icons.Outlined.QrCodeScanner,
                 description = "Eine geteilte Liste scannen", enabled = !busy, onClick = onQr),

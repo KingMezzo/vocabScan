@@ -51,7 +51,7 @@ Für allgemeine Lernkarten sind `type: "LERNKARTEN"`, `language: ""` und `target
 - `name` und beide Kartenseiten dürfen nach Entfernen äußerer Leerzeichen nicht leer sein.
 - Optionale Kartentexte: `note`, `termAlternatives`, `translationAlternatives`, `chapter`, `tags`. Alle sind Strings, keine Arrays oder `null`. `isFavorite` ist optional und ein Boolean.
 - Alternative Antworten mit Zeilenumbrüchen trennen, Tags mit Kommas. Mehrzeilige Texte und Markdown sind erlaubt; JSON-Escapes müssen gültig sein.
-- Maximal 1.000.000 UTF-8-Bytes, 5.000 Karten und 32 Verschachtelungsebenen.
+- Maximal 1.000.000 UTF-8-Bytes, 300 Karten und 32 Verschachtelungsebenen.
 - Reines JSON sowie ein einzelner Markdown-Codeblock mit optionalem `json`-Sprachkennzeichen werden akzeptiert. Ein führendes UTF-8-BOM ist erlaubt. Zusätzlicher Begleittext, doppelte Feldnamen und ungültige Feldtypen werden abgelehnt.
 - Unbekannte Felder werden für kompatible Erweiterungen ignoriert. Andere Formatversionen werden ausdrücklich abgelehnt; inkompatible Änderungen benötigen einen neuen Versionsdecoder.
 - Bei einer bestehenden Zielliste müssen Typ und beide Sprachcodes exakt passen. Der JSON-Listenname benennt die Zielliste nicht um.
@@ -59,3 +59,5 @@ Für allgemeine Lernkarten sind `type: "LERNKARTEN"`, `language: ""` und `target
 - IDs, Lernstände und Scanbilder werden aus diesem Format nicht übernommen. Für vollständige Sicherungen weiterhin ZIP verwenden.
 
 Der KI-Prompt wird lokal aus Kartenart und Sprachpaar erzeugt. Die App sendet keine Lernmaterialien an einen KI-Dienst.
+
+Vor dem Kopieren wird gefragt, ob die Materialien bereits im gewählten KI-Chat liegen. Die Anweisung verwendet entweder diesen Chat-Kontext oder die manuell derselben Nachricht beigefügten Materialien. Nach dem Kopieren öffnet sich automatisch die Antwort-Eingabe. Die Anweisung fordert bei mehr als 300 Karten oder 1 MB eine Aufteilung ohne stillschweigende Kürzung.

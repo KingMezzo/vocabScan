@@ -45,12 +45,14 @@ class JsonDeckCodecTest {
         DeckType.entries.forEach { type ->
             StudyLanguage.entries.forEach { source ->
                 StudyLanguage.entries.forEach { target ->
-                    val prompt = AiImportPrompt.create(type, source, target)
+                    for (inChat in listOf(true, false)) {
+                    val prompt = AiImportPrompt.create(type, source, target, inChat)
                     val example = prompt.substring(prompt.indexOf("{"), prompt.lastIndexOf("}") + 1)
                     val decoded = JsonDeckCodec.decode(example)
                     assertEquals(type, decoded.type)
                     assertEquals(if (type.isFlashcards) "" else source.code, decoded.language)
                     assertEquals(if (type.isFlashcards) "" else target.code, decoded.targetLanguage)
+                    }
                 }
             }
         }
@@ -83,6 +85,10 @@ class JsonDeckCodecTest {
     }
 
     @Test fun enforcesCardByteAndNestingLimits() {
+        val boundary = sample().put("words", JSONArray().apply {
+            repeat(300) { put(JSONObject().put("term", "a").put("translation", "b")) }
+        })
+        assertEquals(300, JsonDeckCodec.decode(boundary.toString()).words.size)
         val many = sample().put("words", JSONArray().apply {
             repeat(JsonDeckCodec.MAX_WORDS + 1) { put(JSONObject().put("term", "a").put("translation", "b")) }
         })

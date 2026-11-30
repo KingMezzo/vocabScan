@@ -17,8 +17,8 @@ fun DeckImportSheet(isFlashcards: Boolean, busy: Boolean, onDismiss: () -> Unit,
             add(TransferOption("Bilder importieren", Icons.Outlined.PhotoLibrary,
                 enabled = !busy, onClick = onPhoto))
         }
-        add(TransferOption("KI-Prompt / JSON", Icons.Outlined.AutoAwesome,
-            description = "Prompt kopieren oder fertiges JSON importieren",
+        add(TransferOption("Lernmaterialien importieren", Icons.Outlined.AutoAwesome,
+            description = "Mit KI als Vokabeln oder Lernkarten aufbereiten",
             enabled = !busy, onClick = onImportJson))
         add(TransferOption("Text oder CSV importieren", Icons.Outlined.Description,
             enabled = !busy, onClick = onImportText))

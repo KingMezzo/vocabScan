@@ -8,6 +8,13 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -36,11 +43,13 @@ import de.vocabscan.ui.components.StudyLanguageField
 fun JsonImportDialog(
     draft: JsonImportDraft, busy: Boolean, onDismiss: () -> Unit,
     onTextChange: (String) -> Unit, onReadFile: (Uri) -> Unit, onImport: () -> Unit,
-    previewInput: Boolean = false,
+    previewInput: Boolean = false, previewStep: Int? = null,
 ) {
-    var inputStep by rememberSaveable(draft.token) {
-        mutableStateOf(previewInput || draft.fromShare || draft.text.isNotBlank())
+    var step by rememberSaveable(draft.token) {
+        mutableIntStateOf(previewStep ?: if (previewInput || draft.fromShare || draft.text.isNotBlank()) 2 else 0)
     }
+    var materialsInChat by rememberSaveable(draft.token) { mutableStateOf<Boolean?>(null) }
+    var copied by rememberSaveable(draft.token) { mutableStateOf(false) }
     var type by rememberSaveable(draft.token) { mutableStateOf(draft.target?.type ?: DeckType.SPRACHE) }
     var source by rememberSaveable(draft.token) {
         mutableStateOf(StudyLanguage.fromCode(draft.target?.language ?: "en"))
@@ -52,12 +61,18 @@ fun JsonImportDialog(
     var notice by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val clipboard = remember(context) { context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager }
-    val prompt = remember(type, source, target) { AiImportPrompt.create(type, source, target) }
+    val prompt = remember(type, source, target, materialsInChat) { AiImportPrompt.create(type, source, target, materialsInChat == true) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) { notice = null; onReadFile(uri) }
     }
     val locked = busy || draft.loading
-    fun back() { if (inputStep) inputStep = false else onDismiss() }
+    fun back() { if (step > 0) step-- else onDismiss() }
+    fun pasteAnswer() {
+        val clip = clipboard.primaryClip
+        val text = if (clip != null && clip.itemCount > 0) clip.getItemAt(0).text?.toString() else null
+        if (text.isNullOrBlank()) notice = "Die Zwischenablage enthält keinen Text."
+        else { notice = null; onTextChange(text) }
+    }
 
     Dialog(onDismissRequest = { if (!busy) onDismiss() },
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = false)) {
@@ -66,7 +81,7 @@ fun JsonImportDialog(
             Scaffold(
                 modifier = Modifier.imePadding(),
                 topBar = { TopAppBar(
-                    title = { Text(if (inputStep) "JSON importieren" else "Mit KI importieren") },
+                    title = { Text(when (step) { 0 -> "Lernmaterialien importieren"; 1 -> "Import vorbereiten"; else -> "KI-Antwort einfügen" }) },
                     navigationIcon = { IconButton(onClick = { back() }, enabled = !busy) {
                         Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Zurück")
                     } },
@@ -80,111 +95,153 @@ fun JsonImportDialog(
                             contentAlignment = Alignment.Center) {
                             Column(Modifier.widthIn(max = 760.dp).fillMaxWidth(),
                                 horizontalAlignment = Alignment.CenterHorizontally) {
-                                if (!inputStep && notice == "Prompt kopiert.") Text(
-                                    "Prompt kopiert.", style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(bottom = 8.dp))
                                 Button(
                                     onClick = {
-                                        if (inputStep) onImport() else {
-                                            clipboard.setPrimaryClip(ClipData.newPlainText("VocabScan KI-Prompt", prompt))
-                                            notice = "Prompt kopiert."
+                                        when (step) {
+                                            0 -> step = 1
+                                            1 -> {
+                                                clipboard.setPrimaryClip(ClipData.newPlainText("VocabScan Anweisung", prompt))
+                                                copied = true
+                                                notice = null
+                                                step = 2
+                                            }
+                                            else -> if (draft.shared != null) onImport() else pasteAnswer()
                                         }
                                     },
-                                    enabled = if (inputStep) !locked && draft.shared != null else !busy,
+                                    enabled = !locked && (step != 0 || materialsInChat != null),
                                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                                ) { Text(if (inputStep) "Importieren" else "Prompt kopieren") }
-                                if (!inputStep) TextButton(onClick = { notice = null; inputStep = true }, enabled = !busy) {
-                                    Text("JSON einfügen")
+                                ) { Text(when (step) {
+                                    0 -> "Weiter"
+                                    1 -> "Anweisung kopieren"
+                                    else -> if (draft.shared == null) "Antwort aus Zwischenablage einfügen"
+                                        else if (draft.shared.type.isFlashcards) "Lernkarten importieren" else "Vokabeln importieren"
+                                }) }
+                                if (step < 2) TextButton(onClick = { step = 2; copied = false }, enabled = !busy) {
+                                    Text("Ich habe bereits eine KI-Antwort")
                                 }
                             }
                         }
                     }
                 },
             ) { padding ->
-                Column(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()
-                    .verticalScroll(rememberScrollState()).padding(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally) {
-                    Column(Modifier.widthIn(max = 760.dp).fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(24.dp)) {
-                        if (!inputStep) {
-                            Text("Wähle Kartenart und Sprachen. Füge den Prompt zusammen mit deinem Lernmaterial in eine KI ein und importiere anschließend ihre JSON-Antwort.",
-                                style = MaterialTheme.typography.bodyLarge)
-                            OutlinedCard(Modifier.fillMaxWidth()) {
-                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                                    if (draft.target != null) {
-                                        Text("Zielliste: " + draft.target.name, style = MaterialTheme.typography.titleMedium)
-                                        Text(draft.target.subjectLabel, style = MaterialTheme.typography.bodyMedium)
-                                    } else {
-                                        Column(Modifier.selectableGroup()) {
-                                            DeckType.entries.forEach { option ->
-                                                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                                    .selectable(type == option, enabled = !busy, role = Role.RadioButton,
-                                                        onClick = { type = option; notice = null }),
-                                                    verticalAlignment = Alignment.CenterVertically) {
-                                                    RadioButton(selected = type == option, onClick = null, enabled = !busy)
-                                                    Spacer(Modifier.width(8.dp))
-                                                    Text(if (option.isFlashcards) "Lernkarten" else "Sprache")
+                AnimatedContent(targetState = step, label = "Import-Schritt",
+                    modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize(),
+                    transitionSpec = {
+                        val direction = if (targetState > initialState) 1 else -1
+                        (fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 12 * direction })
+                            .togetherWith(fadeOut(tween(160)) + slideOutHorizontally(tween(220)) { -it / 12 * direction })
+                    }) { page ->
+                    Column(Modifier.fillMaxSize()
+                        .verticalScroll(rememberScrollState()).padding(16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally) {
+                        Column(Modifier.widthIn(max = 760.dp).fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(24.dp)) {
+                            if (page == 0) {
+                                Text(if (draft.target?.isFlashcards == true) "Lernmaterialien als Lernkarten importieren"
+                                    else "Lernmaterialien als Vokabeln importieren", style = MaterialTheme.typography.titleLarge)
+                                Text("Lass eine KI deine Materialien aufbereiten und übernimm die Antwort in deine Liste.",
+                                    style = MaterialTheme.typography.bodyLarge)
+                                Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text("Sind deine Lernmaterialien bereits in dem KI-Chat, den du verwenden möchtest?",
+                                        style = MaterialTheme.typography.titleMedium)
+                                    listOf(true to "Ja, die Materialien sind bereits im Chat.",
+                                        false to "Nein, ich muss sie noch hinzufügen.").forEach { (value, label) ->
+                                        OutlinedCard(Modifier.fillMaxWidth().selectable(
+                                            selected = materialsInChat == value, enabled = !busy, role = Role.RadioButton,
+                                            onClick = { materialsInChat = value })) {
+                                            Row(Modifier.heightIn(min = 64.dp).padding(16.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                RadioButton(selected = materialsInChat == value, onClick = null, enabled = !busy)
+                                                Text(label)
+                                            }
+                                        }
+                                    }
+                                }
+                            } else if (page == 1) {
+                                Text(if (materialsInChat == true) "Die Anweisung verwendet die Lernmaterialien aus deinem bestehenden KI-Chat."
+                                    else "Füge die Anweisung in eine KI ein. Hänge deine Dateien oder Bilder manuell an dieselbe Nachricht an oder füge deinen Lerntext darunter ein.",
+                                    style = MaterialTheme.typography.bodyLarge)
+                                OutlinedCard(Modifier.fillMaxWidth()) {
+                                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                        if (draft.target != null) {
+                                            Text("Zielliste: " + draft.target.name, style = MaterialTheme.typography.titleMedium)
+                                            Text(draft.target.subjectLabel, style = MaterialTheme.typography.bodyMedium)
+                                        } else {
+                                            Column(Modifier.selectableGroup()) {
+                                                DeckType.entries.forEach { option ->
+                                                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                                        .selectable(type == option, enabled = !busy, role = Role.RadioButton,
+                                                            onClick = { type = option; notice = null }),
+                                                        verticalAlignment = Alignment.CenterVertically) {
+                                                        RadioButton(selected = type == option, onClick = null, enabled = !busy)
+                                                        Spacer(Modifier.width(8.dp))
+                                                        Text(if (option.isFlashcards) "Lernkarten" else "Sprache")
+                                                    }
+                                                }
+                                            }
+                                            if (!type.isFlashcards) {
+                                                StudyLanguageField("Vorderseite", source, !busy) { source = it; notice = null }
+                                                StudyLanguageField(if (source == target) "Erklärung / Synonym" else "Rückseite", target, !busy) {
+                                                    target = it; notice = null
                                                 }
                                             }
                                         }
-                                        if (!type.isFlashcards) {
-                                            StudyLanguageField("Vorderseite", source, !busy) { source = it; notice = null }
-                                            StudyLanguageField(if (source == target) "Erklärung / Synonym" else "Rückseite", target, !busy) {
-                                                target = it; notice = null
-                                            }
+                                    }
+                                }
+                                OutlinedCard(Modifier.fillMaxWidth()) {
+                                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text("Deine fertige Anweisung", style = MaterialTheme.typography.titleMedium)
+                                        Text("Für ChatGPT, Claude oder eine andere KI. Kartenart und Sprachen sind in der Anweisung bereits enthalten.",
+                                            style = MaterialTheme.typography.bodyMedium)
+                                        TextButton(onClick = { showPrompt = !showPrompt }) {
+                                            Text(if (showPrompt) "Anweisung ausblenden" else "Anweisung ansehen")
+                                        }
+                                        if (showPrompt) SelectionContainer {
+                                            Text(prompt, style = MaterialTheme.typography.bodySmall,
+                                                modifier = Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()))
                                         }
                                     }
                                 }
-                            }
-                            OutlinedCard(Modifier.fillMaxWidth()) {
-                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text("Dein fertiger KI-Prompt", style = MaterialTheme.typography.titleMedium)
-                                    Text("Kopiere den Prompt und füge ihn zusammen mit deinen Materialien in ChatGPT, Claude oder eine andere KI ein.",
+                            } else {
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    if (copied) Text("Anweisung kopiert.", style = MaterialTheme.typography.titleMedium,
+                                        color = MaterialTheme.colorScheme.primary)
+                                    Text(when {
+                                        copied && materialsInChat == true -> "Öffne deinen bestehenden KI-Chat und füge die Anweisung ein. Kopiere anschließend die vollständige Antwort und kehre hierher zurück."
+                                        copied -> "Füge die Anweisung in einen KI-Chat ein. Hänge deine Lernmaterialien manuell an dieselbe Nachricht an oder füge sie darunter ein. Kopiere anschließend die vollständige Antwort und kehre hierher zurück."
+                                        else -> "Füge die vollständige KI-Antwort ein und prüfe die Vorschau."
+                                    }, style = MaterialTheme.typography.bodyLarge)
+                                    Text(if (draft.target == null) "Beim Import wird eine neue Liste angelegt."
+                                        else "Zielliste: " + draft.target.name, style = MaterialTheme.typography.bodyMedium)
+                                }
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        if (draft.shared != null) TextButton(onClick = { pasteAnswer() }, enabled = !locked) {
+                                            Text("Andere Antwort einfügen")
+                                        }
+                                        TextButton(onClick = {
+                                            picker.launch(arrayOf("application/json", "text/json", "text/plain"))
+                                        }, enabled = !locked) { Text("Datei öffnen") }
+                                    }
+                                    OutlinedTextField(draft.text, { notice = null; onTextChange(it) },
+                                        label = { Text("KI-Antwort") }, placeholder = { Text("Antwort hier einfügen") },
+                                        minLines = 5, maxLines = 8, enabled = !busy,
+                                        isError = draft.error != null, modifier = Modifier.fillMaxWidth())
+                                    notice?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                                }
+                                when {
+                                    locked -> {
+                                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            LinearProgressIndicator(Modifier.fillMaxWidth())
+                                            Text(if (busy) "Karten werden importiert …" else "Antwort wird geprüft …")
+                                        }
+                                    }
+                                    draft.error != null -> Text(draft.error, color = MaterialTheme.colorScheme.error,
                                         style = MaterialTheme.typography.bodyMedium)
-                                    TextButton(onClick = { showPrompt = !showPrompt }) {
-                                        Text(if (showPrompt) "Prompt ausblenden" else "Prompt ansehen")
-                                    }
-                                    if (showPrompt) SelectionContainer {
-                                        Text(prompt, style = MaterialTheme.typography.bodySmall,
-                                            modifier = Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()))
-                                    }
+                                    draft.shared != null -> JsonImportPreview(draft.shared)
+                                    else -> Text("Noch keine Antwort eingefügt.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                            }
-                        } else {
-                            Text(if (draft.target == null) "Das JSON legt eine neue Liste an. Prüfe Kartenart, Sprachen und Inhalte vor dem Import."
-                                else "Die Karten werden zu „" + draft.target.name + "“ hinzugefügt. Identische Paare werden übersprungen.",
-                                style = MaterialTheme.typography.bodyLarge)
-                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    TextButton(onClick = {
-                                        notice = null
-                                        val clip = clipboard.primaryClip
-                                        val text = if (clip != null && clip.itemCount > 0) clip.getItemAt(0).text?.toString() else null
-                                        if (text.isNullOrBlank()) notice = "Die Zwischenablage enthält keinen Text."
-                                        else onTextChange(text)
-                                    }, enabled = !locked) { Text("Aus Zwischenablage") }
-                                    TextButton(onClick = {
-                                        picker.launch(arrayOf("application/json", "text/json", "text/plain"))
-                                    }, enabled = !locked) { Text("Datei öffnen") }
-                                }
-                                OutlinedTextField(draft.text, { notice = null; onTextChange(it) },
-                                    label = { Text("JSON-Antwort") }, placeholder = { Text("JSON aus der KI hier einfügen") },
-                                    minLines = 5, maxLines = 8, enabled = !busy,
-                                    isError = draft.error != null, modifier = Modifier.fillMaxWidth())
-                                notice?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                            }
-                            when {
-                                locked -> {
-                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        LinearProgressIndicator(Modifier.fillMaxWidth())
-                                        Text(if (busy) "Karten werden importiert …" else "JSON wird geprüft …")
-                                    }
-                                }
-                                draft.error != null -> Text(draft.error, color = MaterialTheme.colorScheme.error,
-                                    style = MaterialTheme.typography.bodyMedium)
-                                draft.shared != null -> JsonImportPreview(draft.shared)
-                                else -> Text("Noch kein JSON eingefügt.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -239,4 +296,14 @@ private fun JsonImportPreview(shared: SharedDeck) {
 @Preview(name = "JSON-Import · Lädt", showBackground = true)
 @Composable private fun JsonImportLoadingPreview() = VocabTheme(ThemeMode.DARK) {
     JsonImportDialog(JsonImportDraft(loading = true), false, {}, {}, {}, {}, previewInput = true)
+}
+
+
+@Preview(name = "Vorbereitung · Hell", showBackground = true)
+@Composable private fun ImportPreparationLightPreview() = VocabTheme(ThemeMode.LIGHT) {
+    JsonImportDialog(JsonImportDraft(), false, {}, {}, {}, {}, previewStep = 1)
+}
+@Preview(name = "Vorbereitung · Dunkel", showBackground = true)
+@Composable private fun ImportPreparationDarkPreview() = VocabTheme(ThemeMode.DARK) {
+    JsonImportDialog(JsonImportDraft(), false, {}, {}, {}, {}, previewStep = 1)
 }

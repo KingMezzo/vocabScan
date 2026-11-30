@@ -28,7 +28,7 @@ class TransferOptionsTest {
         } }
         compose.onNodeWithText("Arbeitsblatt scannen").assertDoesNotExist()
         compose.onNodeWithText("Bilder importieren").assertDoesNotExist()
-        listOf("Arbeitsblatt scannen", "Bilder importieren", "Text oder CSV importieren", "KI-Prompt / JSON").forEach { method ->
+        listOf("Arbeitsblatt scannen", "Bilder importieren", "Text oder CSV importieren", "Lernmaterialien importieren").forEach { method ->
             compose.onNodeWithText("Importieren").performClick()
             compose.onNodeWithText(method).performClick()
             compose.onNodeWithText(method).assertDoesNotExist()
@@ -51,7 +51,7 @@ class TransferOptionsTest {
         } }
         compose.onNodeWithText("QR-Code").assertDoesNotExist()
         compose.onNodeWithText("Importieren").performClick()
-        listOf("QR-Code", "CSV-Datei", "Sicherung wiederherstellen", "KI-Prompt / JSON").forEach { method ->
+        listOf("QR-Code", "CSV-Datei", "Sicherung wiederherstellen", "Lernmaterialien importieren").forEach { method ->
             compose.onNodeWithText(method).performClick()
         }
         compose.runOnIdle { assertEquals(listOf("qr", "csv", "restore", "json"), calls) }
@@ -67,9 +67,9 @@ class TransferOptionsTest {
         compose.onNodeWithText("Arbeitsblatt scannen").assertDoesNotExist()
         compose.onNodeWithText("Bilder importieren").assertDoesNotExist()
         compose.onNodeWithText("Text oder CSV importieren").assertIsEnabled()
-        compose.onNodeWithText("KI-Prompt / JSON").assertIsEnabled()
+        compose.onNodeWithText("Lernmaterialien importieren").assertIsEnabled()
         compose.runOnIdle { busy.value = true }
         compose.onNodeWithText("Text oder CSV importieren").assertIsNotEnabled()
-        compose.onNodeWithText("KI-Prompt / JSON").assertIsNotEnabled()
+        compose.onNodeWithText("Lernmaterialien importieren").assertIsNotEnabled()
     }
 }

@@ -40,8 +40,8 @@ class JsonImportAppFlowTest {
 
     private fun awaitImport() {
         compose.waitUntil(15_000) {
-            compose.onAllNodesWithText("JSON importieren").fetchSemanticsNodes().isNotEmpty() &&
-                compose.onAllNodes(hasText("Importieren") and isEnabled() and hasClickAction()).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithText("KI-Antwort einfügen").fetchSemanticsNodes().isNotEmpty() &&
+                compose.onAllNodes(hasText("Lernkarten importieren") and isEnabled() and hasClickAction()).fetchSemanticsNodes().isNotEmpty()
         }
     }
     private fun cleanup(name: String) = runBlocking {
@@ -57,13 +57,13 @@ class JsonImportAppFlowTest {
             ActivityScenario.launch<MainActivity>(intent(text)).use { scenario ->
                 awaitImport()
                 assertFalse(runBlocking { repository.fullSnapshot().decks.any { it.name == name } })
-                compose.onNodeWithText("JSON-Antwort").assertTextContains(text)
+                compose.onNodeWithText("KI-Antwort").assertTextContains(text)
                 scenario.recreate()
                 awaitImport()
-                compose.onNodeWithText("JSON-Antwort").assertTextContains(text)
-                compose.onNode(hasText("Importieren") and hasClickAction()).performClick()
+                compose.onNodeWithText("KI-Antwort").assertTextContains(text)
+                compose.onNode(hasText("Lernkarten importieren") and hasClickAction()).performClick()
                 compose.waitUntil(15_000) {
-                    compose.onAllNodesWithText("JSON importieren").fetchSemanticsNodes().isEmpty()
+                    compose.onAllNodesWithText("KI-Antwort einfügen").fetchSemanticsNodes().isEmpty()
                 }
                 val snapshot = runBlocking { repository.fullSnapshot() }
                 val deck = snapshot.decks.single { it.name == name }
@@ -81,17 +81,41 @@ class JsonImportAppFlowTest {
             compose.waitForIdle()
             var originalIntent: Intent? = null
             scenario.onActivity { originalIntent = Intent(it.intent); it.startActivity(intent("{\"words\":[]}")) }
-            compose.waitUntil(15_000) { compose.onAllNodesWithText("JSON importieren").fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(15_000) { compose.onAllNodesWithText("KI-Antwort einfügen").fetchSemanticsNodes().isNotEmpty() }
             compose.waitUntil(15_000) {
-                compose.onAllNodesWithText("JSON wird geprüft …").fetchSemanticsNodes().isEmpty()
+                compose.onAllNodesWithText("Antwort wird geprüft …").fetchSemanticsNodes().isEmpty()
             }
-            compose.onNode(hasText("Importieren") and hasClickAction()).assertIsNotEnabled()
+            compose.onNode(hasText("Lernkarten importieren") and hasClickAction()).assertDoesNotExist()
             scenario.onActivity { it.startActivity(intent(data(name))) }
             awaitImport()
             compose.onNodeWithContentDescription("Import schließen").performClick()
             assertFalse(runBlocking { repository.fullSnapshot().decks.any { it.name == name } })
             // ActivityScenario matches lifecycle events against the original launch intent.
             scenario.onActivity { it.intent = originalIntent }
+        }
+    }
+
+    @Test fun existingChatChoiceSurvivesRecreationAndCopiesContextPrompt() {
+        prepare()
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            compose.onNode(hasText("Bibliothek") and hasClickAction()).performClick()
+            compose.onNodeWithContentDescription("Zur Bibliothek hinzufügen").performClick()
+            compose.onNodeWithText("Importieren").performClick()
+            compose.onNodeWithText("Lernmaterialien importieren").performClick()
+            compose.onNodeWithText("Weiter").assertIsNotEnabled()
+            compose.onNodeWithText("Ja, die Materialien sind bereits im Chat.").performClick()
+            scenario.recreate()
+            compose.onNodeWithText("Weiter").assertIsEnabled().performClick()
+            compose.onNodeWithText("Anweisung kopieren").performClick()
+            compose.onNodeWithText("KI-Antwort einfügen").assertIsDisplayed()
+            scenario.onActivity {
+                val clipboard = it.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                assertTrue(clipboard.primaryClip!!.getItemAt(0).text.toString()
+                    .startsWith("Erstelle aus den Lernmaterialien, die ich bereits in diesem Chat"))
+            }
+            compose.onNodeWithContentDescription("Zurück").performClick()
+            compose.onNodeWithText("Import vorbereiten").assertIsDisplayed()
+            compose.onNodeWithContentDescription("Import schließen").performClick()
         }
     }
 
@@ -105,38 +129,42 @@ class JsonImportAppFlowTest {
                 compose.onNode(hasText("Bibliothek") and hasClickAction()).performClick()
                 compose.onNodeWithContentDescription("Zur Bibliothek hinzufügen").performClick()
                 compose.onNodeWithText("Importieren").performClick()
-                compose.onNodeWithText("KI-Prompt / JSON").performClick()
+                compose.onNodeWithText("Lernmaterialien importieren").performClick()
+                compose.onNodeWithText("Weiter").assertIsNotEnabled()
+                compose.onNodeWithText("Nein, ich muss sie noch hinzufügen.").performClick()
+                compose.onNodeWithText("Weiter").performClick()
                 compose.onNodeWithText("Lernkarten", substring = false).performClick()
-                compose.onNodeWithText("Prompt kopieren").assertIsDisplayed().performClick()
+                compose.onNodeWithText("Anweisung kopieren").assertIsDisplayed().performClick()
+                compose.onNodeWithText("KI-Antwort einfügen").assertIsDisplayed()
+                compose.onNodeWithText("Anweisung kopiert.").assertIsDisplayed()
                 scenario.onActivity {
                     val clipboard = it.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                     val prompt = clipboard.primaryClip!!.getItemAt(0).text.toString()
                     assertTrue(prompt.contains("\"type\": \"LERNKARTEN\""))
                     clipboard.setPrimaryClip(ClipData.newPlainText("JSON", data(name)))
                 }
-                compose.onNodeWithText("JSON einfügen").performClick()
-                compose.onNodeWithText("Aus Zwischenablage").performScrollTo().assertIsDisplayed().performClick()
+                compose.onNodeWithText("Antwort aus Zwischenablage einfügen").assertIsDisplayed().performClick()
                 awaitImport()
-                compose.onNodeWithText("JSON-Antwort").performTextReplacement("{}")
+                compose.onNodeWithText("KI-Antwort").performTextReplacement("{}")
                 compose.waitUntil(15_000) {
-                    compose.onAllNodesWithText("JSON wird geprüft …").fetchSemanticsNodes().isEmpty()
+                    compose.onAllNodesWithText("Antwort wird geprüft …").fetchSemanticsNodes().isEmpty()
                 }
-                compose.onNode(hasText("Importieren") and hasClickAction()).assertIsNotEnabled()
-                compose.onNodeWithText("Aus Zwischenablage").performScrollTo().assertIsDisplayed().performClick()
+                compose.onNode(hasText("Lernkarten importieren") and hasClickAction()).assertDoesNotExist()
+                compose.onNodeWithText("Antwort aus Zwischenablage einfügen").assertIsDisplayed().performClick()
                 awaitImport()
-                compose.onNode(hasText("Importieren") and hasClickAction()).performClick()
-                compose.waitUntil(15_000) { compose.onAllNodesWithText("JSON importieren").fetchSemanticsNodes().isEmpty() }
+                compose.onNode(hasText("Lernkarten importieren") and hasClickAction()).performClick()
+                compose.waitUntil(15_000) { compose.onAllNodesWithText("KI-Antwort einfügen").fetchSemanticsNodes().isEmpty() }
                 assertTrue(runBlocking { repository.fullSnapshot().decks.any { it.name == name } })
                 // Flashcard lists group transfer methods under their existing actions sheet.
                 compose.onNodeWithText("Weitere Listenaktionen").performClick()
                 compose.onNodeWithText("Importieren").performClick()
-                compose.onNodeWithText("KI-Prompt / JSON").performClick()
+                compose.onNodeWithText("Lernmaterialien importieren").performClick()
+                compose.onNodeWithText("Ich habe bereits eine KI-Antwort").performClick()
                 compose.onNodeWithText("Zielliste: " + name).assertExists()
-                compose.onNodeWithText("JSON einfügen").performClick()
-                compose.onNodeWithText("Aus Zwischenablage").performScrollTo().assertIsDisplayed().performClick()
+                compose.onNodeWithText("Antwort aus Zwischenablage einfügen").assertIsDisplayed().performClick()
                 awaitImport()
-                compose.onNode(hasText("Importieren") and hasClickAction()).performClick()
-                compose.waitUntil(15_000) { compose.onAllNodesWithText("JSON importieren").fetchSemanticsNodes().isEmpty() }
+                compose.onNode(hasText("Lernkarten importieren") and hasClickAction()).performClick()
+                compose.waitUntil(15_000) { compose.onAllNodesWithText("KI-Antwort einfügen").fetchSemanticsNodes().isEmpty() }
                 val snapshot = runBlocking { repository.fullSnapshot() }
                 val id = snapshot.decks.single { it.name == name }.id
                 assertEquals(1, snapshot.words.count { it.deckId == id })

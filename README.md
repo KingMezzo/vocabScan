@@ -69,11 +69,14 @@ Am besten klappt die Erkennung mit **gedruckten Zwei-Spalten-Tabellen**. Handsch
 
 ### Mit KI importieren
 
-1. In der Bibliothek oder einer Liste **Importieren → KI-Prompt / JSON** öffnen.
-2. **Sprache** mit zwei Sprachseiten oder **Lernkarten** auswählen und den fertigen **Prompt kopieren**. In einer bestehenden Liste sind Kartenart und Sprachen bereits vorgegeben.
-3. Den Prompt zusammen mit eigenen Lernmaterialien in eine KI wie ChatGPT oder Claude einfügen.
-4. Die JSON-Antwort kopieren und in der App **JSON einfügen → Aus Zwischenablage** wählen. Alternativ eine JSON-Datei öffnen oder JSON-Text bzw. eine JSON-Datei über Android mit VocabScan teilen.
-5. Vorschau prüfen und **Importieren** antippen. Die Bibliothek legt eine neue Liste an; innerhalb einer Liste werden passende Karten hinzugefügt. Identische Begriff-Antwort-Paare werden übersprungen.
+1. In der Bibliothek oder einer Liste **Importieren → Lernmaterialien importieren** öffnen.
+2. Angeben, ob die Lernmaterialien bereits im gewünschten KI-Chat vorhanden sind.
+3. Kartenart und Sprachen wählen und **Anweisung kopieren** antippen. Die App wechselt fließend zur Antwort-Eingabe.
+4. Die Anweisung im KI-Chat einfügen. Falls die Materialien dort fehlen, Dateien oder Bilder manuell an dieselbe Nachricht anhängen oder den Lerntext darunter einfügen.
+5. Die vollständige KI-Antwort kopieren, zur App zurückkehren und **Antwort aus Zwischenablage einfügen** wählen.
+6. Vorschau prüfen und **Vokabeln importieren** bzw. **Lernkarten importieren** antippen. Identische Paare werden übersprungen.
+
+Bereits vorhandene Antworten lassen sich direkt einfügen, als JSON-Datei öffnen oder über Android mit VocabScan teilen. Pro Import sind bis zu 300 Karten und 1 MB möglich.
 
 Die App ruft selbst keine KI auf und benötigt dafür keinen API-Schlüssel. [JSON-Format und Beispiele](docs/json-import.md).
 

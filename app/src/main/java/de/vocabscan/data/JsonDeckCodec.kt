@@ -11,7 +11,7 @@ import java.util.UUID
 /** Versioned interchange format. Unknown fields are reserved for compatible extensions. */
 object JsonDeckCodec {
     const val MAX_BYTES = 1_000_000
-    const val MAX_WORDS = 5000
+    const val MAX_WORDS = 300
 
     fun readText(reader: Reader): String {
         val result = StringBuilder()
