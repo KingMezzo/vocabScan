@@ -45,6 +45,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import de.vocabscan.VocabScanApplication
+import de.vocabscan.ui.components.AppScreenTitle
 import de.vocabscan.ui.components.ReleaseNotesDialog
 import de.vocabscan.ui.components.UpdateDialog
 import androidx.core.content.ContextCompat
@@ -401,7 +402,7 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-                title = { Text(when {
+                title = { AppScreenTitle(when {
                     state.draft != null -> "Import prüfen"
                     showWordEditor && state.session != null -> if (editingDeck?.deck?.isFlashcards == true) "Karte bearbeiten" else "Vokabel bearbeiten"
                     state.session != null -> "Lernen"
@@ -414,7 +415,7 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
                     currentTab == MainTab.LIBRARY && libraryFolder != null -> "Bibliothek"
                     currentTab == MainTab.LEARN || currentTab == MainTab.LIBRARY -> "VocabScan"
                     else -> currentTab.title
-                }, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                }) },
                 navigationIcon = {
                     if (selectedId != null || showGlobalSearch || (currentTab == MainTab.LIBRARY && (libraryFolderId != null || libraryArchived)) ||
                         showWordEditor || state.draft != null || state.session != null || state.summary != null) IconButton(

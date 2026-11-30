@@ -38,6 +38,7 @@ import androidx.compose.ui.window.DialogProperties
 import de.vocabscan.data.*
 import de.vocabscan.ui.components.StudyLanguageField
 import de.vocabscan.ui.components.ImportFlowOverview
+import de.vocabscan.ui.components.AppScreenTitle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -82,7 +83,7 @@ fun JsonImportDialog(
             Scaffold(
                 modifier = Modifier.imePadding(),
                 topBar = { TopAppBar(
-                    title = { Text(when (step) { 0 -> "Lernmaterialien importieren"; 1 -> "Import vorbereiten"; else -> "KI-Antwort einfügen" }) },
+                    title = { AppScreenTitle(when (step) { 0 -> "Lernmaterialien importieren"; 1 -> "Import vorbereiten"; else -> "KI-Antwort einfügen" }) },
                     navigationIcon = { IconButton(onClick = { back() }, enabled = !busy) {
                         Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Zurück")
                     } },
