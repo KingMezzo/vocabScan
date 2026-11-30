@@ -1,6 +1,12 @@
 package de.vocabscan.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import androidx.compose.material.icons.outlined.Style
+import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.selectable
@@ -23,7 +29,7 @@ fun CreateDeckDialog(onDismiss: () -> Unit, onSave: (String, StudyLanguage, Stud
     var selectedType by rememberSaveable { mutableStateOf(DeckType.SPRACHE) }
     if (type == DeckType.SPRACHE) {
         DeckDialog(initial = null, onDismiss = { type = null },
-            busy = busy, errorMessage = errorMessage, onSave = { title, language, target -> onSave(title, language, target, DeckType.SPRACHE) })
+            busy = busy, errorMessage = errorMessage, dismissLabel = "Zurück", onSave = { title, language, target -> onSave(title, language, target, DeckType.SPRACHE) })
         return
     }
     AlertDialog(onDismissRequest = { if (!busy) onDismiss() },
@@ -31,18 +37,44 @@ fun CreateDeckDialog(onDismiss: () -> Unit, onSave: (String, StudyLanguage, Stud
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 if (type == null) {
-                    DeckType.entries.forEach { option ->
-                        OutlinedCard(Modifier.fillMaxWidth().selectable(selectedType == option, role = Role.RadioButton, enabled = !busy,
-                            onClick = { selectedType = option })) {
-                            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                RadioButton(selected = selectedType == option, onClick = null)
-                                Column {
-                                    Text(if (option.isFlashcards) "Lernkarten (Begriff + Erklärung)" else "Sprache lernen",
-                                        style = MaterialTheme.typography.titleMedium)
-                                    Text(if (option.isFlashcards) "Begriffe und Erklärungen zu jedem Thema lernen."
-                                        else "Vokabeln mit Übersetzung, Erklärung oder Synonym lernen.",
+                    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        DeckType.entries.forEach { option ->
+                            val selected = selectedType == option
+                            OutlinedCard(
+                                modifier = Modifier.fillMaxWidth().selectable(selected, role = Role.RadioButton,
+                                    enabled = !busy, onClick = { selectedType = option }),
+                                border = BorderStroke(1.dp, if (selected) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.outlineVariant),
+                                colors = CardDefaults.outlinedCardColors(containerColor = if (selected)
+                                    MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow),
+                            ) {
+                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                    Row(verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                                        Surface(shape = MaterialTheme.shapes.medium,
+                                            color = MaterialTheme.colorScheme.primaryContainer,
+                                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+                                            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                                                Icon(if (option.isFlashcards) Icons.Outlined.Style else Icons.Outlined.Translate,
+                                                    contentDescription = null, modifier = Modifier.size(32.dp))
+                                            }
+                                        }
+                                        Text(if (option.isFlashcards) "Lernkarten" else "Sprache lernen",
+                                            style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                                        RadioButton(selected = selected, onClick = null, enabled = !busy)
+                                    }
+                                    Text(if (option.isFlashcards) "Fragen, Begriffe und Erklärungen zu jedem Thema."
+                                        else "Vokabeln mit Übersetzung oder Synonym lernen.",
                                         style = MaterialTheme.typography.bodyMedium)
+                                    Row(verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text(if (option.isFlashcards) "Frage" else "hello",
+                                            style = MaterialTheme.typography.labelLarge)
+                                        Icon(Icons.AutoMirrored.Outlined.ArrowForward, null,
+                                            tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
+                                        Text(if (option.isFlashcards) "Antwort" else "hallo",
+                                            style = MaterialTheme.typography.labelLarge)
+                                    }
                                 }
                             }
                         }

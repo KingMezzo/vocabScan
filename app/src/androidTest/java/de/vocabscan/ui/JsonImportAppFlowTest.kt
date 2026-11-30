@@ -101,7 +101,7 @@ class JsonImportAppFlowTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             compose.onNode(hasText("Bibliothek") and hasClickAction()).performClick()
             compose.onNodeWithContentDescription("Zur Bibliothek hinzufügen").performClick()
-            compose.onNodeWithText("Importieren").performClick()
+            compose.onNodeWithText("Liste importieren").performClick()
             compose.onNodeWithText("Lernmaterialien importieren").performClick()
             compose.onNodeWithText("1 · Lernmaterialien im KI-Chat").assertIsDisplayed()
             compose.onNodeWithText("2 · Hier Prompt kopieren").assertIsDisplayed()
@@ -132,7 +132,7 @@ class JsonImportAppFlowTest {
                 compose.waitForIdle()
                 compose.onNode(hasText("Bibliothek") and hasClickAction()).performClick()
                 compose.onNodeWithContentDescription("Zur Bibliothek hinzufügen").performClick()
-                compose.onNodeWithText("Importieren").performClick()
+                compose.onNodeWithText("Liste importieren").performClick()
                 compose.onNodeWithText("Lernmaterialien importieren").performClick()
                 compose.onNodeWithText("Weiter").assertIsNotEnabled()
                 compose.onNodeWithText("Noch nicht").performClick()
@@ -172,7 +172,7 @@ class JsonImportAppFlowTest {
                 assertTrue(runBlocking { repository.fullSnapshot().decks.any { it.name == name } })
                 // Flashcard lists group transfer methods under their existing actions sheet.
                 compose.onNodeWithText("Weitere Listenaktionen").performClick()
-                compose.onNodeWithText("Importieren").performClick()
+                compose.onNodeWithText("Lernkarten Importieren").performClick()
                 compose.onNodeWithText("Lernkarten aus Materialien").performClick()
                 compose.onNodeWithText("KI-Antwort bereits vorhanden").performClick()
                 compose.onNodeWithText("Zielliste: " + name).assertExists()

@@ -59,7 +59,7 @@ class ArchiveScreenTest {
         } }
         compose.onNodeWithText("Arbeitsblatt scannen").assertDoesNotExist()
         compose.onNodeWithText("Weitere Listenaktionen").performClick()
-        compose.onNodeWithText("Importieren").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Vokabeln Importieren").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Liste exportieren").performScrollTo().performClick()
         compose.onNodeWithText("QR-Code").assertIsDisplayed()
         compose.onNodeWithText("CSV").assertIsDisplayed()

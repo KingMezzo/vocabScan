@@ -37,7 +37,7 @@ class FlashcardAppFlowTest {
             compose.onNode(hasText("Bibliothek") and hasClickAction()).performClick()
             compose.onNodeWithContentDescription("Zur Bibliothek hinzufügen").performClick()
             compose.onNodeWithText("Neue Liste").performClick()
-            compose.onNodeWithText("Lernkarten (Begriff + Erklärung)").performClick()
+            compose.onNodeWithText("Lernkarten").performClick()
             compose.onNodeWithText("Weiter").performClick()
             compose.onNodeWithText("Name der Liste").performTextInput(marker)
             compose.onNodeWithText("Erstellen").performClick()

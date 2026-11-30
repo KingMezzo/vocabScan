@@ -142,7 +142,7 @@ fun DeckScreen(
                 TextButton(onClick = { runDeckAction { transferOptions = "import" } }, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.FileDownload, null)
                     Spacer(Modifier.width(8.dp))
-                    Text("Importieren")
+                    Text(if (data.deck.isFlashcards) "Lernkarten Importieren" else "Vokabeln Importieren")
                 }
                 TextButton(onClick = { runDeckAction { transferOptions = "export" } }, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.IosShare, null)
@@ -179,7 +179,8 @@ fun DeckScreen(
             Text(data.deck.countLabel(data.words.size), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(top = 8.dp, bottom = 16.dp))
             if (data.deck.isFlashcards && !data.deck.isArchived && data.words.isNotEmpty())
                 OutlinedButton(onClick = onPractice, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text("Lernrunde starten") }
-            if (data.deck.isArchived || data.deck.isFlashcards) TextButton(onClick = { showArchivedActions = true }, enabled = !busy) {
+            if ((data.deck.isFlashcards && data.words.isNotEmpty()) ||
+                (data.deck.isArchived && !data.deck.isFlashcards)) TextButton(onClick = { showArchivedActions = true }, enabled = !busy) {
                 Text("Weitere Listenaktionen")
             } else deckActions()
         }
@@ -245,8 +246,9 @@ fun DeckScreen(
         }
         if (words.isEmpty()) item {
             if (data.words.isEmpty()) EmptyStatePanel(if (data.deck.isArchived) "Diese Liste ist leer" else if (data.deck.isFlashcards) "Platz für deine ersten Karten" else "Platz für deine ersten Wörter",
-                if (data.deck.isArchived) "Aktiviere die Liste wieder oder füge über „Weitere Listenaktionen“ Wörter hinzu."
-                else if (data.deck.isFlashcards) "Füge über + eine Karte mit Begriff und Erklärung hinzu. Text- und CSV-Import findest du unter „Weitere Listenaktionen“."
+                if (data.deck.isArchived && data.deck.isFlashcards) "Aktiviere die Liste wieder oder nutze „Lernkarten Importieren“."
+                else if (data.deck.isArchived) "Aktiviere die Liste wieder oder füge über „Weitere Listenaktionen“ Wörter hinzu."
+                else if (data.deck.isFlashcards) "Füge über + eine Karte hinzu oder nutze „Lernkarten Importieren“."
                 else "Scanne ein Arbeitsblatt, importiere ein Foto oder füge über die Schaltfläche unten eine Vokabel hinzu.")
             else EmptyStatePanel("Keine passenden Karten", "Passe deine Suche, das Kapitel oder den Tag an.",
                 "Filter zurücksetzen", onAction = { query = ""; chapterFilter = null; tagFilter = null })
@@ -288,9 +290,11 @@ fun DeckScreen(
                     onClick(label = if (selecting) "Karte auswählen" else "Kartendetails öffnen", action = null)
                 }) {
                 Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (selecting) Checkbox(checked = word.id in selectedWordIds,
-                        modifier = Modifier.semantics { contentDescription = "${word.term} auswählen" },
-                        onCheckedChange = { selectedWordIds = if (it) selectedWordIds + word.id else selectedWordIds - word.id })
+                    if (selecting) {
+                        Checkbox(checked = word.id in selectedWordIds,
+                            modifier = Modifier.semantics { contentDescription = "${word.term} auswählen" },
+                            onCheckedChange = { selectedWordIds = if (it) selectedWordIds + word.id else selectedWordIds - word.id })
+                    }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         WordPairText(word.term, word.translation)
                         val labels = listOfNotNull(word.chapter.takeIf { it.isNotBlank() }) + wordTags(word.tags).map { "#$it" }

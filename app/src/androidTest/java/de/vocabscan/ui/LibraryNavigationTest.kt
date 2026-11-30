@@ -150,11 +150,11 @@ class LibraryNavigationTest {
         compose.onNodeWithText("Reisewörter").assertIsDisplayed()
         compose.onNodeWithText("Alte Wörter").assertDoesNotExist()
         compose.onNodeWithContentDescription("Zur Bibliothek hinzufügen").performClick()
-        listOf("Neue Liste", "Neuer Ordner", "Importieren").forEach {
+        listOf("Neue Liste", "Neuer Ordner", "Liste importieren").forEach {
             compose.onNodeWithText(it).assertIsDisplayed()
         }
         compose.onNodeWithText("QR-Code").assertDoesNotExist()
-        compose.onNodeWithText("Importieren").performClick()
+        compose.onNodeWithText("Liste importieren").performClick()
         listOf("QR-Code", "CSV-Datei", "Sicherung wiederherstellen").forEach {
             compose.onNodeWithText(it).assertIsDisplayed()
         }

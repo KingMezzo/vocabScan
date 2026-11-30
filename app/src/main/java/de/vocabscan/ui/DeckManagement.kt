@@ -135,7 +135,7 @@ fun LibraryAddSheet(onDismiss: () -> Unit, onCreate: () -> Unit, onFolder: () ->
     initiallyImporting: Boolean = false, onJson: () -> Unit = {}) {
     var importing by rememberSaveable { mutableStateOf(initiallyImporting) }
     TransferOptionsSheet(
-        title = if (importing) "Importieren" else "Zur Bibliothek hinzufügen",
+        title = if (importing) "Liste importieren" else "Zur Bibliothek hinzufügen",
         onDismiss = onDismiss,
         onBack = if (importing) ({ importing = false }) else null,
         options = if (importing) listOf(
@@ -150,7 +150,7 @@ fun LibraryAddSheet(onDismiss: () -> Unit, onCreate: () -> Unit, onFolder: () ->
         ) else listOf(
             TransferOption("Neue Liste", Icons.Outlined.Add, enabled = !busy, onClick = onCreate),
             TransferOption("Neuer Ordner", Icons.Outlined.CreateNewFolder, enabled = !busy, onClick = onFolder),
-            TransferOption("Importieren", Icons.Outlined.FileDownload, enabled = !busy, onClick = { importing = true }),
+            TransferOption("Liste importieren", Icons.Outlined.FileDownload, enabled = !busy, onClick = { importing = true }),
         ),
     )
 }

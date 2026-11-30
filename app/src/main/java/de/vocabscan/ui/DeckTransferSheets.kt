@@ -10,17 +10,17 @@ import de.vocabscan.ui.components.TransferOptionsSheet
 @Composable
 fun DeckImportSheet(isFlashcards: Boolean, busy: Boolean, onDismiss: () -> Unit,
     onScan: () -> Unit, onPhoto: () -> Unit, onImportText: () -> Unit, onImportJson: () -> Unit = {}) {
-    TransferOptionsSheet("Importieren", buildList {
+    TransferOptionsSheet(if (isFlashcards) "Lernkarten Importieren" else "Vokabeln Importieren", buildList {
         if (!isFlashcards) {
             add(TransferOption("Arbeitsblatt scannen", Icons.Outlined.DocumentScanner,
                 enabled = !busy, onClick = onScan))
-            add(TransferOption("Bilder importieren", Icons.Outlined.PhotoLibrary,
+            add(TransferOption("Bild scannen", Icons.Outlined.PhotoLibrary,
                 enabled = !busy, onClick = onPhoto))
         }
         add(TransferOption(if (isFlashcards) "Lernkarten aus Materialien" else "Vokabeln aus Materialien", Icons.Outlined.AutoAwesome,
-            description = if (isFlashcards) "Mit KI Lernkarten erstellen" else "Mit KI Vokabeln übernehmen",
+            description = if (isFlashcards) "Mit KI Lernkarten erstellen" else "Mit KI Vokabeln erstellen",
             enabled = !busy, onClick = onImportJson))
-        add(TransferOption("Text oder CSV importieren", Icons.Outlined.Description,
+        add(TransferOption("Aus Text oder CSV importieren", Icons.Outlined.Description,
             enabled = !busy, onClick = onImportText))
     }, onDismiss)
 }
