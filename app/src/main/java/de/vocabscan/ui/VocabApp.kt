@@ -279,6 +279,11 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
         val target = importTarget
         if (target != null && pages.isNotEmpty()) model.startImport(target, pages)
     }
+    val pdfLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val target = importTarget
+        importTarget = null
+        if (uri != null && target != null) model.startPdfImport(target, uri)
+    }
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
         if (uri != null) model.exportCsv(uri, pendingCsvDeckIds.toSet())
     }
@@ -561,8 +566,6 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
                     canUndo = state.canUndoImport, onUndo = model::undoImport,
                     onCrop = model::cropScanPage, onMerge = model::mergePairs, onSeparate = model::splitPair,
                     onRemoveMany = model::removePairs, onReviewMany = model::reviewPairs,
-                    availableDecks = decks.map { it.deck }.filter { !it.isFlashcards && (!it.isArchived || it.id == draft.deckId) },
-                    onTargetChange = model::changeImportTarget,
                     onAiImport = model::replaceScanWithJsonImport,
                 )
                 state.session != null || state.summary != null -> {
@@ -689,6 +692,10 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
                     onPhoto = {
                         importTarget = selected.deck.id
                         photoLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    },
+                    onPdf = {
+                        importTarget = selected.deck.id
+                        pdfLauncher.launch(arrayOf("application/pdf"))
                     },
                 )
                 else -> Crossfade(targetState = currentTab, animationSpec = tween(180), label = "Tabwechsel") { tab -> when (tab) {

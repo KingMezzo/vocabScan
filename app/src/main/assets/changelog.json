@@ -11,6 +11,8 @@
     "Wähle Karteikarten oder Eingeben direkt über gut erkennbare Kästen mit passenden Symbolen.",
     "Die Lernrunden-Auswahl ist mit weniger Erklärungstext übersichtlicher; die Hinweise zu den Vokabelfiltern bleiben erhalten.",
     "Beim KI-Import kopierst du den Prompt direkt ohne Zwischenschritt; Symbole zeigen den Ablauf und die KI fragt bei Bedarf nach deinen Lernmaterialien.",
-    "Bei vielen unsicheren Scan-Ergebnissen kannst du nach Bestätigung direkt zum KI-Import für dieselbe Liste wechseln."
+    "Bei vielen unsicheren Scan-Ergebnissen kannst du nach Bestätigung direkt zum KI-Import für dieselbe Liste wechseln.",
+    "Die Scan-Prüfung ist ohne „Ziel & Spalten prüfen“ und den zusätzlichen Erklärungstext übersichtlicher.",
+    "Mit „PDF scannen“ importierst du Vokabeln auch aus mehrseitigen PDF-Dateien und prüfst die erkannten Wortpaare wie bei einem Bildscan."
   ]
 }

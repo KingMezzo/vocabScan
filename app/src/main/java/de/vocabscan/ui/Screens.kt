@@ -74,6 +74,7 @@ fun DeckScreen(
     onImportJson: () -> Unit = {},
     selecting: Boolean = false,
     onSelectingChange: (Boolean) -> Unit = {},
+    onPdf: () -> Unit = {},
 ) {
     var shownScan by remember { mutableStateOf<Uri?>(null) }
     var groupByScan by rememberSaveable(data.deck.id) { mutableStateOf(!data.deck.isArchived) }
@@ -380,7 +381,7 @@ fun DeckScreen(
         onDismiss = { transferOptions = null },
         onScan = { runTransferOption(onScan) }, onPhoto = { runTransferOption(onPhoto) },
         onImportText = { runTransferOption(onImportText) },
-        onImportJson = { runTransferOption(onImportJson) })
+        onImportJson = { runTransferOption(onImportJson) }, onPdf = { runTransferOption(onPdf) })
     if (transferOptions == "export") DeckExportSheet(data.words.isNotEmpty(), busy,
         onDismiss = { transferOptions = null },
         onShareQr = { runTransferOption(onShareQr) }, onShareCsv = { runTransferOption(onShareCsv) })

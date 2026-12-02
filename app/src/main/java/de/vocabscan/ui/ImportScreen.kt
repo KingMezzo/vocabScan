@@ -29,7 +29,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import de.vocabscan.data.Vocabulary
 import de.vocabscan.data.StudyLanguage
-import de.vocabscan.data.Deck
 import de.vocabscan.data.pairKey
 import de.vocabscan.scan.ImportPair
 import de.vocabscan.scan.LanguageHint
@@ -47,7 +46,6 @@ fun ImportScreen(
     onMerge: (String, String) -> Unit, onSeparate: (String, Int, Int) -> Unit,
     onRemoveMany: (Set<String>) -> Unit = { ids -> ids.forEach(onRemove) },
     onReviewMany: (Set<String>) -> Unit = {},
-    availableDecks: List<Deck> = emptyList(), onTargetChange: (String) -> Unit = {},
     targetLanguage: String = "de",
     onAiImport: (() -> Unit)? = null,
 ) {
@@ -63,7 +61,6 @@ fun ImportScreen(
     var selecting by rememberSaveable { mutableStateOf(false) }
     var selectedIds by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var confirmDeleteSelection by remember { mutableStateOf(false) }
-    var showMapping by rememberSaveable { mutableStateOf(false) }
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     fun editRow(id: String) { focus.clearFocus(); keyboard?.hide(); editingId = id }
@@ -171,19 +168,8 @@ fun ImportScreen(
                     if (targetHint != null && targetHint != targetLanguage) Text(
                         "Rechts erkannt: ${StudyLanguage.fromCode(targetHint).label}. Erwartet: ${StudyLanguage.fromCode(targetLanguage).label}.",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                    TextButton(onClick = { showMapping = !showMapping }, enabled = !busy) { Text("Ziel & Spalten prüfen") }
-                    if (showMapping) {
-                        Text("Sprachhinweise: " + (languageHint?.let { StudyLanguage.fromCode(it).label } ?: "links unklar") + " → " +
-                            (targetHint?.let { StudyLanguage.fromCode(it).label } ?: "rechts unklar"),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        if (availableDecks.isNotEmpty()) ChoiceDropdown("Ziel der Wortpaare",
-                            availableDecks.firstOrNull { it.id == draft.deckId }?.let { "${it.name} · ${it.subjectLabel}" } ?: "Liste wählen",
-                            availableDecks.map { "${it.name} · ${it.subjectLabel}" }) { onTargetChange(availableDecks[it].id) }
-                        Text("Import: ${StudyLanguage.fromCode(language).label} → ${StudyLanguage.fromCode(targetLanguage).label}. Links: Begriff. Rechts: Übersetzung / Erklärung. Ziehe einen Spaltenkopf auf den anderen oder nutze die Tauschen-Schaltfläche.",
-                            style = MaterialTheme.typography.bodySmall)
-                    }
-                    Text(if (dragging == null) "Text direkt in der Tabelle ändern. Über ⋮ kannst du versehentlich getrennte Zeilen zusammenführen, Zeilen trennen oder das Original ansehen."
-                        else if (dropTarget != null) "Loslassen, um die Zusammenführung anzusehen." else "Auf eine andere Zeile derselben Seite ziehen.",
+                    if (dragging != null) Text(
+                        if (dropTarget != null) "Loslassen, um die Zusammenführung anzusehen." else "Auf eine andere Zeile derselben Seite ziehen.",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 8.dp))
                     ImportColumnHeader(language, busy, ::swapColumns, targetLanguage)
