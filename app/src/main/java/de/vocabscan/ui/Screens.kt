@@ -1,5 +1,11 @@
 package de.vocabscan.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
@@ -66,13 +72,18 @@ fun DeckScreen(
     onAddWord: () -> Unit = {},
     onImportText: () -> Unit = {},
     onImportJson: () -> Unit = {},
+    selecting: Boolean = false,
+    onSelectingChange: (Boolean) -> Unit = {},
+    onPdf: () -> Unit = {},
 ) {
     var shownScan by remember { mutableStateOf<Uri?>(null) }
     var groupByScan by rememberSaveable(data.deck.id) { mutableStateOf(!data.deck.isArchived) }
     var showArchivedActions by rememberSaveable(data.deck.id) { mutableStateOf(false) }
     var transferOptions by rememberSaveable(data.deck.id) { mutableStateOf<String?>(null) }
-    var selecting by rememberSaveable(data.deck.id) { mutableStateOf(false) }
-    var selectedWordIds by remember(data.deck.id) { mutableStateOf(emptySet<String>()) }
+    var collapsedGroups by rememberSaveable(data.deck.id) { mutableStateOf(emptyList<String>()) }
+    var selectedWordIds by rememberSaveable(data.deck.id) { mutableStateOf(emptyList<String>()) }
+    LaunchedEffect(selecting) { if (!selecting) selectedWordIds = emptyList() }
+    LaunchedEffect(data.words) { selectedWordIds = selectedWordIds.filter { id -> data.words.any { it.id == id } } }
     var showTransfer by remember { mutableStateOf(false) }
     var targetDeckId by remember { mutableStateOf<String?>(null) }
     var moveWords by remember { mutableStateOf(false) }
@@ -100,7 +111,7 @@ fun DeckScreen(
         WordSort.WEAK -> filtered.sortedWith(compareByDescending<Vocabulary> { word ->
             states(word).count { it != null && (it.stability < 7 || it.difficulty >= 7) }
         }.thenBy { it.term })
-        WordSort.NEW -> filtered.sortedWith(compareByDescending<Vocabulary> { word -> states(word).count { it == null } }.thenBy { it.term })
+        WordSort.NEW -> filtered.sortedWith(compareByDescending<Vocabulary> { word -> states(word).all { it == null } }.thenBy { it.term })
     }
     val scanGroupIds = orderedScanGroupIds(data.words)
     val generalPages = if (groupByScan && scanGroupIds.isNotEmpty())
@@ -177,12 +188,17 @@ fun DeckScreen(
             }
             Text(data.deck.subjectLabel, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Text(data.deck.countLabel(data.words.size), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(top = 8.dp, bottom = 16.dp))
-            if (data.deck.isFlashcards && !data.deck.isArchived && data.words.isNotEmpty())
-                OutlinedButton(onClick = onPractice, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text("Lernrunde starten") }
-            if ((data.deck.isFlashcards && data.words.isNotEmpty()) ||
-                (data.deck.isArchived && !data.deck.isFlashcards)) TextButton(onClick = { showArchivedActions = true }, enabled = !busy) {
-                Text("Weitere Listenaktionen")
-            } else deckActions()
+            AnimatedVisibility(visible = !selecting, enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()) {
+                Column {
+                    if (data.deck.isFlashcards && !data.deck.isArchived && data.words.isNotEmpty())
+                        OutlinedButton(onClick = onPractice, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text("Lernrunde starten") }
+                    if ((data.deck.isFlashcards && data.words.isNotEmpty()) ||
+                        (data.deck.isArchived && !data.deck.isFlashcards)) TextButton(onClick = { showArchivedActions = true }, enabled = !busy) {
+                        Text("Weitere Listenaktionen")
+                    } else deckActions()
+                }
+            }
         }
         if (scanGroupIds.isNotEmpty() && !data.deck.isArchived) item(key = "scan-group-switch") {
             Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
@@ -218,29 +234,33 @@ fun DeckScreen(
         if (data.words.isNotEmpty()) item(key = "word-selection") {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(if (data.deck.isFlashcards) "Karten" else "Vokabeln", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                TextButton(onClick = {
-                    selecting = !selecting
-                    if (!selecting) selectedWordIds = emptySet()
-                }, enabled = !busy) { Text(if (selecting) "Fertig" else "Auswählen") }
+                if (!selecting) TextButton(onClick = { onSelectingChange(true) }, enabled = !busy) { Text("Auswählen") }
             }
-            if (selecting) Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("${selectedWordIds.size} Karten ausgewählt", style = MaterialTheme.typography.titleMedium)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TextButton(onClick = { selectedWordIds = selectedWordIds + words.map { it.id } }) {
-                            Text("Sichtbare wählen")
+            AnimatedVisibility(visible = selecting, enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()) {
+                Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("${selectedWordIds.size} ${if (data.deck.isFlashcards) "Karten" else "Vokabeln"} ausgewählt",
+                            style = MaterialTheme.typography.titleMedium)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TextButton(onClick = {
+                                val visibleWords = visibleGroups.filterNot { (id, _) ->
+                                    groupByScan && scanGroupIds.isNotEmpty() && (id ?: "other") in collapsedGroups
+                                }.flatMap { it.second }
+                                selectedWordIds = (selectedWordIds + visibleWords.map { it.id }).distinct()
+                            }, enabled = !busy) { Text("Sichtbare wählen") }
+                            TextButton(onClick = { selectedWordIds = emptyList() }, enabled = !busy) { Text("Auswahl leeren") }
                         }
-                        TextButton(onClick = { selectedWordIds = emptySet() }) { Text("Auswahl leeren") }
+                        OutlinedButton(onClick = {
+                            targetDeckId = transferTargets.firstOrNull()?.id
+                            moveWords = false
+                            showTransfer = true
+                        }, enabled = selectedWordIds.isNotEmpty() && transferTargets.isNotEmpty() && !busy,
+                            modifier = Modifier.fillMaxWidth()) { Text("Kopieren oder verschieben") }
+                        if (transferTargets.isEmpty()) Text("Lege zuerst eine weitere Liste mit demselben Sprachpaar an.",
+                            style = MaterialTheme.typography.bodySmall)
                     }
-                    OutlinedButton(onClick = {
-                        targetDeckId = transferTargets.firstOrNull()?.id
-                        moveWords = false
-                        showTransfer = true
-                    }, enabled = selectedWordIds.isNotEmpty() && transferTargets.isNotEmpty() && !busy,
-                        modifier = Modifier.fillMaxWidth()) { Text("Kopieren oder verschieben") }
-                    if (transferTargets.isEmpty()) Text("Lege zuerst eine weitere Liste mit demselben Sprachpaar an.",
-                        style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
@@ -254,33 +274,51 @@ fun DeckScreen(
                 "Filter zurücksetzen", onAction = { query = ""; chapterFilter = null; tagFilter = null })
         }
         visibleGroups.forEach { (groupId, groupWords) ->
-            if (groupByScan && scanGroupIds.isNotEmpty()) item(key = "scan-${groupId ?: "other"}") {
+            val grouped = groupByScan && scanGroupIds.isNotEmpty()
+            val groupKey = groupId ?: "other"
+            val collapsed = grouped && groupKey in collapsedGroups
+            if (grouped) item(key = "scan-$groupKey") {
                 val groupPages = scanPages.filter { it.scanGroupId == groupId && groupId != null }
                 val importedAt = groupPages.firstOrNull()?.createdAt ?: groupWords.minOf { it.createdAt }
-                ElevatedCard(Modifier.fillMaxWidth(), colors = CardDefaults.elevatedCardColors(
+                val groupLabel = if (groupId == null) "Ohne Scan" else "Scan ${scanGroupIds.indexOf(groupId) + 1}"
+                ElevatedCard(Modifier.fillMaxWidth().animateItem(), colors = CardDefaults.elevatedCardColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(if (groupId == null) "Ohne Scan" else "Scan ${scanGroupIds.indexOf(groupId) + 1}",
-                            style = MaterialTheme.typography.titleLarge)
-                        if (groupId != null) Text(java.text.DateFormat.getDateTimeInstance(
-                            java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(importedAt)),
-                            style = MaterialTheme.typography.bodySmall)
-                        Text("${groupWords.size} Vokabeln" + if (groupPages.isNotEmpty()) " · ${groupPages.size} Originalseiten" else "",
-                            style = MaterialTheme.typography.bodySmall)
-                        if (groupId != null) TextButton(onClick = { onStudyScan(groupId) }, enabled = !busy) {
-                            Text("Diese Scangruppe üben")
+                    Column(Modifier.animateContentSize().padding(horizontal = 12.dp, vertical = 4.dp)) {
+                        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) {
+                            collapsedGroups = if (collapsed) collapsedGroups - groupKey else collapsedGroups + groupKey
+                        }.semantics {
+                            contentDescription = "$groupLabel ${if (collapsed) "ausklappen" else "einklappen"}"
+                            stateDescription = if (collapsed) "Eingeklappt" else "Ausgeklappt"
+                        }, verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(groupLabel, style = MaterialTheme.typography.titleMedium)
+                                Text(data.deck.countLabel(groupWords.size), style = MaterialTheme.typography.bodySmall)
+                            }
+                            Icon(if (collapsed) Icons.Outlined.ExpandMore else Icons.Outlined.ExpandLess, null)
                         }
-                        groupPages.forEachIndexed { index, page ->
-                            TextButton(onClick = { shownScan = scanFile(page) }, enabled = !busy) {
-                                Icon(Icons.Outlined.Image, null)
-                                Spacer(Modifier.width(8.dp))
-                                Text("Originalseite ${index + 1} ansehen")
+                        AnimatedVisibility(visible = !selecting && !collapsed) {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                if (groupId != null) Text(java.text.DateFormat.getDateTimeInstance(
+                                    java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(importedAt)),
+                                    style = MaterialTheme.typography.bodySmall)
+                                if (groupPages.isNotEmpty()) Text("${groupPages.size} Originalseiten", style = MaterialTheme.typography.bodySmall)
+                                if (groupId != null) TextButton(onClick = { onStudyScan(groupId) }, enabled = !busy) {
+                                    Text("Diese Scangruppe üben")
+                                }
+                                groupPages.forEachIndexed { index, page ->
+                                    TextButton(onClick = { shownScan = scanFile(page) }, enabled = !busy) {
+                                        Icon(Icons.Outlined.Image, null)
+                                        Spacer(Modifier.width(8.dp))
+                                        Text("Originalseite ${index + 1} ansehen")
+                                    }
+                                }
                             }
                         }
                     }
                 }
             }
-            items(groupWords, key = { it.id }) { word ->
+            if (!collapsed) items(groupWords, key = { it.id }) { word ->
+
             Surface(onClick = {
                 if (selecting) selectedWordIds = if (word.id in selectedWordIds) selectedWordIds - word.id else selectedWordIds + word.id
                 else onEdit(word)
@@ -291,7 +329,7 @@ fun DeckScreen(
                 }) {
                 Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (selecting) {
-                        Checkbox(checked = word.id in selectedWordIds,
+                        Checkbox(checked = word.id in selectedWordIds, enabled = !busy,
                             modifier = Modifier.semantics { contentDescription = "${word.term} auswählen" },
                             onCheckedChange = { selectedWordIds = if (it) selectedWordIds + word.id else selectedWordIds - word.id })
                     }
@@ -343,7 +381,7 @@ fun DeckScreen(
         onDismiss = { transferOptions = null },
         onScan = { runTransferOption(onScan) }, onPhoto = { runTransferOption(onPhoto) },
         onImportText = { runTransferOption(onImportText) },
-        onImportJson = { runTransferOption(onImportJson) })
+        onImportJson = { runTransferOption(onImportJson) }, onPdf = { runTransferOption(onPdf) })
     if (transferOptions == "export") DeckExportSheet(data.words.isNotEmpty(), busy,
         onDismiss = { transferOptions = null },
         onShareQr = { runTransferOption(onShareQr) }, onShareCsv = { runTransferOption(onShareCsv) })
@@ -368,8 +406,8 @@ fun DeckScreen(
         },
         confirmButton = { Button(onClick = {
             val target = targetDeckId ?: return@Button
-            onTransfer(selectedWordIds, target, moveWords)
-            selectedWordIds = emptySet(); selecting = false; showTransfer = false
+            onTransfer(selectedWordIds.toSet(), target, moveWords)
+            selectedWordIds = emptyList(); onSelectingChange(false); showTransfer = false
         }, enabled = targetDeckId != null && selectedWordIds.isNotEmpty() && !busy) {
             Text(if (moveWords) "Verschieben" else "Kopieren")
         } },

@@ -74,11 +74,11 @@ fun LearnScreen(
                 Text(if (todayReviews >= dailyGoal) "Tagesziel erreicht" else "Dein Tagesziel",
                     style = MaterialTheme.typography.titleMedium)
             }
-            Text("Heute $todayReviews von $dailyGoal Wiederholungen", style = MaterialTheme.typography.bodyMedium,
+            Text("Heute $todayReviews von $dailyGoal Karten gelernt", style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             LinearProgressIndicator(progress = { (todayReviews.toFloat() / dailyGoal.coerceAtLeast(1)).coerceIn(0f, 1f) },
                 modifier = Modifier.fillMaxWidth().semantics {
-                    stateDescription = "$todayReviews von $dailyGoal Wiederholungen" +
+                    stateDescription = "$todayReviews von $dailyGoal Karten gelernt" +
                         if (todayReviews >= dailyGoal) ", Tagesziel erreicht" else ""
                 })
         }

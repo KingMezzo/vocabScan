@@ -24,14 +24,19 @@ data class LearningStats(
     val due: Int,
     val streak: Int,
     val totalReviews: Int,
-    val studiedDirections: Int,
-    val totalDirections: Int,
+    val studiedWords: Int,
+    val totalWords: Int,
     val goodOrEasyPercent: Int?,
     val week: List<DailyReviews>,
     val decks: List<DeckLearningStats>,
 )
 
 object LearningStatsCalculator {
+    /** Each word contributes once per local calendar day, regardless of direction or retries. */
+    fun dailyWordCounts(logs: List<ReviewLog>, zone: ZoneId): Map<LocalDate, Int> = logs
+        .map { it.wordId to Instant.ofEpochMilli(it.reviewedAt).atZone(zone).toLocalDate() }
+        .distinct().groupingBy { it.second }.eachCount()
+
     fun calculate(
         decks: List<DeckWithVocabulary>, progress: List<StudyProgress>, logs: List<ReviewLog>,
         now: Long, zone: ZoneId,
@@ -41,21 +46,22 @@ object LearningStatsCalculator {
         val activeDecks = decks.filterNot { it.deck.isArchived }
         val activeWordIds = activeDecks.flatMap { it.words }.map { it.id }.toSet()
         val activeLogs = logs.filter { it.wordId in activeWordIds }
+        val studiedWordIds = progress.filter { it.reviews > 0 }.map { it.wordId }.toSet() + activeLogs.map { it.wordId }
         val deckStats = activeDecks.map { item ->
-            val keys = item.words.flatMap { word -> listOf(word.id to 0, word.id to 1) }
             DeckLearningStats(
                 item.deck.id, item.deck.name, item.deck.language,
-                due = keys.count { key -> FsrsScheduler.isDue(progressByKey[key]?.dueAt, now) },
-                studied = keys.count { key -> progressByKey.containsKey(key) },
-                total = keys.size,
+                due = item.words.count { word -> StudyDirection.entries.any { direction ->
+                    FsrsScheduler.isDue(progressByKey[word.id to direction.ordinal]?.dueAt, now)
+                } },
+                studied = item.words.count { it.id in studiedWordIds },
+                total = item.words.size,
                 archived = item.deck.isArchived,
                 type = item.deck.type,
             )
         }
-        val dated = logs.map { it to Instant.ofEpochMilli(it.reviewedAt).atZone(zone).toLocalDate() }
-        val counts = dated.groupingBy { it.second }.eachCount()
+        val counts = dailyWordCounts(logs, zone)
         val activeDated = activeLogs.map { it to Instant.ofEpochMilli(it.reviewedAt).atZone(zone).toLocalDate() }
-        val activeCounts = activeDated.groupingBy { it.second }.eachCount()
+        val activeCounts = dailyWordCounts(activeLogs, zone)
         val week = (6L downTo 0L).map { offset ->
             val date = today.minusDays(offset)
             DailyReviews(date, counts[date] ?: 0)
@@ -72,8 +78,8 @@ object LearningStatsCalculator {
             due = deckStats.sumOf { it.due },
             streak = streak,
             totalReviews = activeLogs.size,
-            studiedDirections = deckStats.sumOf { it.studied },
-            totalDirections = deckStats.sumOf { it.total },
+            studiedWords = deckStats.sumOf { it.studied },
+            totalWords = deckStats.sumOf { it.total },
             goodOrEasyPercent = goodPercent,
             week = week,
             decks = deckStats,

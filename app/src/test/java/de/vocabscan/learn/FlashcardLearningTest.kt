@@ -50,7 +50,7 @@ class FlashcardLearningTest {
             ReviewLog(wordId = "e", direction = 0, rating = 3, reviewedAt = now)), now, ZoneId.of("Europe/Berlin"))
         assertEquals(2, stats.today)
         assertEquals(2, stats.totalReviews)
-        assertEquals(4, stats.totalDirections)
+        assertEquals(2, stats.totalWords)
         assertEquals(DeckType.LERNKARTEN, stats.decks.first().type)
     }
 }

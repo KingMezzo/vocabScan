@@ -111,14 +111,18 @@ interface VocabDao {
     @Insert
     suspend fun insertLog(log: ReviewLog)
 
-    @Query("SELECT COUNT(*) FROM review_log WHERE reviewedAt >= :since")
+    @Query("SELECT COUNT(DISTINCT wordId) FROM review_log WHERE reviewedAt >= :since")
     fun observeReviewsSince(since: Long): Flow<Int>
 
     @Query("SELECT * FROM review_log ORDER BY reviewedAt DESC")
     fun observeReviewLogs(): Flow<List<ReviewLog>>
 
-    @Query("SELECT COUNT(*) FROM vocabulary v INNER JOIN decks d ON d.id = v.deckId LEFT JOIN study_progress p ON p.wordId = v.id AND p.direction = :direction WHERE d.isArchived = 0 AND (p.dueAt IS NULL OR p.dueAt <= :now)")
-    suspend fun countDue(now: Long, direction: Int): Int
+    @Query("""SELECT COUNT(*) FROM vocabulary v INNER JOIN decks d ON d.id = v.deckId
+        LEFT JOIN study_progress forward ON forward.wordId = v.id AND forward.direction = 0
+        LEFT JOIN study_progress reverse ON reverse.wordId = v.id AND reverse.direction = 1
+        WHERE d.isArchived = 0 AND (forward.dueAt IS NULL OR forward.dueAt <= :now
+            OR reverse.dueAt IS NULL OR reverse.dueAt <= :now)""")
+    suspend fun countDue(now: Long): Int
 
     @Insert
     suspend fun insertDeck(deck: Deck)

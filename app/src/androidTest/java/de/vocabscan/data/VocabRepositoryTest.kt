@@ -183,9 +183,9 @@ class VocabRepositoryTest {
         repository.setDeckFolder(first, " Schule ")
         repository.setDeckFolder(second, "schule")
         assertEquals(setOf("Schule"), database.vocabDao().allDecks().map { it.folder }.toSet())
-        assertEquals(4, repository.dueCount(System.currentTimeMillis()))
-        repository.setArchived(first, true)
         assertEquals(2, repository.dueCount(System.currentTimeMillis()))
+        repository.setArchived(first, true)
+        assertEquals(1, repository.dueCount(System.currentTimeMillis()))
         assertEquals(2, repository.fullSnapshot().words.size)
         repository.renameFolder("Schule", "Prüfung")
         assertEquals("Schule", database.vocabDao().deckById(first)!!.folder)
@@ -194,7 +194,7 @@ class VocabRepositoryTest {
         assertEquals("Schule", database.vocabDao().deckById(first)!!.folder)
         assertEquals("", database.vocabDao().deckById(second)!!.folder)
         repository.setArchived(first, false)
-        assertEquals(4, repository.dueCount(System.currentTimeMillis()))
+        assertEquals(2, repository.dueCount(System.currentTimeMillis()))
     }
 
     @Test fun duplicationRemapsImagesAndMergeKeepsAllReviewsAndDuplicatePairs() = runTest {
@@ -250,9 +250,11 @@ class VocabRepositoryTest {
         repository.recordReview(word.id, StudyDirection.FOREIGN_TO_GERMAN, ReviewRating.GOOD, now)
         assertEquals(1, database.vocabDao().progressFor(word.id, 0)?.reviews)
         assertNull(database.vocabDao().progressFor(word.id, 1))
+        assertEquals(1, repository.dueCount(now))
         repository.recordReview(word.id, StudyDirection.GERMAN_TO_FOREIGN, ReviewRating.AGAIN, now)
         assertEquals(now + 60_000L, database.vocabDao().progressFor(word.id, 1)?.dueAt)
         assertEquals(1, repository.dueCount(now + 60_000L))
+        assertEquals(1, repository.reviewsSince(now).first())
     }
 
     @Test fun deletedWordAndDeckRestoreFavoritesAndLearningHistory() = runTest {

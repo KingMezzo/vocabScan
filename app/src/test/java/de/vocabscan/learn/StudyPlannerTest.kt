@@ -24,7 +24,8 @@ class StudyPlannerTest {
         assertEquals(setOf("en", "fr"), cards.map { it.language }.toSet())
         assertTrue(cards.any { it.word.id == "b" && it.direction == StudyDirection.FOREIGN_TO_GERMAN })
         assertFalse(cards.any { it.word.id == "b" && it.direction == StudyDirection.GERMAN_TO_FOREIGN })
-        assertEquals("a:0", StudyPlanner.build(data, StudyOptions(limit = 1), now).single().key)
+        val oneWord = StudyPlanner.build(data, StudyOptions(limit = 1), now)
+        assertEquals(setOf("a:0", "a:1"), oneWord.map { it.key }.toSet())
     }
 
     @Test fun combinesListChapterTagAndLearningFilter() {
@@ -68,7 +69,7 @@ class StudyPlannerTest {
             apple.copy(id = "manual", term = "plum", scanGroupId = null),
         ))), emptyList())
         val cards = StudyPlanner.build(grouped, StudyOptions(deckId = "en", direction = DirectionChoice.FOREIGN_TO_GERMAN,
-            filter = StudyFilter.ALL, limit = 0, scanGroupId = "scan-one"), now)
+            filter = StudyFilter.ALL, limit = 0, scanGroupIds = setOf("scan-one")), now)
         assertEquals(listOf("a"), cards.map { it.word.id })
     }
 
@@ -85,4 +86,34 @@ class StudyPlannerTest {
         assertEquals(ReviewRating.AGAIN, summary.firstAttempts.first().rating)
         assertEquals(now + 100_000, summary.nextDueAt)
     }
+    @Test fun scanSelectionCombinesImportsAndCanIncludeManualWordsOrSelectNothing() {
+        val words = listOf(
+            apple.copy(id = "one", scanGroupId = "one"),
+            apple.copy(id = "two", scanGroupId = "two"),
+            apple.copy(id = "three", scanGroupId = "three"),
+            apple.copy(id = "manual", scanGroupId = null),
+        )
+        val grouped = StudyData(listOf(DeckWithVocabulary(Deck("en", "English", "en"), words)), emptyList())
+        val options = StudyOptions(deckId = "en", direction = DirectionChoice.FOREIGN_TO_GERMAN,
+            filter = StudyFilter.ALL, limit = 0, scanGroupIds = setOf("one", "three"))
+        assertEquals(setOf("one", "three"), StudyPlanner.build(grouped, options, now).map { it.word.id }.toSet())
+        assertEquals(setOf("two", "manual"), StudyPlanner.build(grouped, options.copy(scanGroupIds = setOf("two", null)), now).map { it.word.id }.toSet())
+        assertTrue(StudyPlanner.build(grouped, options.copy(scanGroupIds = emptySet()), now).isEmpty())
+        assertEquals(4, StudyPlanner.build(grouped, options.copy(scanGroupIds = null), now).size)
+        assertTrue(StudyPlanner.build(grouped, options.copy(scanGroupIds = setOf("deleted")), now).isEmpty())
+    }
+
+    @Test fun mixedRoundLimitCountsWordsAndPreservesBothEligibleDirections() {
+        val words = (1..15).map { apple.copy(id = "word-$it", createdAt = it.toLong()) }
+        val many = StudyData(listOf(DeckWithVocabulary(Deck("en", "English", "en"), words)), emptyList())
+        val options = StudyOptions(deckId = "en", filter = StudyFilter.ALL, limit = 10)
+        val cards = StudyPlanner.build(many, options, now, Random(1))
+        assertEquals(10, cards.map { it.word.id }.distinct().size)
+        assertEquals(20, cards.size)
+        assertTrue(cards.groupBy { it.word.id }.values.all { it.map { card -> card.direction }.toSet() == StudyDirection.entries.toSet() })
+        assertEquals(30, StudyPlanner.build(many, options.copy(limit = 0), now).size)
+        assertEquals(10, StudyPlanner.build(many, options.copy(direction = DirectionChoice.FOREIGN_TO_GERMAN), now).size)
+        assertEquals(cards.map { it.key }.toSet(), StudyPlanner.forRound(StudyPlanner.candidates(many, options, now), 10).map { it.key }.toSet())
+    }
+
 }

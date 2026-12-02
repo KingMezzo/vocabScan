@@ -32,7 +32,7 @@ class VocabRepository(private val database: VocabDatabase) {
     val reviewLogs = dao.observeReviewLogs()
     val scanPages = dao.observeScanPages()
     fun reviewsSince(since: Long) = dao.observeReviewsSince(since)
-    suspend fun dueCount(now: Long) = dao.countDue(now, 0) + dao.countDue(now, 1)
+    suspend fun dueCount(now: Long) = dao.countDue(now)
     suspend fun progressFor(wordId: String, direction: StudyDirection) = dao.progressFor(wordId, direction.ordinal)
     suspend fun studyData(): StudyData = database.withTransaction {
         StudyData(dao.allDecksWithWords(), dao.allProgress())

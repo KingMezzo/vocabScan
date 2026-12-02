@@ -27,6 +27,7 @@ import de.vocabscan.scan.ImportPair
 import de.vocabscan.scan.OcrToken
 import de.vocabscan.scan.PairParser
 import de.vocabscan.scan.OcrImporter
+import de.vocabscan.scan.PdfImporter
 import de.vocabscan.scan.ScanCrop
 import de.vocabscan.scan.ScanEdits
 import android.net.Uri
@@ -276,6 +277,15 @@ class VocabViewModel(
         mutableState.update { it.copy(jsonImport = JsonImportDraft(target, folderId)) }
     }
 
+    fun replaceScanWithJsonImport() {
+        if (mutableState.value.busy) return
+        val draft = mutableState.value.draft ?: return
+        val target = decks.value.firstOrNull { it.deck.id == draft.deckId }?.deck ?: return
+        jsonJob?.cancel()
+        clearImportHistory()
+        mutableState.update { it.copy(draft = null, jsonImport = JsonImportDraft(target), message = null) }
+    }
+
     fun closeJsonImport() {
         if (mutableState.value.busy) return
         jsonJob?.cancel()
@@ -486,6 +496,24 @@ class VocabViewModel(
         catch (_: Exception) { showMessage("Das Bild konnte nicht gelesen werden. Bitte ein anderes Bild wählen oder erneut scannen.") }
     }
 
+    fun startPdfImport(deckId: String, uri: Uri) = operation {
+        var pages = emptyList<Uri>()
+        var retained = false
+        try {
+            pages = PdfImporter(context).renderPages(uri)
+            val recognized = importer.recognizePages(pages)
+            clearImportHistory()
+            temporaryScans.addAll(pages)
+            val pairs = recognized.flatMap { it.pairs }
+            mutableState.update { it.copy(draft = ImportDraft(deckId, pages, pairs, recognized.map { it.tokens },
+                dimensions = recognized.map { it.width to it.height })) }
+            retained = true
+            if (pairs.isEmpty()) showMessage("Keine Wortpaare in der PDF erkannt. Prüfe die Seiten oder nutze den KI-Import.")
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) { showMessage("Die PDF konnte nicht gelesen werden. Wähle eine gültige, nicht passwortgeschützte PDF.") }
+        finally { if (!retained) pages.forEach(::deleteTemporaryScan) }
+    }
+
     private fun changeImport(editKey: String? = null, transform: (ImportDraft) -> ImportDraft) {
         if (mutableState.value.busy) return
         val draft = mutableState.value.draft ?: return
@@ -522,11 +550,7 @@ class VocabViewModel(
     fun reviewPairs(ids: Set<String>) = changeImport { it.copy(pairs = it.pairs.map { pair ->
         if (pair.id in ids && pair.term.isNotBlank() && pair.translation.isNotBlank()) pair.copy(reviewed = true) else pair
     }) }
-    fun changeImportTarget(deckId: String) {
-        if (decks.value.none { it.deck.id == deckId && !it.deck.isFlashcards } || mutableState.value.draft?.deckId == deckId) return
-        changeImport { it.copy(deckId = deckId) }
-        selectDeck(deckId)
-    }
+
     fun addPair() = changeImport { it.copy(pairs = it.pairs + ImportPair(term = "", translation = "")) }
     fun swapColumns() = changeImport {
         it.copy(pairs = it.pairs.map { pair -> pair.copy(term = pair.translation, translation = pair.term,
@@ -585,7 +609,7 @@ class VocabViewModel(
     private fun deleteTemporaryScan(uri: Uri) {
         val file = uri.path?.let(::File) ?: return
         if (uri.scheme == "file" && file.parentFile?.canonicalPath == context.cacheDir.canonicalPath &&
-            file.name.startsWith("scan-edit-") && file.extension in setOf("jpg", "png")) file.delete()
+            (file.name.startsWith("scan-edit-") || file.name.startsWith("scan-pdf-")) && file.extension in setOf("jpg", "png")) file.delete()
     }
     override fun onCleared() {
         commitPendingDeletion()

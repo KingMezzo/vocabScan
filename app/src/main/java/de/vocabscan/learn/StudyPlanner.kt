@@ -24,7 +24,8 @@ data class StudyOptions(
     val tag: String? = null,
     val limit: Int = 20,
     val favoritesOnly: Boolean = false,
-    val scanGroupId: String? = null,
+    // null selects all imports; an empty set selects none; a null member selects manually added words.
+    val scanGroupIds: Set<String?>? = null,
 )
 // Direction ordinals remain stable: 0 is term → translation, 1 is the reverse.
 data class StudyCard(val word: Vocabulary, val language: String, val deckName: String, val direction: StudyDirection,
@@ -49,7 +50,7 @@ object StudyPlanner {
         }.flatMap { deck ->
             deck.words.filter { word ->
                 (!options.favoritesOnly || word.isFavorite) &&
-                    (options.scanGroupId == null || word.scanGroupId == options.scanGroupId) &&
+                    (options.scanGroupIds == null || word.scanGroupId in options.scanGroupIds) &&
                     (options.chapter == null || word.chapter.equals(options.chapter, ignoreCase = true)) &&
                     (options.tag == null || wordTags(word.tags).any { it.equals(options.tag, ignoreCase = true) })
             }.flatMap { word -> options.direction.directions.map { StudyCard(word, deck.deck.language, deck.deck.name, it, deck.deck.type, deck.deck.targetLanguage) } }
@@ -67,8 +68,13 @@ object StudyPlanner {
         }.thenBy { it.word.createdAt }.thenBy { it.key })
     }
 
+    /** Limit distinct words while keeping each eligible learning direction for the chosen words. */
+    fun forRound(candidates: List<StudyCard>, limit: Int): List<StudyCard> {
+        if (limit == 0) return candidates
+        val wordIds = candidates.asSequence().map { it.word.id }.distinct().take(limit.coerceAtLeast(1)).toSet()
+        return candidates.filter { it.word.id in wordIds }
+    }
+
     fun build(data: StudyData, options: StudyOptions, now: Long, random: Random = Random.Default): List<StudyCard> =
-        candidates(data, options, now).let { candidates ->
-            if (options.limit == 0) candidates else candidates.take(options.limit.coerceAtLeast(1))
-        }.shuffled(random)
+        forRound(candidates(data, options, now), options.limit).shuffled(random)
 }

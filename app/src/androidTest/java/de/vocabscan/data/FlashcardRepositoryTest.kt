@@ -40,8 +40,10 @@ class FlashcardRepositoryTest {
         assertEquals(3, snapshot.logs.size)
         assertEquals(2, snapshot.progress.count { it.wordId == card.id })
         val stats = LearningStatsCalculator.calculate(repository.studyData().decks, snapshot.progress, snapshot.logs, now, ZoneId.of("Europe/Berlin"))
-        assertEquals(3, stats.today)
-        assertEquals(4, stats.totalDirections)
+        assertEquals(2, stats.today)
+        assertEquals(2, stats.studiedWords)
+        assertEquals(3, stats.totalReviews)
+        assertEquals(2, stats.totalWords)
         repository.setArchived(snapshot.decks.first { it.id == cards }.id, true)
         assertFalse(StudyPlanner.candidates(repository.studyData(), StudyOptions(filter = StudyFilter.ALL), now).any { it.isFlashcard })
     }

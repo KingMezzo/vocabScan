@@ -45,8 +45,8 @@ class JsonDeckCodecTest {
         DeckType.entries.forEach { type ->
             StudyLanguage.entries.forEach { source ->
                 StudyLanguage.entries.forEach { target ->
-                    for (inChat in listOf(true, false)) for (detail in FlashcardDetail.entries) {
-                        val prompt = AiImportPrompt.create(type, source, target, inChat, FlashcardPromptOptions(60, detail))
+                    for (detail in FlashcardDetail.entries) {
+                        val prompt = AiImportPrompt.create(type, source, target, FlashcardPromptOptions(60, detail))
                         val fence = "\u0060".repeat(3)
                         val start = prompt.indexOf(fence + "json")
                         val end = prompt.indexOf(fence, start + fence.length) + fence.length

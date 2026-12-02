@@ -29,11 +29,11 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import de.vocabscan.data.Vocabulary
 import de.vocabscan.data.StudyLanguage
-import de.vocabscan.data.Deck
 import de.vocabscan.data.pairKey
 import de.vocabscan.scan.ImportPair
 import de.vocabscan.scan.LanguageHint
 import de.vocabscan.scan.ScanCrop
+import de.vocabscan.scan.ScanQuality
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -46,10 +46,11 @@ fun ImportScreen(
     onMerge: (String, String) -> Unit, onSeparate: (String, Int, Int) -> Unit,
     onRemoveMany: (Set<String>) -> Unit = { ids -> ids.forEach(onRemove) },
     onReviewMany: (Set<String>) -> Unit = {},
-    availableDecks: List<Deck> = emptyList(), onTargetChange: (String) -> Unit = {},
     targetLanguage: String = "de",
+    onAiImport: (() -> Unit)? = null,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(1) }
+    var confirmAiImport by rememberSaveable { mutableStateOf(false) }
     var checked by rememberSaveable { mutableStateOf(false) }
     var problemsOnly by rememberSaveable { mutableStateOf(false) }
     var editingId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -60,7 +61,6 @@ fun ImportScreen(
     var selecting by rememberSaveable { mutableStateOf(false) }
     var selectedIds by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var confirmDeleteSelection by remember { mutableStateOf(false) }
-    var showMapping by rememberSaveable { mutableStateOf(false) }
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     fun editRow(id: String) { focus.clearFocus(); keyboard?.hide(); editingId = id }
@@ -124,6 +124,24 @@ fun ImportScreen(
                 }
             }
         }
+        if (onAiImport != null && draft.pages.isNotEmpty() && ScanQuality.suggestAiImport(draft.pairs)) {
+            Card(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
+                Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Outlined.WarningAmber, null)
+                    Column(Modifier.weight(1f)) {
+                        Text(if (draft.pairs.isEmpty()) "Keine Wortpaare erkannt" else "Viele unsichere Wortpaare", style = MaterialTheme.typography.titleSmall,
+                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                        Text("Mit KI klappt dieses Material oft besser.", style = MaterialTheme.typography.bodySmall)
+                        TextButton(onClick = { confirmAiImport = true }, enabled = !busy) {
+                            Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp)); Text("Mit KI importieren")
+                        }
+                    }
+                }
+            }
+        }
         FlowRow(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = tab == 0, onClick = { selectTab(0) }, label = { Text("1 · Bild & Ausschnitt") })
             FilterChip(selected = tab == 1, onClick = { selectTab(1) }, label = { Text("2 · Wortpaare") })
@@ -150,19 +168,8 @@ fun ImportScreen(
                     if (targetHint != null && targetHint != targetLanguage) Text(
                         "Rechts erkannt: ${StudyLanguage.fromCode(targetHint).label}. Erwartet: ${StudyLanguage.fromCode(targetLanguage).label}.",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                    TextButton(onClick = { showMapping = !showMapping }, enabled = !busy) { Text("Ziel & Spalten prüfen") }
-                    if (showMapping) {
-                        Text("Sprachhinweise: " + (languageHint?.let { StudyLanguage.fromCode(it).label } ?: "links unklar") + " → " +
-                            (targetHint?.let { StudyLanguage.fromCode(it).label } ?: "rechts unklar"),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        if (availableDecks.isNotEmpty()) ChoiceDropdown("Ziel der Wortpaare",
-                            availableDecks.firstOrNull { it.id == draft.deckId }?.let { "${it.name} · ${it.subjectLabel}" } ?: "Liste wählen",
-                            availableDecks.map { "${it.name} · ${it.subjectLabel}" }) { onTargetChange(availableDecks[it].id) }
-                        Text("Import: ${StudyLanguage.fromCode(language).label} → ${StudyLanguage.fromCode(targetLanguage).label}. Links: Begriff. Rechts: Übersetzung / Erklärung. Ziehe einen Spaltenkopf auf den anderen oder nutze die Tauschen-Schaltfläche.",
-                            style = MaterialTheme.typography.bodySmall)
-                    }
-                    Text(if (dragging == null) "Text direkt in der Tabelle ändern. Über ⋮ kannst du versehentlich getrennte Zeilen zusammenführen, Zeilen trennen oder das Original ansehen."
-                        else if (dropTarget != null) "Loslassen, um die Zusammenführung anzusehen." else "Auf eine andere Zeile derselben Seite ziehen.",
+                    if (dragging != null) Text(
+                        if (dropTarget != null) "Loslassen, um die Zusammenführung anzusehen." else "Auf eine andere Zeile derselben Seite ziehen.",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 8.dp))
                     ImportColumnHeader(language, busy, ::swapColumns, targetLanguage)
@@ -253,6 +260,11 @@ fun ImportScreen(
             }
         }
     }
+    if (confirmAiImport) ConfirmDialog("Zum KI-Import wechseln?",
+        "Der aktuelle Scan-Import und seine Korrekturen werden verworfen. Bereits gespeicherte Vokabeln bleiben erhalten.",
+        "Zum KI-Import", onDismiss = { confirmAiImport = false }, onConfirm = {
+            if (!busy) { confirmAiImport = false; onAiImport?.invoke() }
+        })
     if (confirmDeleteSelection) ConfirmDialog("Ausgewählte Zeilen löschen?",
         "${selectedIds.size} Zeilen werden aus diesem Import entfernt. Du kannst die Aktion anschließend rückgängig machen.", "Löschen",
         onDismiss = { confirmDeleteSelection = false }, onConfirm = {

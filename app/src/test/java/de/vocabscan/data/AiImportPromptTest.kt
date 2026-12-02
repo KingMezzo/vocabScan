@@ -17,13 +17,14 @@ class AiImportPromptTest {
         }
     }
 
-    @Test fun contextVariantsAndSplitInstructionAreExplicit() {
-        for (inChat in listOf(true, false)) {
-            val prompt = AiImportPrompt.create(DeckType.SPRACHE, StudyLanguage.ENGLISH, StudyLanguage.GERMAN, inChat)
-            assertTrue(prompt.startsWith(if (inChat) "Erstelle aus den Lernmaterialien, die ich bereits in diesem Chat"
-                else "Erstelle aus den Lernmaterialien, die ich dieser Nachricht anhänge"))
+    @Test fun existingMaterialsAreUsedAndMissingMaterialsAreRequestedBeforeJson() {
+        for (type in DeckType.entries) {
+            val prompt = AiImportPrompt.create(type, StudyLanguage.ENGLISH, StudyLanguage.GERMAN)
+            assertTrue(prompt.startsWith("Erstelle aus den Lernmaterialien in diesem Chat oder aus neuen Anhängen"))
+            assertTrue(prompt.contains("Ist die Materialauswahl unklar, frage nach."))
+            assertTrue(prompt.contains("Fehlen verlässliche Lernmaterialien, frage zuerst danach"))
+            assertTrue(prompt.contains("bitte mich, sie anzuhängen oder einzufügen; gib bis dahin kein JSON aus"))
             assertTrue(prompt.endsWith("Falls die vollständige Ausgabe die Grenze von 300 Karten oder 1 MB überschreiten würde, bitte mich, die Materialien aufzuteilen. Kürze die Liste nicht stillschweigend."))
-            assertTrue(prompt.contains("gib ausnahmsweise kein JSON aus"))
         }
     }
 
@@ -41,9 +42,9 @@ class AiImportPromptTest {
         assertFalse(prompt.contains("Französisch"))
     }
     @Test fun flashcardOptionsAreGuidelinesAndAllPromptsStayCompact() {
-        for (detail in FlashcardDetail.entries) for (count in listOf(4, 20, 60)) for (inChat in listOf(false, true)) {
+        for (detail in FlashcardDetail.entries) for (count in listOf(4, 20, 60)) {
             val prompt = AiImportPrompt.create(DeckType.LERNKARTEN, StudyLanguage.ENGLISH, StudyLanguage.GERMAN,
-                inChat, FlashcardPromptOptions(count, detail))
+                FlashcardPromptOptions(count, detail))
             assertTrue(prompt.contains("Etwa $count Karten"))
             assertTrue(prompt.contains("NUR ein unverbindlicher Richtwert"))
             assertTrue(prompt.contains(detail.instruction))
@@ -63,8 +64,8 @@ class AiImportPromptTest {
 
     @Test fun everyPromptRequestsExactlyOneCopyableJsonCodeBlock() {
         val fence = "\u0060".repeat(3)
-        for (type in DeckType.entries) for (inChat in listOf(false, true)) {
-            val prompt = AiImportPrompt.create(type, StudyLanguage.ENGLISH, StudyLanguage.GERMAN, inChat)
+        for (type in DeckType.entries) {
+            val prompt = AiImportPrompt.create(type, StudyLanguage.ENGLISH, StudyLanguage.GERMAN)
             assertTrue(prompt.contains("genau einem kopierbaren JSON-Codeblock"))
             assertTrue(prompt.contains("Sprachkennung json"))
             assertEquals(1, prompt.lines().count { it == fence + "json" })
