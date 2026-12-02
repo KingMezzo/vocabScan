@@ -114,4 +114,32 @@ class DeckOrganizationTest {
         assertTrue(copyFile.isFile)
         assertTrue(image.isFile)
     }
+    @Test fun selectionHidesUnrelatedActionsAndBackRestoresTheList() {
+        compose.runOnIdle { model.selectDeck(sourceId) }
+        compose.onNodeWithContentDescription("Liste verwalten").assertExists()
+        compose.onNodeWithContentDescription("Vokabel hinzufügen").assertExists()
+        val list = compose.onAllNodes(hasScrollAction()).onFirst()
+        list.performScrollToNode(hasText("Auswählen"))
+        compose.onNodeWithText("Auswählen").performClick()
+        compose.onNodeWithText("Auswahlmodus").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Liste verwalten").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Vokabel hinzufügen").assertDoesNotExist()
+        list.performScrollToIndex(0)
+        compose.onNodeWithText("Lernen", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithText("Vokabeln Importieren").assertDoesNotExist()
+        compose.onNodeWithText("Liste exportieren").assertDoesNotExist()
+        list.performScrollToNode(hasText("house"))
+        compose.onNodeWithText("house").performClick()
+        compose.onNodeWithText("Diese Scangruppe üben").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Auswahlmodus beenden").performClick()
+        compose.onNodeWithText("Auswahlmodus").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Liste verwalten").assertExists()
+        compose.onNodeWithContentDescription("Vokabel hinzufügen").assertExists()
+        list.performScrollToIndex(0)
+        compose.onNodeWithText("Vokabeln Importieren").assertExists()
+        list.performScrollToNode(hasText("Auswählen"))
+        compose.onNodeWithText("Auswählen").performClick()
+        compose.onNodeWithText("0 Vokabeln ausgewählt").assertExists()
+    }
+
 }

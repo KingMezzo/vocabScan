@@ -24,7 +24,7 @@ import de.vocabscan.data.Deck
 import de.vocabscan.data.Folder
 import de.vocabscan.data.ReviewLog
 import de.vocabscan.data.Vocabulary
-import java.time.Instant
+import de.vocabscan.learn.LearningStatsCalculator
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneId
@@ -98,9 +98,8 @@ fun LearningCalendar(logs: List<ReviewLog>, dailyGoal: Int) {
     var month by remember { mutableStateOf(YearMonth.from(today)) }
     var selected by remember { mutableStateOf(today) }
     LaunchedEffect(month) { selected = if (month == YearMonth.from(today)) today else month.atDay(1) }
-    val counts = remember(logs) { logs.groupingBy {
-        Instant.ofEpochMilli(it.reviewedAt).atZone(ZoneId.systemDefault()).toLocalDate()
-    }.eachCount() }
+    val zone = ZoneId.systemDefault()
+    val counts = remember(logs, zone) { LearningStatsCalculator.dailyWordCounts(logs, zone) }
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("Lernkalender", style = MaterialTheme.typography.titleLarge)
@@ -124,7 +123,7 @@ fun LearningCalendar(logs: List<ReviewLog>, dailyGoal: Int) {
                         val count = day?.let { counts[it] ?: 0 } ?: 0
                         Surface(onClick = { if (day != null) selected = day }, enabled = day != null && day <= today,
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics {
-                                if (day != null) contentDescription = "$day, $count Wiederholungen, " +
+                                if (day != null) contentDescription = "$day, $count Karten gelernt, " +
                                     if (count >= dailyGoal) "Tagesziel erreicht" else "Tagesziel $dailyGoal"
                                 this.selected = day != null && day == selected
                             }, shape = RoundedCornerShape(10.dp),
@@ -142,7 +141,7 @@ fun LearningCalendar(logs: List<ReviewLog>, dailyGoal: Int) {
                     }
                 }
             }
-            Text("${selected.dayOfMonth}. ${selected.month.getDisplayName(TextStyle.FULL, Locale.GERMAN)}: ${counts[selected] ?: 0} von $dailyGoal Wiederholungen",
+            Text("${selected.dayOfMonth}. ${selected.month.getDisplayName(TextStyle.FULL, Locale.GERMAN)}: ${counts[selected] ?: 0} von $dailyGoal Karten gelernt",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }

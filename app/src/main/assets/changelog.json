@@ -1,9 +1,9 @@
 {
-  "versionCode": 21,
-  "versionName": "1.2.0",
+  "versionCode": 22,
+  "versionName": "1.3.0",
   "changelog": [
-    "KI-Prompt für eigene Lernmaterialien kopieren: Sprachpaare oder allgemeine Lernkarten wählen.",
-    "Versioniertes JSON aus Zwischenablage, Datei oder Android-Teilen-Dialog mit Vorschau importieren.",
-    "Karten vollständig prüfen, identische Paare überspringen und zu passenden Listen hinzufügen."
+    "Im Auswahlmodus siehst du nur die passenden Aktionen; eine klare Anzeige und der Zurück-Pfeil helfen dir, ihn wieder zu verlassen.",
+    "Scangruppen lassen sich für mehr Übersicht ein- und ausklappen und werden im Auswahlmodus kompakter angezeigt.",
+    "Jede Vokabel zählt bereits nach einer Wiederholung in einer beliebigen Richtung als gelernt; für Tagesziel und Lernkalender wird sie pro Tag nur einmal gezählt."
   ]
 }

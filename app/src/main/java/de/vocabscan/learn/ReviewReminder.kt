@@ -64,7 +64,7 @@ class ReviewReminderWorker(context: Context, params: WorkerParameters) : Corouti
         val notification = NotificationCompat.Builder(applicationContext, ReviewReminder.CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_popup_reminder)
             .setContentTitle("Zeit zum Lernen")
-            .setContentText("$due Wiederholungen warten auf dich.")
+            .setContentText("$due Karten warten auf dich.")
             .setContentIntent(intent)
             .setAutoCancel(true)
             .build()

@@ -14,6 +14,9 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -98,6 +101,7 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
     val reviewLogs by model.reviewLogs.collectAsStateWithLifecycle()
     val scanPages by model.scanPages.collectAsStateWithLifecycle()
     val selected = decks.firstOrNull { it.deck.id == selectedId }
+    var selectingWords by rememberSaveable(selectedId) { mutableStateOf(false) }
     val context = LocalContext.current
     val updateModel: UpdateViewModel = viewModel(factory = viewModelFactory {
         initializer { UpdateViewModel((context.applicationContext as VocabScanApplication).updates) }
@@ -345,6 +349,7 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
             else if (state.summary != null) model.closeSummary()
             else if (detailWord != null) detailWordId = null
             else if (showGlobalSearch) showGlobalSearch = false
+            else if (selectingWords) selectingWords = false
             else if (selectedId != null) model.selectDeck(null)
             else if (currentTab == MainTab.LIBRARY && libraryFolderId != null) libraryFolderId = libraryFolder?.parentId
             else if (currentTab == MainTab.LIBRARY && libraryArchived) closeArchive()
@@ -402,20 +407,29 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-                title = { AppScreenTitle(when {
-                    state.draft != null -> "Import prüfen"
-                    showWordEditor && state.session != null -> if (editingDeck?.deck?.isFlashcards == true) "Karte bearbeiten" else "Vokabel bearbeiten"
-                    state.session != null -> "Lernen"
-                    state.summary != null -> "Deine Runde"
-                    showWordEditor -> if (selected?.deck?.isFlashcards == true) { if (editingWord == null) "Karte hinzufügen" else "Karte bearbeiten" } else if (editingWord == null) "Vokabel hinzufügen" else "Vokabel bearbeiten"
-                    detailWord != null -> if (selected.deck.isFlashcards) "Kartendetails" else "Vokabeldetails"
-                    showGlobalSearch -> "Suche"
-                    selected != null -> selected.deck.name
-                    currentTab == MainTab.LIBRARY && libraryArchived -> "Bibliothek"
-                    currentTab == MainTab.LIBRARY && libraryFolder != null -> "Bibliothek"
-                    currentTab == MainTab.LEARN || currentTab == MainTab.LIBRARY -> "VocabScan"
-                    else -> currentTab.title
-                }) },
+                title = {
+                    Crossfade(targetState = selectingWords, label = "Auswahlmodus") { selectionMode ->
+                        if (selectionMode) Surface(
+                            color = MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.medium,
+                        ) {
+                            Text("Auswahlmodus", style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+                        } else AppScreenTitle(when {
+                            state.draft != null -> "Import prüfen"
+                            showWordEditor && state.session != null -> if (editingDeck?.deck?.isFlashcards == true) "Karte bearbeiten" else "Vokabel bearbeiten"
+                            state.session != null -> "Lernen"
+                            state.summary != null -> "Deine Runde"
+                            showWordEditor -> if (selected?.deck?.isFlashcards == true) { if (editingWord == null) "Karte hinzufügen" else "Karte bearbeiten" } else if (editingWord == null) "Vokabel hinzufügen" else "Vokabel bearbeiten"
+                            detailWord != null -> if (selected.deck.isFlashcards) "Kartendetails" else "Vokabeldetails"
+                            showGlobalSearch -> "Suche"
+                            selected != null -> selected.deck.name
+                            currentTab == MainTab.LIBRARY && libraryArchived -> "Bibliothek"
+                            currentTab == MainTab.LIBRARY && libraryFolder != null -> "Bibliothek"
+                            currentTab == MainTab.LEARN || currentTab == MainTab.LIBRARY -> "VocabScan"
+                            else -> currentTab.title
+                        })
+                    }
+                },
                 navigationIcon = {
                     if (selectedId != null || showGlobalSearch || (currentTab == MainTab.LIBRARY && (libraryFolderId != null || libraryArchived)) ||
                         showWordEditor || state.draft != null || state.session != null || state.summary != null) IconButton(
@@ -429,9 +443,10 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
                             else if (showGlobalSearch) showGlobalSearch = false
                             else if (selectedId == null && libraryFolderId != null) libraryFolderId = libraryFolder?.parentId
                             else if (selectedId == null && libraryArchived) closeArchive()
+                            else if (selectingWords) selectingWords = false
                             else model.selectDeck(null)
                         },
-                    ) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Zurück") }
+                    ) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, if (selectingWords) "Auswahlmodus beenden" else "Zurück") }
                 },
                 actions = {
                     if (currentTab == MainTab.LIBRARY && selected == null && !showGlobalSearch && state.draft == null && state.session == null && state.summary == null) {
@@ -452,7 +467,11 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
                         }
                     }
                     if (selected != null && !showWordEditor && detailWord == null && state.draft == null && state.session == null && state.summary == null) {
-                        IconButton(enabled = !locked, onClick = { managedDeckId = selected.deck.id }) { Icon(Icons.Outlined.MoreVert, "Liste verwalten") }
+                        AnimatedVisibility(visible = !selectingWords, enter = fadeIn(), exit = fadeOut()) {
+                            IconButton(enabled = !locked && !selectingWords, onClick = { managedDeckId = selected.deck.id }) {
+                                Icon(Icons.Outlined.MoreVert, "Liste verwalten")
+                            }
+                        }
                     }
                 },
             )
@@ -460,14 +479,16 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
         snackbarHost = { SnackbarHost(snackbars) },
         floatingActionButton = {
             if (currentTab == MainTab.LIBRARY && !showGlobalSearch && !showWordEditor && detailWord == null && state.draft == null && state.session == null && state.summary == null) {
-                if (!libraryArchived && selected?.deck?.isArchived != true) FloatingActionButton(
-                onClick = {
-                    if (!locked) {
-                        if (selected == null) showLibraryAdd = true
-                        else { editingWordId = null; showWordEditor = true }
-                    }
-                },
-            ) { Icon(Icons.Outlined.Add, if (selected == null) "Zur Bibliothek hinzufügen" else if (selected.deck.isFlashcards) "Karte hinzufügen" else "Vokabel hinzufügen") }
+                AnimatedVisibility(visible = !selectingWords, enter = fadeIn() + scaleIn(), exit = fadeOut() + scaleOut()) {
+                    if (!libraryArchived && selected?.deck?.isArchived != true) FloatingActionButton(
+                        onClick = {
+                            if (!locked && !selectingWords) {
+                                if (selected == null) showLibraryAdd = true
+                                else { editingWordId = null; showWordEditor = true }
+                            }
+                        },
+                    ) { Icon(Icons.Outlined.Add, if (selected == null) "Zur Bibliothek hinzufügen" else if (selected.deck.isFlashcards) "Karte hinzufügen" else "Vokabel hinzufügen") }
+                }
             }
         },
         bottomBar = {
@@ -619,6 +640,7 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
                     onEdit = { detailWordId = it.id },
                     onFavorite = model::setFavorite,
                     onManage = { managedDeckId = selected.deck.id },
+                    selecting = selectingWords, onSelectingChange = { selectingWords = it },
                     onAddWord = { editingWordId = null; showWordEditor = true },
                     onImportText = { showCardTextImport = true },
                     onImportJson = { model.openJsonImport(selected.deck) },

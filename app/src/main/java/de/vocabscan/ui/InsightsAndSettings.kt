@@ -56,7 +56,7 @@ fun InsightsScreen(stats: LearningStats, logs: List<ReviewLog>, dailyGoal: Int) 
                     Column(Modifier.weight(1f)) {
                         Text("Heute wiederholt", style = MaterialTheme.typography.titleMedium)
                         Text("${stats.today} / $dailyGoal", style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold)
-                        Text(if (stats.today >= dailyGoal) "Tagesziel erreicht" else "Wiederholungen bis zum Tagesziel",
+                        Text(if (stats.today >= dailyGoal) "Tagesziel erreicht" else "Karten bis zum Tagesziel",
                             style = MaterialTheme.typography.bodyMedium)
                     }
                     Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(48.dp), tint = InkAccent)
@@ -122,12 +122,12 @@ fun InsightsScreen(stats: LearningStats, logs: List<ReviewLog>, dailyGoal: Int) 
             Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("Lernfortschritt", style = MaterialTheme.typography.titleLarge)
-                    Text("${stats.studiedDirections} von ${stats.totalDirections} Lernrichtungen begonnen")
+                    Text("${stats.studiedWords} von ${stats.totalWords} Karten gelernt")
                     LinearProgressIndicator(
-                        progress = { if (stats.totalDirections == 0) 0f else stats.studiedDirections.toFloat() / stats.totalDirections },
+                        progress = { if (stats.totalWords == 0) 0f else stats.studiedWords.toFloat() / stats.totalWords },
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    Text("Jede Karte zählt in beiden Lernrichtungen.", style = MaterialTheme.typography.bodySmall,
+                    Text("Eine Wiederholung in einer beliebigen Richtung genügt. Jede Karte zählt einmal.", style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -150,7 +150,7 @@ fun InsightsScreen(stats: LearningStats, logs: List<ReviewLog>, dailyGoal: Int) 
                         progress = { if (deck.total == 0) 0f else deck.studied.toFloat() / deck.total },
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    Text("${deck.studied}/${deck.total} begonnen · ${deck.due} fällig",
+                    Text("${deck.studied}/${deck.total} gelernt · ${deck.due} fällig",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -235,7 +235,7 @@ fun SettingsScreen(
             Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Tagesziel", style = MaterialTheme.typography.titleLarge)
-                    Text("Wie viele Wiederholungen möchtest du pro Tag schaffen?",
+                    Text("Wie viele verschiedene Karten möchtest du pro Tag lernen?",
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
                         listOf(5, 10, 20, 30).forEach { goal ->
