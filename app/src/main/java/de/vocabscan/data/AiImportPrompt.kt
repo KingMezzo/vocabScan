@@ -15,13 +15,11 @@ data class FlashcardPromptOptions(
 
 /** Compact local instructions; all examples follow the version 1 import schema. */
 object AiImportPrompt {
-    fun create(type: DeckType, source: StudyLanguage, target: StudyLanguage, materialsInChat: Boolean = false,
+    fun create(type: DeckType, source: StudyLanguage, target: StudyLanguage,
         options: FlashcardPromptOptions = FlashcardPromptOptions()): String {
         val cards = type.isFlashcards
         val kind = if (cards) "Lernkartenliste" else "Vokabelliste"
-        val intro = if (materialsInChat)
-            "Erstelle aus den Lernmaterialien, die ich bereits in diesem Chat bereitgestellt habe, eine $kind für VocabScan. Ist die Materialauswahl unklar, frage nach."
-        else "Erstelle aus den Lernmaterialien, die ich dieser Nachricht anhänge oder darunter einfüge, eine $kind für VocabScan."
+        val intro = "Erstelle aus den Lernmaterialien in diesem Chat oder aus neuen Anhängen eine $kind für VocabScan. Ist die Materialauswahl unklar, frage nach."
         val task = when {
             cards -> """Eine klare Frage oder ein Begriff pro Vorderseite, eine eigenständig verständliche Antwort pro Rückseite. Inhaltssprache wie Material; language und targetLanguage bei LERNKARTEN immer "" (leer), auch bei deutschem Inhalt. Etwa """ +
                 options.approximateCount + " Karten: NUR ein unverbindlicher Richtwert, keine feste Vorgabe. Je nach Material sind weniger oder mehr sinnvoll; nichts zum Auffüllen erfinden. " +
@@ -54,7 +52,7 @@ object AiImportPrompt {
             "Antworte ausschließlich mit genau einem kopierbaren JSON-Codeblock (Sprachkennung json), ohne Einleitung oder Nachwort. Format und feste Werte exakt übernehmen; Beispielkarte durch echte Inhalte ersetzen. Beide Kartenseiten sind nichtleere Strings:",
             fence + "json\n" + schema + "\n" + fence,
             """Optional: note, chapter, tags (kommagetrennt), termAlternatives und translationAlternatives (jeweils durch \n getrennt), alle als Strings; keine Arrays oder null. Gleichwertige Alternativen nur bei gleicher Bedeutung. Zeilenumbrüche als \n und Anführungszeichen als \" maskieren. Keine IDs, Lernstände oder Bilder.""",
-            "Fehlen verlässliche Materialien, gib ausnahmsweise kein JSON aus und bitte um Material.",
+            "Fehlen verlässliche Lernmaterialien, frage zuerst danach und bitte mich, sie anzuhängen oder einzufügen; gib bis dahin kein JSON aus.",
             "Falls die vollständige Ausgabe die Grenze von 300 Karten oder 1 MB überschreiten würde, bitte mich, die Materialien aufzuteilen. Kürze die Liste nicht stillschweigend."
         ).joinToString("\n\n")
     }

@@ -34,6 +34,7 @@ import de.vocabscan.data.pairKey
 import de.vocabscan.scan.ImportPair
 import de.vocabscan.scan.LanguageHint
 import de.vocabscan.scan.ScanCrop
+import de.vocabscan.scan.ScanQuality
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -48,8 +49,10 @@ fun ImportScreen(
     onReviewMany: (Set<String>) -> Unit = {},
     availableDecks: List<Deck> = emptyList(), onTargetChange: (String) -> Unit = {},
     targetLanguage: String = "de",
+    onAiImport: (() -> Unit)? = null,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(1) }
+    var confirmAiImport by rememberSaveable { mutableStateOf(false) }
     var checked by rememberSaveable { mutableStateOf(false) }
     var problemsOnly by rememberSaveable { mutableStateOf(false) }
     var editingId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -121,6 +124,24 @@ fun ImportScreen(
                     })
                     DropdownMenuItem(text = { Text("Doppelte zusammenfassen") }, enabled = draft.pairs.any(::duplicate),
                         onClick = { menu = false; onDeduplicate() })
+                }
+            }
+        }
+        if (onAiImport != null && draft.pages.isNotEmpty() && ScanQuality.suggestAiImport(draft.pairs)) {
+            Card(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
+                Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Outlined.WarningAmber, null)
+                    Column(Modifier.weight(1f)) {
+                        Text(if (draft.pairs.isEmpty()) "Keine Wortpaare erkannt" else "Viele unsichere Wortpaare", style = MaterialTheme.typography.titleSmall,
+                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                        Text("Mit KI klappt dieses Material oft besser.", style = MaterialTheme.typography.bodySmall)
+                        TextButton(onClick = { confirmAiImport = true }, enabled = !busy) {
+                            Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp)); Text("Mit KI importieren")
+                        }
+                    }
                 }
             }
         }
@@ -253,6 +274,11 @@ fun ImportScreen(
             }
         }
     }
+    if (confirmAiImport) ConfirmDialog("Zum KI-Import wechseln?",
+        "Der aktuelle Scan-Import und seine Korrekturen werden verworfen. Bereits gespeicherte Vokabeln bleiben erhalten.",
+        "Zum KI-Import", onDismiss = { confirmAiImport = false }, onConfirm = {
+            if (!busy) { confirmAiImport = false; onAiImport?.invoke() }
+        })
     if (confirmDeleteSelection) ConfirmDialog("Ausgewählte Zeilen löschen?",
         "${selectedIds.size} Zeilen werden aus diesem Import entfernt. Du kannst die Aktion anschließend rückgängig machen.", "Löschen",
         onDismiss = { confirmDeleteSelection = false }, onConfirm = {

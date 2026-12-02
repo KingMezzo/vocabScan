@@ -8,6 +8,9 @@
     "In „Deine Lernrunde“ wechselst du die Lernrichtung über den Pfeil zwischen Sprachflaggen oder den Symbolen für Begriff und Erklärung.",
     "Wähle mehrere Import-Scans gleichzeitig in übersichtlichen Kästen mit Vokabelanzahl aus.",
     "Die Rundengröße zeigt dir, wie viele verschiedene Vokabeln oder Karten du übst; bei gemischten Richtungen siehst du zusätzlich die Anzahl der Abfragen.",
-    "Wähle Karteikarten oder Eingeben direkt über gut erkennbare Kästen mit passenden Symbolen."
+    "Wähle Karteikarten oder Eingeben direkt über gut erkennbare Kästen mit passenden Symbolen.",
+    "Die Lernrunden-Auswahl ist mit weniger Erklärungstext übersichtlicher; die Hinweise zu den Vokabelfiltern bleiben erhalten.",
+    "Beim KI-Import kopierst du den Prompt direkt ohne Zwischenschritt; Symbole zeigen den Ablauf und die KI fragt bei Bedarf nach deinen Lernmaterialien.",
+    "Bei vielen unsicheren Scan-Ergebnissen kannst du nach Bestätigung direkt zum KI-Import für dieselbe Liste wechseln."
   ]
 }

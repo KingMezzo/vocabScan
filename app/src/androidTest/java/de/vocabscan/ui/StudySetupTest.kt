@@ -167,6 +167,9 @@ class StudySetupTest {
             StudySetupSheet(many, initial.copy(direction = DirectionChoice.MIXED, limit = 10), {}, { options, _ -> started = options })
         } }
         compose.onNodeWithText("Anzahl Vokabeln").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Mehrere Scans kombinieren").assertDoesNotExist()
+        compose.onNodeWithText("So viele verschiedene", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Alle passenden Karten. Eine Bewertung aktualisiert ihren nächsten Termin.").assertExists()
         compose.onNodeWithText("10 von 15 Vokabeln in dieser Runde").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("20 Abfragen", substring = true).assertExists()
         compose.onNodeWithText("Lernrunde starten").performScrollTo().performClick()

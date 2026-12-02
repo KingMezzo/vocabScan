@@ -276,6 +276,15 @@ class VocabViewModel(
         mutableState.update { it.copy(jsonImport = JsonImportDraft(target, folderId)) }
     }
 
+    fun replaceScanWithJsonImport() {
+        if (mutableState.value.busy) return
+        val draft = mutableState.value.draft ?: return
+        val target = decks.value.firstOrNull { it.deck.id == draft.deckId }?.deck ?: return
+        jsonJob?.cancel()
+        clearImportHistory()
+        mutableState.update { it.copy(draft = null, jsonImport = JsonImportDraft(target), message = null) }
+    }
+
     fun closeJsonImport() {
         if (mutableState.value.busy) return
         jsonJob?.cancel()

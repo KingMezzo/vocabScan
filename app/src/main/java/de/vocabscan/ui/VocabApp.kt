@@ -563,6 +563,7 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
                     onRemoveMany = model::removePairs, onReviewMany = model::reviewPairs,
                     availableDecks = decks.map { it.deck }.filter { !it.isFlashcards && (!it.isArchived || it.id == draft.deckId) },
                     onTargetChange = model::changeImportTarget,
+                    onAiImport = model::replaceScanWithJsonImport,
                 )
                 state.session != null || state.summary != null -> {
                     val route: LearningRoute = state.session?.let(LearningRoute::Card)

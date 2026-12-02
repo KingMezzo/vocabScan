@@ -96,29 +96,30 @@ class JsonImportAppFlowTest {
         }
     }
 
-    @Test fun existingChatChoiceSurvivesRecreationAndCopiesContextPrompt() {
+    @Test fun promptCopiesDirectlyWithoutMaterialQuestionAndSurvivesRecreation() {
         prepare()
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             compose.onNode(hasText("Bibliothek") and hasClickAction()).performClick()
             compose.onNodeWithContentDescription("Zur Bibliothek hinzufügen").performClick()
             compose.onNodeWithText("Liste importieren").performClick()
             compose.onNodeWithText("Lernmaterialien importieren").performClick()
-            compose.onNodeWithText("1 · Lernmaterialien im KI-Chat").assertIsDisplayed()
-            compose.onNodeWithText("2 · Hier Prompt kopieren").assertIsDisplayed()
-            compose.onNodeWithText("3 · KI-Antwort hier einfügen").assertIsDisplayed()
-            compose.onNodeWithText("Weiter").assertIsNotEnabled()
-            compose.onNodeWithText("Ja, bereits im Chat").performClick()
+            compose.onNodeWithText("1 · Prompt kopieren").assertIsDisplayed()
+            compose.onNodeWithText("2 · KI-Chat").assertIsDisplayed()
+            compose.onNodeWithText("3 · Antwort einfügen").assertIsDisplayed()
+            compose.onNodeWithText("Materialien schon im KI-Chat?").assertDoesNotExist()
+            compose.onNodeWithText("Weiter").assertDoesNotExist()
             scenario.recreate()
-            compose.onNodeWithText("Weiter").assertIsEnabled().performClick()
+            compose.onNodeWithText("Prompt kopieren").assertIsEnabled()
             compose.onNodeWithText("Prompt kopieren").performClick()
             compose.onNodeWithText("KI-Antwort einfügen").assertIsDisplayed()
             scenario.onActivity {
                 val clipboard = it.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 assertTrue(clipboard.primaryClip!!.getItemAt(0).text.toString()
-                    .startsWith("Erstelle aus den Lernmaterialien, die ich bereits in diesem Chat"))
+                    .startsWith("Erstelle aus den Lernmaterialien in diesem Chat oder aus neuen Anhängen"))
             }
             compose.onNodeWithContentDescription("Zurück").performClick()
-            compose.onNodeWithText("Vokabeln vorbereiten").assertIsDisplayed()
+            compose.onNodeWithText("Vokabeln vorbereiten").assertDoesNotExist()
+            compose.onNodeWithText("Prompt kopieren").assertIsDisplayed()
             compose.onNodeWithContentDescription("Import schließen").performClick()
         }
     }
@@ -134,9 +135,7 @@ class JsonImportAppFlowTest {
                 compose.onNodeWithContentDescription("Zur Bibliothek hinzufügen").performClick()
                 compose.onNodeWithText("Liste importieren").performClick()
                 compose.onNodeWithText("Lernmaterialien importieren").performClick()
-                compose.onNodeWithText("Weiter").assertIsNotEnabled()
-                compose.onNodeWithText("Noch nicht").performClick()
-                compose.onNodeWithText("Weiter").performClick()
+                compose.onNodeWithText("Prompt kopieren").assertIsEnabled()
                 compose.onNodeWithText("Lernkarten", substring = false).performClick()
                 compose.onNodeWithContentDescription("Ungefähre Anzahl der Lernkarten").performScrollTo()
                     .performSemanticsAction(SemanticsActions.SetProgress) { it(4f) }
@@ -148,7 +147,7 @@ class JsonImportAppFlowTest {
                 compose.onNodeWithText("Ungefähr 60 Lernkarten").assertExists()
                 compose.onNodeWithText("Prompt kopieren").assertIsDisplayed().performClick()
                 compose.onNodeWithText("KI-Antwort einfügen").assertIsDisplayed()
-                compose.onNodeWithText("Prompt kopiert.").assertIsDisplayed()
+                compose.onNodeWithText("Prompt kopiert", substring = true).assertIsDisplayed()
                 scenario.onActivity {
                     val clipboard = it.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                     val prompt = clipboard.primaryClip!!.getItemAt(0).text.toString()

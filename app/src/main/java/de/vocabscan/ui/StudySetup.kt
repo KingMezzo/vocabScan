@@ -93,7 +93,6 @@ fun StudySetupSheet(data: StudyData, initial: StudyOptions, onDismiss: () -> Uni
             .padding(start = 24.dp, end = 24.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Deine Lernrunde", style = MaterialTheme.typography.headlineSmall)
-                Text("Stelle deine Runde so zusammen, wie du lernen möchtest.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             ChoiceDropdown("Liste", data.decks.firstOrNull { it.deck.id == deckId }?.deck?.name ?: "Alle Listen",
                 listOf("Alle Listen") + data.decks.map { "${it.deck.name} · ${it.deck.subjectLabel}" }) { index ->
@@ -111,7 +110,6 @@ fun StudySetupSheet(data: StudyData, initial: StudyOptions, onDismiss: () -> Uni
                         selectedScans = if (allScansSelected) emptyList() else null
                     }) { Text(if (allScansSelected) "Auswahl leeren" else "Alle wählen") }
                 }
-                Text("Mehrere Scans kombinieren", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val fontScale = LocalDensity.current.fontScale
                     val columns = (maxWidth / (104.dp * fontScale.coerceAtLeast(1f))).toInt().coerceIn(1, 3)
@@ -162,8 +160,6 @@ fun StudySetupSheet(data: StudyData, initial: StudyOptions, onDismiss: () -> Uni
                     }
                     if (deckId != null) FilterChip(selected = limit == 0, onClick = { limit = 0 }, label = { Text("Alle") })
                 }
-                Text("So viele verschiedene $noun möchtest du in dieser Runde üben.",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Lernmodus", style = MaterialTheme.typography.titleMedium)
@@ -183,9 +179,9 @@ fun StudySetupSheet(data: StudyData, initial: StudyOptions, onDismiss: () -> Uni
                 Column(Modifier.fillMaxWidth().animateContentSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(if (roundCount == 0) "Keine passenden $noun" else "$roundCount von ${scanCountLabel(matchingCount, vocabularyOnly)} in dieser Runde",
                         style = MaterialTheme.typography.titleMedium)
-                    Text(if (roundCount == 0) { if (hasScanChoices) "Wähle einen Scan oder ändere deine Filter." else "Ändere deine Filter oder füge neue Karten hinzu." }
-                        else if (direction == DirectionChoice.MIXED) "${round.size} Abfragen · jede Karte in den passenden Richtungen."
-                        else "${round.size} Abfragen · eine Richtung pro Karte.", style = MaterialTheme.typography.bodySmall)
+                    if (roundCount == 0) Text(if (hasScanChoices) "Wähle einen Scan oder ändere deine Filter." else "Ändere deine Filter oder füge neue Karten hinzu.",
+                        style = MaterialTheme.typography.bodySmall)
+                    else if (direction == DirectionChoice.MIXED) Text("${round.size} Abfragen", style = MaterialTheme.typography.bodySmall)
                     Button(onClick = { onStart(options, effectiveMode) }, enabled = roundCount > 0,
                         modifier = Modifier.fillMaxWidth()) { Text("Lernrunde starten") }
                 }
