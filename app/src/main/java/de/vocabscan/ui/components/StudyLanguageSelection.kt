@@ -38,7 +38,7 @@ import de.vocabscan.data.StudyLanguage
 import de.vocabscan.ui.ThemeMode
 import de.vocabscan.ui.VocabTheme
 
-private val StudyLanguage.illustration: Int
+internal val StudyLanguage.illustration: Int
     get() = when (this) {
         StudyLanguage.ENGLISH -> R.drawable.flag_uk
         StudyLanguage.FRENCH -> R.drawable.flag_france

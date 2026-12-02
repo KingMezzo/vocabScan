@@ -1,7 +1,7 @@
 package de.vocabscan.ui
 
 import android.graphics.Bitmap
-import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.test.platform.app.InstrumentationRegistry
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -20,11 +20,14 @@ import java.io.File
 class FlashcardAppFlowTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
     private fun shot(name: String) {
-        compose.onRoot().captureToImage().asAndroidBitmap().let { bitmap ->
-            File(compose.activity.cacheDir, "$name.png").outputStream().use {
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
-            }
+        compose.waitForIdle()
+        // A closing bottom sheet can briefly leave two Compose window roots.
+        android.os.SystemClock.sleep(500)
+        val bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
+        File(compose.activity.cacheDir, "$name.png").outputStream().use {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
         }
+        bitmap.recycle()
     }
 
     @Test fun createsTwoCardsInSequenceAndCompletesRoundWithSharedStatistics() {
@@ -66,8 +69,7 @@ class FlashcardAppFlowTest {
             compose.onNodeWithContentDescription("Zurück").performClick()
             compose.onNode(hasScrollToIndexAction()).performScrollToIndex(0)
             compose.onNodeWithText("Lernrunde starten").performClick()
-            compose.onNodeWithText("Beide Richtungen gemischt").performClick()
-            compose.onNodeWithText("Vorderseite → Rückseite").performClick()
+            compose.onNodeWithText("Beide Richtungen gemischt").performScrollTo().performClick()
             compose.onAllNodesWithText("Lernrunde starten").onLast().performScrollTo().performClick()
             repeat(2) {
                 compose.onNodeWithText("Aufdecken").performScrollTo().performClick()

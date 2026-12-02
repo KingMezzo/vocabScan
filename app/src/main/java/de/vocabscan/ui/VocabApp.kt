@@ -696,7 +696,7 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
                         LearningStatsCalculator.calculate(decks, progress, reviewLogs, dayTick, ZoneId.systemDefault())
                     }
                     val dueCount = remember(decks, progress, dayTick) {
-                        StudyPlanner.candidates(StudyData(decks, progress), StudyOptions(), dayTick).size
+                        StudyPlanner.candidates(StudyData(decks, progress), StudyOptions(), dayTick).distinctBy { it.word.id }.size
                     }
                     val nextReviewAt = remember(decks, progress, dayTick) {
                         val activeIds = decks.filterNot { it.deck.isArchived }.flatMap { it.words }.map { it.id }.toSet()
@@ -806,7 +806,7 @@ fun VocabApp(model: VocabViewModel, themeMode: ThemeMode, onThemeChange: (ThemeM
 
     if (showStudySetup) {
         StudySetupSheet(StudyData(decks.filter { !it.deck.isArchived || it.deck.id == setupDeckId }, progress), StudyOptions(deckId = setupDeckId, direction = setupDirection,
-            filter = setupFilter, limit = setupLimit, scanGroupId = setupScanGroupId),
+            filter = setupFilter, limit = setupLimit, scanGroupIds = setupScanGroupId?.let { setOf(it) }),
             onDismiss = { showStudySetup = false },
             onStart = { options, mode ->
                 preferredMode = mode

@@ -4,6 +4,10 @@
   "changelog": [
     "Im Auswahlmodus siehst du nur die passenden Aktionen; eine klare Anzeige und der Zurück-Pfeil helfen dir, ihn wieder zu verlassen.",
     "Scangruppen lassen sich für mehr Übersicht ein- und ausklappen und werden im Auswahlmodus kompakter angezeigt.",
-    "Jede Vokabel zählt bereits nach einer Wiederholung in einer beliebigen Richtung als gelernt; für Tagesziel und Lernkalender wird sie pro Tag nur einmal gezählt."
+    "Jede Vokabel zählt bereits nach einer Wiederholung in einer beliebigen Richtung als gelernt; für Tagesziel und Lernkalender wird sie pro Tag nur einmal gezählt.",
+    "In „Deine Lernrunde“ wechselst du die Lernrichtung über den Pfeil zwischen Sprachflaggen oder den Symbolen für Begriff und Erklärung.",
+    "Wähle mehrere Import-Scans gleichzeitig in übersichtlichen Kästen mit Vokabelanzahl aus.",
+    "Die Rundengröße zeigt dir, wie viele verschiedene Vokabeln oder Karten du übst; bei gemischten Richtungen siehst du zusätzlich die Anzahl der Abfragen.",
+    "Wähle Karteikarten oder Eingeben direkt über gut erkennbare Kästen mit passenden Symbolen."
   ]
 }
