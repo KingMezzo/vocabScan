@@ -38,3 +38,7 @@ npm run test:e2e
 Die Android-Historie bleibt unverändert zugänglich. Die Webtests benötigen keine lokalen Android-Quelldateien. Nur zur optionalen Neuerzeugung der FSRS-Vergleichsdaten werden historische Quellen über Git gelesen.
 
 Die Branchbereinigung entfernt Android-Quellen, Gradle, APK-Workflows, Android-Versionsdaten und Android-Dokumentation ausschließlich aus `webapp`. Webapp-Code und Datenformate bleiben erhalten; lokale private Schlüssel und Sicherungen werden nicht entfernt.
+
+## Lokale Arbeitsordner
+
+Android und Web verwenden getrennte lokale Git Worktrees: **vocabScan** für Android und **vocabScan-web** für die Webapp. Für Webaufgaben den Ordner **vocabScan-web** in Codex öffnen. Einrichtung und zukünftiger Branchablauf: [Worktree-Anleitung](web/docs/worktrees.md).

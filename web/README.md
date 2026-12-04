@@ -60,3 +60,7 @@ Erwartete URL: `https://kingmezzo.github.io/vocabScan/`. Vite-Base, Manifest und
 Webversion und nutzerverständliche Änderungen stehen in `package.json` bzw. `changelog.json`. Android-Versionsdateien gehören nicht zu diesem Branch.
 
 Weitere Dokumentation: [Architektur](docs/architecture.md), [Formate](docs/compatibility.md), [Tests und offene Geräteabnahme](docs/testing.md).
+
+## Getrennte lokale Entwicklung
+
+Die Webapp wird im Worktree **vocabScan-web** bearbeitet, Android im benachbarten **vocabScan**. Für neue Entwicklungsaufgaben Web-Arbeitsbranches vom aktuellen **webapp** erstellen. [Arbeitsordner und Branchablauf](docs/worktrees.md).
