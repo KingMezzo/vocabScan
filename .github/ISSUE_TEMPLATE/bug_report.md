@@ -1,25 +1,27 @@
 ---
-name: Bug report
-about: Create a report to help us improve
-title: "[BUG]"
+name: Webapp-Fehler
+about: Einen Fehler in VocabScan Web melden
+title: "[WEB BUG] "
 labels: ''
 assignees: ''
 type: Bug
 
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+**Was passiert in der Webapp?**
+Beschreibe den Fehler und was du erwartet hast.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+**Schritte zum Nachstellen**
+1. Öffne …
+2. Wähle …
+3. …
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+**Umgebung**
+- Gerät und Betriebssystem:
+- Browser und Version:
+- Im Browser oder als installierte PWA:
+- Online oder offline:
+- Webapp-Version:
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+**Zusätzliche Informationen**
+Bei Bedarf Screenshots oder anonymisierte Beispieldaten ergänzen. Keine privaten Sicherungen oder Zugangsdaten veröffentlichen.

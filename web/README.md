@@ -46,7 +46,7 @@ Bei geschlossener PWA gibt es ohne Backend keine zuverlässige tägliche Benachr
 
 ## GitHub Pages
 
-Es wird nur der Branch `webapp` verwendet. Kein Merge in `main` nötig. Der separate Workflow `.github/workflows/webapp.yml` führt Lint, Tests, Build und Browserprüfungen aus. Android-Workflows bleiben unverändert.
+Es wird nur der Branch `webapp` verwendet. Kein Merge in `main` nötig. Der separate Workflow `.github/workflows/webapp.yml` führt Lint, Tests, Build und Browserprüfungen aus. Dieser Branch enthält keine Android-Workflows; diese gehören zum Android-Branch `main`.
 
 Veröffentlichung nach Einrichtung:
 
@@ -57,6 +57,6 @@ Veröffentlichung nach Einrichtung:
 
 Erwartete URL: `https://kingmezzo.github.io/vocabScan/`. Vite-Base, Manifest und Service-Worker-Scope sind auf `/vocabScan/` festgelegt. Navigation verwendet Hash-Routen. Der Workflow ist bis zur expliziten Aktivierung ein Prüf-/Buildworkflow und erzeugt das herunterladbare Artefakt `webapp-dist`.
 
-Webversion und nutzerverständliche Änderungen stehen in `package.json` bzw. `changelog.json`. Android-Versionsdateien werden nicht verändert.
+Webversion und nutzerverständliche Änderungen stehen in `package.json` bzw. `changelog.json`. Android-Versionsdateien gehören nicht zu diesem Branch.
 
 Weitere Dokumentation: [Architektur](docs/architecture.md), [Formate](docs/compatibility.md), [Tests und offene Geräteabnahme](docs/testing.md).

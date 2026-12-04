@@ -1,28 +1,19 @@
-# Gradle, Kotlin and Android build output (keep the Gradle wrapper)
-.gradle/
-.kotlin/
-**/build/
-.cxx/
-.externalNativeBuild/
-captures/
-*.apk
-*.apk.idsig
-*.aab
-*.apks
-*.dex
-*.class
-*.hprof
+# Web build output and caches
+node_modules/
+dist/
+coverage/
+.vite/
+test-results/
+playwright-report/
+*.tsbuildinfo
 
-# Local IDE and machine settings
+# IDE and local machine settings
 .idea/
 .vscode/
 .fleet/
-out/
 *.iml
 *.ipr
 *.iws
-local.properties
-*.local.properties
 .DS_Store
 Thumbs.db
 Desktop.ini
@@ -30,20 +21,10 @@ Desktop.ini
 *.tmp
 *~
 
-# Local tools, emulator data, release packages and repository backups
-/.tools/
-/releases/
-/.git-backup/
-/.git-backup*/
-*.bak
-*.backup
-
-# Signing keys, credentials and private configuration
-.signing/
-keystore.properties
-key.properties
-signing.properties
-*.keystore.properties
+# Credentials, signing keys and private backups
+.env
+.env.*
+!.env.example
 *.jks
 *.jceks
 *.keystore
@@ -52,9 +33,14 @@ signing.properties
 *.pkcs12
 *.pem
 *.key
-.env
-.env.*
-!.env.example
+*.bak
+*.backup
+.signing/
+keystore.properties
+key.properties
+signing.properties
+local.properties
+*.local.properties
 secrets.properties
 secrets.*.properties
 credentials.json
@@ -65,5 +51,22 @@ google-services.json
 /.ssh/
 /.codex/
 /.agents/
+/.tools/
+/releases/
+/.git-backup*/
 
-RELEASE.md
+# Ignored Android remnants from switching branches; never clean private data
+/app/
+/gradle/
+/.gradle/
+/.kotlin/
+**/build/
+.cxx/
+.externalNativeBuild/
+*.apk
+*.apk.idsig
+*.aab
+*.apks
+*.dex
+*.class
+*.hprof

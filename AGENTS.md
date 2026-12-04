@@ -1,22 +1,12 @@
-Bereite das lokale Android-Projekt vocabScan vollständig für GitHub und die bereits eingerichteten GitHub Actions vor.
+# VocabScan Web – Codex-Anweisungen
 
-- Prüfe das gesamte Projekt und das bestehende Repository `https://github.com/KingMezzo/vocabScan`.
-- Überarbeite die `.gitignore`. Schließe Build-Artefakte, Caches, lokale IDE-Konfigurationen, `local.properties`, Keystores, Zugangsdaten und andere sensible Dateien aus.
-- Entferne überflüssige lokale Build- und Signing-Konfigurationen, die aufgrund der Cloud-Signierung nicht mehr benötigt werden. Lösche niemals den originalen Keystore oder wichtige Sicherungen.
-- Stelle sicher, dass sämtliche benötigten Quelldateien, Ressourcen, Gradle-Dateien und der Gradle Wrapper eingecheckt werden.
-- Passe Gradle an die bestehenden CI- und Release-Workflows an, insbesondere für `-PunsignedRelease=true`.
-- Konfiguriere Debug-Builds mit `applicationIdSuffix = ".debug"`, `versionNameSuffix = "-dev"` und dem App-Namen „VocabScan DEV“, sodass beide Varianten parallel installierbar sind. Deaktiviere die Updateprüfung in Debug-Builds.
-- Erhalte die bestehende Release-Application-ID und Update-Kompatibilität.
-- Die Repository Secrets und GitHub Actions sind bereits eingerichtet. Nutze diese und ändere die Workflows nur, wenn technisch notwendig.
-- Führe Unit-Tests, Lint, Debug-Build und unsignierten Release-Build lokal aus.
-- Prüfe vor dem Commit sorgfältig, dass keine Secrets veröffentlicht werden.
-- Erhalte bestehende Repository-Dateien und die Git-Historie. Committe und pushe anschließend alle notwendigen Änderungen auf den vom Nutzer beauftragten Branch. `main` nur auf ausdrücklichen Wunsch ändern. Kein Force-Push.
-
-Halte das Projekt schlank. Keine unnötigen Abhängigkeiten, Automatisierungen oder strukturellen Änderungen.
-
-Fasse abschließend kurz zusammen, welche Dateien hinzugefügt, geändert oder entfernt wurden und ob alle Builds erfolgreich waren.
-
-## Changelog bei jeder Änderung
-
-- Jeden Fehlerfix und jede neue Funktion in `app/src/main/assets/changelog.json` unter der aktuellen App-Version festhalten: pro Änderung ein verständlicher Stichpunkt bzw. Satz aus Sicht der Nutzer, ohne Entwicklerjargon. Diese Regel gilt auch für alle zukünftigen Änderungen.
-- `versionCode` und `versionName` im Changelog mit `app/build.gradle.kts` synchron halten.
+- Dieser Branch enthält ausschließlich die Webapp. Arbeite nur auf `webapp`; `main` und andere Branches nicht ändern oder zusammenführen. Kein Force-Push, keine Umschreibung der Git-Historie.
+- Anwendung, Abhängigkeiten, Tests und ausführliche Dokumentation liegen unter `web/`. Befehle in diesem Verzeichnis ausführen. Nur der Webworkflow `.github/workflows/webapp.yml` gehört zu diesem Branch.
+- Keine Android-App, Gradle-Konfigurationen oder Android-Workflows wieder hinzufügen. Die Android-Version bleibt auf `main` und in der Git-Historie erhalten.
+- Keine lokalen Keystores, Sicherungen, Zugangsdaten oder ignorierten Maschinenkonfigurationen löschen oder committen. Kein `git clean` für die Branchbereinigung.
+- Halte die Webapp kostenlos, ohne Konto, Backend, Tracker, Werbung oder eigene KI-Anfragen. Programmressourcen lokal ausliefern und Offline-Lernen erhalten.
+- FSRS, Antwortprüfung, Lernplanung und Austauschformate kompatibel zur dokumentierten Android-Referenz halten. Quellen bei Bedarf lesend über Git abrufen, nicht wieder in diesen Branch übernehmen.
+- Migrationen und Wiederherstellungen müssen transaktional sein. Bei Fehlern niemals automatisch den Datenbestand löschen. iOS-Speichergrenzen und sichere ZIP-Sicherungen berücksichtigen.
+- Jede Funktion und Fehlerkorrektur nutzerverständlich unter der aktuellen Webversion in `web/changelog.json` dokumentieren. `versionName` mit `web/package.json` synchron halten. Reine Repository-/Dokumentationsänderungen dokumentieren, ohne daraus eine neue Nutzerfunktion zu machen.
+- Vor Commit geeignete Prüfungen ausführen: `npm run lint`, `npm test`, `npm run build`, bei geänderten Nutzerabläufen oder Build-/PWA-Konfigurationen zusätzlich `npm run test:e2e`. Secrets und unerwünschte Artefakte vor dem Commit prüfen.
+- Autorisierte Änderungen auf `webapp` committen und pushen; abschließend Änderungen und Prüfergebnisse knapp zusammenfassen. Weitere Details: `web/AGENTS.md` und `web/README.md`.
