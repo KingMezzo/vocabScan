@@ -28,13 +28,31 @@ import StyleOutlined from "@mui/icons-material/StyleOutlined";
 import StarOutline from "@mui/icons-material/StarOutline";
 import Star from "@mui/icons-material/Star";
 import ArrowBack from "@mui/icons-material/ArrowBack";
+import Tune from "@mui/icons-material/Tune";
+import Notes from "@mui/icons-material/Notes";
+import FileDownloadOutlined from "@mui/icons-material/FileDownloadOutlined";
+import ContentCopyOutlined from "@mui/icons-material/ContentCopyOutlined";
+import ArchiveOutlined from "@mui/icons-material/ArchiveOutlined";
+import MergeOutlined from "@mui/icons-material/MergeOutlined";
+import DeleteOutline from "@mui/icons-material/DeleteOutline";
+import QrCode2 from "@mui/icons-material/QrCode2";
+import UploadFileOutlined from "@mui/icons-material/UploadFileOutlined";
+import PlayArrow from "@mui/icons-material/PlayArrow";
+import {
+  ChoiceGroup,
+  ChoiceTile,
+  LanguageBadge,
+  DirectionGraphic,
+  MoreOptions,
+} from "./Visuals";
 import MoreHoriz from "@mui/icons-material/MoreHoriz";
 import { useApp } from "../app/context";
 import { db } from "../data/db";
 import {
   compatible,
-  folderPath,
   languages,
+  type Language,
+  folderPath,
   newWord,
   subject,
   type DeckType,
@@ -94,10 +112,7 @@ export function Library() {
     : [];
   return (
     <>
-      <PageTitle
-        eyebrow="Alles an einem Ort"
-        title={archived ? "Dein Archiv" : "Deine Bibliothek"}
-      />
+      <PageTitle title={archived ? "Archiv" : "Bibliothek"} />
       <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mb: 3 }}>
         <Button
           variant="contained"
@@ -123,7 +138,12 @@ export function Library() {
         >
           {archived ? "Bibliothek" : "Archiv"}
         </Button>
-        <Button onClick={() => navigate("import")}>Importieren</Button>
+        <Button
+          startIcon={<UploadFileOutlined />}
+          onClick={() => navigate("import")}
+        >
+          Importieren
+        </Button>
       </Stack>
       <TextField
         placeholder="Listen, Wörter und Notizen durchsuchen"
@@ -194,7 +214,14 @@ export function Library() {
         {decks.map((d) => (
           <Card variant="outlined" className="deck-card" key={d.id}>
             <Box className="deck-icon">
-              {d.type === "LERNKARTEN" ? <StyleOutlined /> : <Translate />}
+              {d.type === "LERNKARTEN" ? (
+                <StyleOutlined />
+              ) : (
+                <DirectionGraphic
+                  source={d.language}
+                  target={d.targetLanguage}
+                />
+              )}
             </Box>
             <Typography variant="h6">{d.name}</Typography>
             <Typography
@@ -237,7 +264,7 @@ export function Library() {
         <Box className="empty" sx={{ mt: 2 }}>
           <FolderOutlined sx={{ fontSize: 42, color: "primary.main", mb: 2 }} />
           <Typography variant="h6">
-            {searching ? "Keine Treffer" : "Platz für neues Wissen"}
+            {searching ? "Keine Treffer" : "Noch keine Listen"}
           </Typography>
           <Typography color="text.secondary" sx={{ my: 1 }}>
             {searching
@@ -251,7 +278,7 @@ export function Library() {
                 : navigate("import")
             }
           >
-            {searching ? "Alle anzeigen" : "Mit KI importieren"}
+            {searching ? "Alle anzeigen" : "Importieren"}
           </Button>
         </Box>
       ) : null}
@@ -364,15 +391,9 @@ export function CreateDeck({
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <TextField
-          select
-          label="Kartenart"
-          value={type}
-          onChange={(e) => setType(e.target.value as DeckType)}
-        >
-          <MenuItem value="SPRACHE">Vokabeln</MenuItem>
-          <MenuItem value="LERNKARTEN">Lernkarten</MenuItem>
-        </TextField>
+        <Box sx={{ mt: 3 }}>
+          <CardTypeSelect value={type} onChange={setType} />
+        </Box>
         {type === "SPRACHE" ? (
           <Stack direction="row" gap={2}>
             <LanguageSelect
@@ -414,25 +435,79 @@ export function CreateDeck({
     </Dialog>
   );
 }
+export function CardTypeSelect({
+  value,
+  onChange,
+  disabled = false,
+}: {
+  value: DeckType;
+  onChange: (value: DeckType) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <ChoiceGroup label="Kartenart">
+      <ChoiceTile
+        label="Vokabeln"
+        icon={<Translate />}
+        selected={value === "SPRACHE"}
+        disabled={disabled}
+        onClick={() => onChange("SPRACHE")}
+      />
+      <ChoiceTile
+        label="Lernkarten"
+        icon={<StyleOutlined />}
+        selected={value === "LERNKARTEN"}
+        disabled={disabled}
+        onClick={() => onChange("LERNKARTEN")}
+      />
+    </ChoiceGroup>
+  );
+}
 export function LanguageSelect({
   label,
   value,
   onChange,
+  disabled = false,
 }: {
   label: string;
   value: string;
   onChange: (s: string) => void;
+  disabled?: boolean;
 }) {
   return (
     <TextField
       select
+      className="language-select"
       label={label}
       value={value}
+      disabled={disabled}
+      slotProps={{
+        select: {
+          renderValue: (code) => (
+            <Box
+              component="span"
+              className="list-option"
+              title={languages[String(code) as Language]}
+            >
+              <LanguageBadge code={String(code)} />
+              <span className="language-name">
+                {languages[String(code) as Language]}
+              </span>
+              <span className="language-short" aria-hidden="true">
+                {String(code).toUpperCase()}
+              </span>
+            </Box>
+          ),
+        },
+      }}
       onChange={(e) => onChange(e.target.value)}
     >
       {Object.entries(languages).map(([code, name]) => (
         <MenuItem key={code} value={code}>
-          {name}
+          <Box component="span" className="list-option">
+            <LanguageBadge code={code} />
+            {name}
+          </Box>
         </MenuItem>
       ))}
     </TextField>
@@ -478,13 +553,22 @@ export function DeckView({ deckId }: { deckId: string }) {
       </Button>
       <PageTitle eyebrow={subject(deck)} title={deck.name} />
       <Stack direction="row" gap={1} flexWrap="wrap" sx={{ mb: 3 }}>
-        <Button variant="contained" onClick={() => navigate("learn/" + deckId)}>
+        <Button
+          startIcon={<PlayArrow />}
+          variant="contained"
+          onClick={() => navigate("learn/" + deckId)}
+        >
           Liste lernen
         </Button>
         <Button startIcon={<Add />} onClick={() => setEditor(newWord(deckId))}>
           Karte hinzufügen
         </Button>
-        <Button onClick={() => navigate("import/" + deckId)}>KI-Import</Button>
+        <Button
+          startIcon={<UploadFileOutlined />}
+          onClick={() => navigate("import/" + deckId)}
+        >
+          Importieren
+        </Button>
         <Button
           onClick={() => {
             setName(deck.name);
@@ -644,10 +728,10 @@ export function DeckView({ deckId }: { deckId: string }) {
       </Stack>
       {!words.length ? (
         <Box className="empty">
-          <Typography variant="h6">Deine erste Karte wartet</Typography>
+          <StyleOutlined sx={{ fontSize: 42, color: "primary.main", mb: 1 }} />
+          <Typography variant="h6">Noch keine Karten</Typography>
           <Typography color="text.secondary" sx={{ my: 2 }}>
-            Importiere Materialien mit deinem KI-Chat oder füge Karten selbst
-            hinzu.
+            Importiere Karten oder füge sie selbst hinzu.
           </Typography>
           <Button onClick={() => navigate("import/" + deckId)}>
             Materialien importieren
@@ -682,45 +766,50 @@ export function DeckView({ deckId }: { deckId: string }) {
       >
         <DialogTitle>Liste verwalten & teilen</DialogTitle>
         <DialogContent>
-          <TextField
-            label="Listenname"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-          <TextField
-            select
-            label="Ordner"
-            value={folder}
-            onChange={(e) => setFolder(e.target.value)}
-          >
-            <MenuItem value="">Ohne Ordner</MenuItem>
-            {data.folders
-              .filter((f) => f.isArchived === deck.isArchived)
-              .map((f) => (
-                <MenuItem key={f.id} value={f.id}>
-                  {folderPath(data.folders, f.id)
-                    .map((p) => p.name)
-                    .join(" / ")}
-                </MenuItem>
-              ))}
-          </TextField>
-          <Button
-            sx={{ my: 1 }}
-            onClick={() =>
-              void run(async () => {
-                await db.decks.update(deckId, {
-                  name: name.trim() || deck.name,
-                });
-                await db.moveDeck(deck, folder || null);
-                setManage(false);
-              })
-            }
-          >
-            Änderungen speichern
-          </Button>
-          <Divider />
+          <MoreOptions label="Name & Ordner" icon={<FolderOutlined />}>
+            <TextField
+              label="Listenname"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+            <TextField
+              select
+              label="Ordner"
+              value={folder}
+              onChange={(e) => setFolder(e.target.value)}
+            >
+              <MenuItem value="">Ohne Ordner</MenuItem>
+              {data.folders
+                .filter((f) => f.isArchived === deck.isArchived)
+                .map((f) => (
+                  <MenuItem key={f.id} value={f.id}>
+                    {folderPath(data.folders, f.id)
+                      .map((p) => p.name)
+                      .join(" / ")}
+                  </MenuItem>
+                ))}
+            </TextField>
+            <Button
+              sx={{ my: 1 }}
+              onClick={() =>
+                void run(async () => {
+                  await db.decks.update(deckId, {
+                    name: name.trim() || deck.name,
+                  });
+                  await db.moveDeck(deck, folder || null);
+                  setManage(false);
+                })
+              }
+            >
+              Änderungen speichern
+            </Button>
+          </MoreOptions>
+          <Typography variant="subtitle2" sx={{ mt: 2 }}>
+            Teilen & exportieren
+          </Typography>
           <Stack direction="row" flexWrap="wrap" gap={1} sx={{ my: 2 }}>
             <Button
+              startIcon={<FileDownloadOutlined />}
               onClick={() =>
                 void run(async () => {
                   download(
@@ -735,6 +824,7 @@ export function DeckView({ deckId }: { deckId: string }) {
               CSV exportieren
             </Button>
             <Button
+              startIcon={<FileDownloadOutlined />}
               onClick={() => {
                 download(
                   new Blob([encodeJson({ ...deck, words })], {
@@ -746,7 +836,9 @@ export function DeckView({ deckId }: { deckId: string }) {
             >
               JSON exportieren
             </Button>
-            <Button onClick={() => setQr(true)}>Per QR teilen</Button>
+            <Button startIcon={<QrCode2 />} onClick={() => setQr(true)}>
+              Per QR teilen
+            </Button>
             <Button
               disabled={!data.pages.some((p) => p.deckId === deckId)}
               onClick={() => setImages(true)}
@@ -758,31 +850,34 @@ export function DeckView({ deckId }: { deckId: string }) {
             CSV, JSON und QR enthalten keine Lernstände. Sichere deinen
             Fortschritt unter Einstellungen als ZIP.
           </Alert>
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={copyLearning}
-                onChange={(e) => setCopyLearning(e.target.checked)}
-              />
-            }
-            label="Beim Duplizieren Lernstände mitnehmen"
-          />
+          <MoreOptions label="Duplizieren" icon={<ContentCopyOutlined />}>
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={copyLearning}
+                  onChange={(e) => setCopyLearning(e.target.checked)}
+                />
+              }
+              label="Beim Duplizieren Lernstände mitnehmen"
+            />
+            <Button
+              onClick={() =>
+                void run(async () => {
+                  const targetId = await db.duplicateDeck(
+                    deckId,
+                    name + " – Kopie",
+                    copyLearning,
+                  );
+                  setManage(false);
+                  navigate("deck/" + targetId);
+                })
+              }
+            >
+              Liste duplizieren
+            </Button>
+          </MoreOptions>
           <Button
-            onClick={() =>
-              void run(async () => {
-                const targetId = await db.duplicateDeck(
-                  deckId,
-                  name + " – Kopie",
-                  copyLearning,
-                );
-                setManage(false);
-                navigate("deck/" + targetId);
-              })
-            }
-          >
-            Liste duplizieren
-          </Button>
-          <Button
+            startIcon={<ArchiveOutlined />}
             onClick={() =>
               void run(
                 async () => {
@@ -797,33 +892,39 @@ export function DeckView({ deckId }: { deckId: string }) {
           >
             {deck.isArchived ? "Aus Archiv holen" : "Archivieren"}
           </Button>
-          <TextField
-            select
-            label="Mit Liste zusammenführen"
-            value={target}
-            onChange={(e) => setTarget(e.target.value)}
-          >
-            <MenuItem value="">Zielliste wählen</MenuItem>
-            {targets.map((d) => (
-              <MenuItem key={d.id} value={d.id}>
-                {d.name}
-              </MenuItem>
-            ))}
-          </TextField>
-          <Button
-            disabled={!target}
-            onClick={() =>
-              void run(async () => {
-                await db.mergeDecks(deckId, target);
-                setManage(false);
-                navigate("deck/" + target);
-              }, "Listen zusammengeführt; Lernstände erhalten.")
-            }
-          >
-            Zusammenführen
-          </Button>
+          <MoreOptions label="Listen zusammenführen" icon={<MergeOutlined />}>
+            <TextField
+              select
+              label="Mit Liste zusammenführen"
+              value={target}
+              onChange={(e) => setTarget(e.target.value)}
+            >
+              <MenuItem value="">Zielliste wählen</MenuItem>
+              {targets.map((d) => (
+                <MenuItem key={d.id} value={d.id}>
+                  {d.name}
+                </MenuItem>
+              ))}
+            </TextField>
+            <Button
+              disabled={!target}
+              onClick={() =>
+                void run(async () => {
+                  await db.mergeDecks(deckId, target);
+                  setManage(false);
+                  navigate("deck/" + target);
+                }, "Listen zusammengeführt; Lernstände erhalten.")
+              }
+            >
+              Zusammenführen
+            </Button>
+          </MoreOptions>
           <Divider sx={{ my: 2 }} />
-          <Button color="error" onClick={() => setDeleteMode("deck")}>
+          <Button
+            startIcon={<DeleteOutline />}
+            color="error"
+            onClick={() => setDeleteMode("deck")}
+          >
             Liste löschen
           </Button>
         </DialogContent>
@@ -904,13 +1005,14 @@ export function WordEditor({
   word?: Word;
   onClose: () => void;
 }) {
-  const { run } = useApp();
+  const { run, busy } = useApp();
   return (
     <Dialog open={!!word} onClose={onClose} fullWidth maxWidth="sm">
       {word ? (
         <EditorForm
           key={word.id}
           word={word}
+          busy={busy}
           onSave={(value) =>
             void run(async () => {
               await db.saveWord(value);
@@ -927,8 +1029,10 @@ function EditorForm({
   word,
   onSave,
   onClose,
+  busy,
 }: {
   word: Word;
+  busy: boolean;
   onSave: (w: Word) => void;
   onClose: () => void;
 }) {
@@ -937,42 +1041,60 @@ function EditorForm({
     <>
       <DialogTitle>Karte bearbeiten</DialogTitle>
       <DialogContent>
-        {(
-          [
-            "term",
-            "translation",
-            "note",
-            "termAlternatives",
-            "translationAlternatives",
-            "chapter",
-            "tags",
-          ] as const
-        ).map((field, i) => (
+        <Box className="editor-sides">
           <TextField
-            key={field}
-            label={
-              [
-                "Vorderseite",
-                "Rückseite",
-                "Notiz",
-                "Weitere Antworten: Vorderseite",
-                "Weitere Antworten: Rückseite",
-                "Kapitel",
-                "Tags",
-              ][i]
-            }
-            value={value[field]}
-            multiline={i < 5}
-            minRows={i === 1 ? 3 : 1}
-            onChange={(e) => setValue({ ...value, [field]: e.target.value })}
+            label="Vorderseite"
+            value={value.term}
+            multiline
+            onChange={(e) => setValue({ ...value, term: e.target.value })}
           />
-        ))}
+          <TextField
+            label="Rückseite"
+            value={value.translation}
+            multiline
+            minRows={3}
+            onChange={(e) =>
+              setValue({ ...value, translation: e.target.value })
+            }
+          />
+        </Box>
+        <MoreOptions label="Notiz & weitere Antworten" icon={<Notes />}>
+          {(
+            ["note", "termAlternatives", "translationAlternatives"] as const
+          ).map((field, i) => (
+            <TextField
+              key={field}
+              label={
+                [
+                  "Notiz",
+                  "Weitere Antworten: Vorderseite",
+                  "Weitere Antworten: Rückseite",
+                ][i]
+              }
+              value={value[field]}
+              multiline
+              onChange={(e) => setValue({ ...value, [field]: e.target.value })}
+            />
+          ))}
+        </MoreOptions>
+        <MoreOptions label="Kapitel & Tags" icon={<Tune />}>
+          <TextField
+            label="Kapitel"
+            value={value.chapter}
+            onChange={(e) => setValue({ ...value, chapter: e.target.value })}
+          />
+          <TextField
+            label="Tags"
+            value={value.tags}
+            onChange={(e) => setValue({ ...value, tags: e.target.value })}
+          />
+        </MoreOptions>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>Abbrechen</Button>
         <Button
           variant="contained"
-          disabled={!value.term.trim() || !value.translation.trim()}
+          disabled={busy || !value.term.trim() || !value.translation.trim()}
           onClick={() => onSave(value)}
         >
           Speichern
