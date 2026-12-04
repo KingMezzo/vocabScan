@@ -7,12 +7,18 @@ import {
   Chip,
   Divider,
   FormControlLabel,
-  MenuItem,
   Stack,
   Switch,
-  TextField,
   Typography,
 } from "@mui/material";
+import LightModeOutlined from "@mui/icons-material/LightModeOutlined";
+import DarkModeOutlined from "@mui/icons-material/DarkModeOutlined";
+import SettingsBrightnessOutlined from "@mui/icons-material/SettingsBrightnessOutlined";
+import InfoOutlined from "@mui/icons-material/InfoOutlined";
+import InstallMobileOutlined from "@mui/icons-material/InstallMobileOutlined";
+import NotificationsNoneOutlined from "@mui/icons-material/NotificationsNoneOutlined";
+import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
+import { ChoiceGroup, ChoiceTile, MoreOptions } from "./Visuals";
 import ShieldOutlined from "@mui/icons-material/ShieldOutlined";
 import DownloadOutlined from "@mui/icons-material/DownloadOutlined";
 import UploadFileOutlined from "@mui/icons-material/UploadFileOutlined";
@@ -34,7 +40,7 @@ export function Insights() {
     offset = (month.getDay() + 6) % 7;
   return (
     <>
-      <PageTitle eyebrow="Dein Wissen wächst" title="Dein Fortschritt" />
+      <PageTitle title="Fortschritt" />
       <Box className="three-grid">
         {[
           [stats.today + "/" + settings.dailyGoal, "Heute gelernt"],
@@ -134,7 +140,7 @@ export function Insights() {
         </Typography>
       </Card>
       <Typography variant="h6" sx={{ mb: 2 }}>
-        Deine aktiven Listen
+        Aktive Listen
       </Typography>
       <Stack gap={1}>
         {data.decks
@@ -198,48 +204,48 @@ export function Settings() {
   };
   return (
     <>
-      <PageTitle eyebrow="So, wie es dir passt" title="Einstellungen" />
+      <PageTitle title="Einstellungen" />
       <Card variant="outlined" sx={{ p: 3, mb: 3 }}>
         <Typography variant="h6">Darstellung & Lernen</Typography>
-        <TextField
-          select
-          label="Erscheinungsbild"
-          value={settings.theme}
-          onChange={(e) =>
-            void run(() =>
-              db.setSettings({
-                ...settings,
-                theme: e.target.value as typeof settings.theme,
-              }),
-            )
-          }
-          sx={{ my: 2 }}
-        >
-          <MenuItem value="SYSTEM">Wie das System</MenuItem>
-          <MenuItem value="LIGHT">Hell</MenuItem>
-          <MenuItem value="DARK">Dunkel</MenuItem>
-        </TextField>
-        <TextField
-          select
-          label="Tagesziel · verschiedene Karten"
-          value={settings.dailyGoal}
-          onChange={(e) =>
-            void run(() =>
-              db.setSettings({
-                ...settings,
-                dailyGoal: Number(e.target.value),
-              }),
-            )
-          }
-        >
-          {[...new Set([5, 10, 15, 20, 30, 50, 100, settings.dailyGoal])]
-            .sort((a, b) => a - b)
-            .map((n) => (
-              <MenuItem key={n} value={n}>
-                {n} Karten
-              </MenuItem>
+        <Stack gap={3} sx={{ my: 2 }}>
+          <ChoiceGroup label="Erscheinungsbild">
+            {(
+              [
+                ["SYSTEM", "System", <SettingsBrightnessOutlined />],
+                ["LIGHT", "Hell", <LightModeOutlined />],
+                ["DARK", "Dunkel", <DarkModeOutlined />],
+              ] as const
+            ).map(([theme, label, icon]) => (
+              <ChoiceTile
+                key={theme}
+                label={label}
+                icon={icon}
+                selected={settings.theme === theme}
+                onClick={() =>
+                  void run(() => db.setSettings({ ...settings, theme }))
+                }
+              />
             ))}
-        </TextField>
+          </ChoiceGroup>
+          <ChoiceGroup label="Tagesziel · Karten" compact>
+            {[...new Set([5, 10, 15, 20, 30, 50, 100, settings.dailyGoal])]
+              .sort((a, b) => a - b)
+              .map((dailyGoal) => (
+                <Button
+                  key={dailyGoal}
+                  variant={
+                    settings.dailyGoal === dailyGoal ? "contained" : "outlined"
+                  }
+                  aria-pressed={settings.dailyGoal === dailyGoal}
+                  onClick={() =>
+                    void run(() => db.setSettings({ ...settings, dailyGoal }))
+                  }
+                >
+                  {dailyGoal}
+                </Button>
+              ))}
+          </ChoiceGroup>
+        </Stack>
         <FormControlLabel
           control={
             <Switch
@@ -251,15 +257,19 @@ export function Settings() {
               }
             />
           }
-          label="Lernerinnerung vormerken"
+          label={
+            <span className="list-option">
+              <NotificationsNoneOutlined />
+              Lernhinweis beim Öffnen
+            </span>
+          }
         />
         <Typography variant="body2" color="text.secondary">
-          Die Webapp erinnert dich beim Öffnen an fällige Karten. Zuverlässige
-          Benachrichtigungen bei geschlossener App sind ohne Backend nicht
-          verfügbar. Deine Android-Einstellung bleibt in ZIP-Sicherungen
-          erhalten.
+          Hinweise erscheinen nur bei geöffneter App. Für eine tägliche
+          Erinnerung nutze den Kalender.
         </Typography>
         <Button
+          startIcon={<CalendarMonthOutlined />}
           onClick={() => {
             const lines = [
               "BEGIN:VCALENDAR",
@@ -287,12 +297,12 @@ export function Settings() {
             );
           }}
         >
-          Täglichen Kalendereintrag speichern
+          Kalender-Erinnerung speichern
         </Button>
       </Card>
       <Card variant="outlined" sx={{ p: 3, mb: 3 }}>
         <Typography variant="h6" sx={{ mb: 2 }}>
-          Deine Sicherungen
+          Sicherungen
         </Typography>
         <Alert severity={!lastBackup ? "warning" : "info"}>
           Deine Daten liegen nur auf diesem Gerät. Sichere sie regelmäßig als
@@ -422,17 +432,22 @@ export function Settings() {
         >
           Dauerhaften Speicher anfragen
         </Button>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
-          Auf iPhone und iPad: Öffne das Teilen-Menü in Safari und wähle „Zum
-          Home-Bildschirm“. Warte vor dem ersten Offline-Start auf „Offline
-          bereit“. Ein Domain- oder Browserwechsel übernimmt den Datenbestand
-          nicht automatisch.
-        </Typography>
+        <MoreOptions
+          label="App installieren & offline nutzen"
+          icon={<InstallMobileOutlined />}
+        >
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
+            Auf iPhone und iPad: Öffne das Teilen-Menü in Safari und wähle „Zum
+            Home-Bildschirm“. Warte vor dem ersten Offline-Start auf „Offline
+            bereit“. Ein Domain- oder Browserwechsel übernimmt den Datenbestand
+            nicht automatisch.
+          </Typography>
+        </MoreOptions>
       </Card>
       <Card variant="outlined" sx={{ p: 3 }}>
         <Stack direction="row" gap={1} alignItems="center">
           <ShieldOutlined color="primary" />
-          <Typography variant="h6">Privat von Anfang an</Typography>
+          <Typography variant="h6">Datenschutz</Typography>
         </Stack>
         <Typography color="text.secondary" sx={{ my: 2 }}>
           Kein Konto, keine Werbung, keine Tracker und keine eigenen
@@ -447,15 +462,17 @@ export function Settings() {
         <Typography variant="caption" color="text.secondary">
           Android-Referenz: 1.3.0 (22) · main fcc4bc1
         </Typography>
-        <Box component="ul" sx={{ pl: 2.5 }}>
-          {changelog.changelog.map((s) => (
-            <li key={s}>
-              <Typography variant="body2" sx={{ my: 1 }}>
-                {s}
-              </Typography>
-            </li>
-          ))}
-        </Box>
+        <MoreOptions label="Änderungen dieser Version" icon={<InfoOutlined />}>
+          <Box component="ul" sx={{ pl: 2.5 }}>
+            {changelog.changelog.map((s) => (
+              <li key={s}>
+                <Typography variant="body2" sx={{ my: 1 }}>
+                  {s}
+                </Typography>
+              </li>
+            ))}
+          </Box>
+        </MoreOptions>
       </Card>
       <Confirm
         open={!!backup}
