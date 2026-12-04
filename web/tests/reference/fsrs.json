@@ -1,0 +1,2494 @@
+[
+  {
+    "previous": null,
+    "rating": 1,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 0.212,
+      "difficulty": 6.4133,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 1,
+      "lapses": 1,
+      "dueAt": 1700000059999
+    }
+  },
+  {
+    "previous": null,
+    "rating": 2,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 1.2931,
+      "difficulty": 5.112170705601055,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700086399999
+    }
+  },
+  {
+    "previous": null,
+    "rating": 3,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 2.118103970459015,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700172799999
+    }
+  },
+  {
+    "previous": null,
+    "rating": 4,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 8.2956,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700691199999
+    }
+  },
+  {
+    "previous": null,
+    "rating": 1,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 0.212,
+      "difficulty": 6.4133,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 1,
+      "dueAt": 1700000060000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 2,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 1.2931,
+      "difficulty": 5.112170705601055,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700086400000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 3,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 2.118103970459015,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700172800000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 4,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 8.2956,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700691200000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 1,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 0.212,
+      "difficulty": 6.4133,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 1,
+      "lapses": 1,
+      "dueAt": 1700000120000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 2,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 1.2931,
+      "difficulty": 5.112170705601055,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700086460000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 3,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 2.118103970459015,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700172860000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 4,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 8.2956,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700691260000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 1,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 0.212,
+      "difficulty": 6.4133,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 1,
+      "lapses": 1,
+      "dueAt": 1700086459999
+    }
+  },
+  {
+    "previous": null,
+    "rating": 2,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 1.2931,
+      "difficulty": 5.112170705601055,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700172799999
+    }
+  },
+  {
+    "previous": null,
+    "rating": 3,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 2.118103970459015,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700259199999
+    }
+  },
+  {
+    "previous": null,
+    "rating": 4,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 8.2956,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700777599999
+    }
+  },
+  {
+    "previous": null,
+    "rating": 1,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 0.212,
+      "difficulty": 6.4133,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 1,
+      "lapses": 1,
+      "dueAt": 1700086460000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 2,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 1.2931,
+      "difficulty": 5.112170705601055,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700172800000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 3,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 2.118103970459015,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700259200000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 4,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 8.2956,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700777600000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 1,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 0.212,
+      "difficulty": 6.4133,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 1,
+      "lapses": 1,
+      "dueAt": 1700259260000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 2,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 1.2931,
+      "difficulty": 5.112170705601055,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700345600000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 3,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 2.118103970459015,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700432000000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 4,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 8.2956,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1700950400000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 1,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 0.212,
+      "difficulty": 6.4133,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 1,
+      "lapses": 1,
+      "dueAt": 1731536060000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 2,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 1.2931,
+      "difficulty": 5.112170705601055,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1731622400000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 3,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 2.118103970459015,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1731708800000
+    }
+  },
+  {
+    "previous": null,
+    "rating": 4,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 8.2956,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 1,
+      "lapses": 0,
+      "dueAt": 1732227200000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 0.7750839828558982,
+      "difficulty": 8.440368274039093,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 2,
+      "lapses": 1,
+      "dueAt": 1700000059999
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 6.859260130932798,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700172799999
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 5.278151987826502,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700172799999
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 3.9460540679694778,
+      "difficulty": 3.697043844720205,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700345599999
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 0.7750839828558982,
+      "difficulty": 8.440368274039093,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 2,
+      "lapses": 1,
+      "dueAt": 1700000060000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 6.859260130932798,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700172800000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 5.278151987826502,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700172800000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 3.9460540679694778,
+      "difficulty": 3.697043844720205,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700345600000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 0.7750839828558982,
+      "difficulty": 8.440368274039093,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 2,
+      "lapses": 1,
+      "dueAt": 1700000120000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 6.859260130932798,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700172860000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 5.278151987826502,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700172860000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 3.9460540679694778,
+      "difficulty": 3.697043844720205,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700345660000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 0.7750839828558982,
+      "difficulty": 8.440368274039093,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 2,
+      "lapses": 1,
+      "dueAt": 1700086459999
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 6.859260130932798,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700259199999
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 2.3065,
+      "difficulty": 5.278151987826502,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700259199999
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 3.9460540679694778,
+      "difficulty": 3.697043844720205,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700431999999
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 0.5401255831832446,
+      "difficulty": 8.440368274039093,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 2,
+      "lapses": 1,
+      "dueAt": 1700086460000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 4.245610903822296,
+      "difficulty": 6.859260130932798,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700432000000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 5.530828074197366,
+      "difficulty": 5.278151987826502,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700604800000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 8.345344050164247,
+      "difficulty": 3.697043844720205,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700777600000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 0.6021002090752859,
+      "difficulty": 8.440368274039093,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 2,
+      "lapses": 1,
+      "dueAt": 1700259260000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 6.766517789003293,
+      "difficulty": 6.859260130932798,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1700864000000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 9.722558844368628,
+      "difficulty": 5.278151987826502,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1701123200000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 16.196036609618,
+      "difficulty": 3.697043844720205,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1701641600000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 1.2071421775936657,
+      "difficulty": 8.440368274039093,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 2,
+      "lapses": 1,
+      "dueAt": 1731536060000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 26.459584840210496,
+      "difficulty": 6.859260130932798,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1733782400000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 42.467931393765376,
+      "difficulty": 5.278151987826502,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1735164800000
+    }
+  },
+  {
+    "previous": {
+      "stability": 2.3065,
+      "difficulty": 5.28243442224875,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 1,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 77.52484485738317,
+      "difficulty": 3.697043844720205,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 2,
+      "lapses": 0,
+      "dueAt": 1738275200000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 1,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 0.01,
+      "difficulty": 7.0327612,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 11,
+      "lapses": 6,
+      "dueAt": 1700000059999
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 2,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 0.01,
+      "difficulty": 4.016380600000001,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700086399999
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 3,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 0.014226142472975854,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700086399999
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 4,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 0.02447326485291832,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700086399999
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 1,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 0.01,
+      "difficulty": 7.0327612,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 11,
+      "lapses": 6,
+      "dueAt": 1700000060000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 2,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 0.01,
+      "difficulty": 4.016380600000001,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700086400000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 3,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 0.014226142472975854,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700086400000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 4,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 0.02447326485291832,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700086400000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 1,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 0.01,
+      "difficulty": 7.0327612,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 11,
+      "lapses": 6,
+      "dueAt": 1700000120000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 2,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 0.01,
+      "difficulty": 4.016380600000001,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700086460000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 3,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 0.014226142472975854,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700086460000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 4,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 0.02447326485291832,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700086460000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 1,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 0.01,
+      "difficulty": 7.0327612,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 11,
+      "lapses": 6,
+      "dueAt": 1700086459999
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 2,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 0.01,
+      "difficulty": 4.016380600000001,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700172799999
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 3,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 0.014226142472975854,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700172799999
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 4,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 0.02447326485291832,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700172799999
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 1,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 0.01,
+      "difficulty": 7.0327612,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 11,
+      "lapses": 6,
+      "dueAt": 1700086460000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 2,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 0.42942409290538125,
+      "difficulty": 4.016380600000001,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700172800000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 3,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 0.7074128581732312,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700172800000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 4,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 1.3161845420726448,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700172800000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 1,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 0.010174516453552345,
+      "difficulty": 7.0327612,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 11,
+      "lapses": 6,
+      "dueAt": 1700259260000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 2,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 0.5084140626196156,
+      "difficulty": 4.016380600000001,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700345600000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 3,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 0.8387563395736873,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700345600000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 4,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 1.562177748387559,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1700432000000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 1,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 0.01456181831062827,
+      "difficulty": 7.0327612,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 11,
+      "lapses": 6,
+      "dueAt": 1731536060000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 2,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 0.761839230561168,
+      "difficulty": 4.016380600000001,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1731622400000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 3,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 1.2601483714020085,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1731622400000
+    }
+  },
+  {
+    "previous": {
+      "stability": 0.001,
+      "difficulty": -5.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 10,
+      "lapses": 5
+    },
+    "rating": 4,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 2.3514028847988215,
+      "difficulty": 1.0,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 11,
+      "lapses": 5,
+      "dueAt": 1731708800000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 1,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 6491.8972118893935,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 100,
+      "lapses": 11,
+      "dueAt": 1700000059999
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 2,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853599999999
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 3,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853599999999
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 4,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853599999999
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 1,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 6491.8972118893935,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 100,
+      "lapses": 11,
+      "dueAt": 1700000060000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 2,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853600000000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 3,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853600000000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 4,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853600000000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 1,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 6491.8972118893935,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 100,
+      "lapses": 11,
+      "dueAt": 1700000120000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 2,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853600060000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 3,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853600060000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 4,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853600060000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 1,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 6491.8972118893935,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 100,
+      "lapses": 11,
+      "dueAt": 1700086459999
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 2,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853686399999
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 3,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853686399999
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 4,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853686399999
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 1,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 19.09753149746716,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 100,
+      "lapses": 11,
+      "dueAt": 1700086460000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 2,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853686400000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 3,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853686400000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 4,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853686400000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 1,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 19.097792227246767,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 100,
+      "lapses": 11,
+      "dueAt": 1700259260000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 2,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853859200000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 3,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853859200000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 4,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4853859200000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 1,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 19.144777944291434,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 100,
+      "lapses": 11,
+      "dueAt": 1731536060000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 2,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4885136000000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 3,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4885136000000
+    }
+  },
+  {
+    "previous": {
+      "stability": 50000.0,
+      "difficulty": 15.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 99,
+      "lapses": 10
+    },
+    "rating": 4,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 36500.0,
+      "difficulty": 9.991,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 100,
+      "lapses": 10,
+      "dueAt": 4885136000000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 2.186594391879418,
+      "difficulty": 9.0049204,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 6,
+      "lapses": 1,
+      "dueAt": 1700000059999
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 7.0,
+      "difficulty": 7.9994602,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700604799999
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 7.0,
+      "difficulty": 6.994000000000001,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700604799999
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1699999999999,
+    "expected": {
+      "stability": 11.132238423096403,
+      "difficulty": 5.988539800000001,
+      "lastReviewedAt": 1699999999999,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700950399999
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 2.186594391879418,
+      "difficulty": 9.0049204,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 6,
+      "lapses": 1,
+      "dueAt": 1700000060000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 7.0,
+      "difficulty": 7.9994602,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700604800000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 7.0,
+      "difficulty": 6.994000000000001,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700604800000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1700000000000,
+    "expected": {
+      "stability": 11.132238423096403,
+      "difficulty": 5.988539800000001,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700950400000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 2.186594391879418,
+      "difficulty": 9.0049204,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 6,
+      "lapses": 1,
+      "dueAt": 1700000120000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 7.0,
+      "difficulty": 7.9994602,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700604860000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 7.0,
+      "difficulty": 6.994000000000001,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700604860000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1700000060000,
+    "expected": {
+      "stability": 11.132238423096403,
+      "difficulty": 5.988539800000001,
+      "lastReviewedAt": 1700000060000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700950460000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 2.186594391879418,
+      "difficulty": 9.0049204,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 6,
+      "lapses": 1,
+      "dueAt": 1700086459999
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 7.0,
+      "difficulty": 7.9994602,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700691199999
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 7.0,
+      "difficulty": 6.994000000000001,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700691199999
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1700086399999,
+    "expected": {
+      "stability": 11.132238423096403,
+      "difficulty": 5.988539800000001,
+      "lastReviewedAt": 1700086399999,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1701036799999
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 0.9898392937258653,
+      "difficulty": 9.0049204,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 6,
+      "lapses": 1,
+      "dueAt": 1700086460000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 8.27116568307348,
+      "difficulty": 7.9994602,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700777600000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 9.11367755748833,
+      "difficulty": 6.994000000000001,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1700864000000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1700086400000,
+    "expected": {
+      "stability": 10.958706697419892,
+      "difficulty": 5.988539800000001,
+      "lastReviewedAt": 1700086400000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1701036800000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 1.0445557553028788,
+      "difficulty": 9.0049204,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 6,
+      "lapses": 1,
+      "dueAt": 1700259260000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 10.388940618306428,
+      "difficulty": 7.9994602,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1701123200000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 12.63508583024015,
+      "difficulty": 6.994000000000001,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1701382400000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1700259200000,
+    "expected": {
+      "stability": 17.553952251456778,
+      "difficulty": 5.988539800000001,
+      "lastReviewedAt": 1700259200000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1701814400000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 1,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 2.0323081914636756,
+      "difficulty": 9.0049204,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 6,
+      "lapses": 1,
+      "dueAt": 1731536060000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 2,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 41.68985423100539,
+      "difficulty": 7.9994602,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1735164800000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 3,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 64.68183277520018,
+      "difficulty": 6.994000000000001,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1737152000000
+    }
+  },
+  {
+    "previous": {
+      "stability": 7.0,
+      "difficulty": 7.0,
+      "lastReviewedAt": 1700000000000,
+      "reviews": 5,
+      "lapses": 0
+    },
+    "rating": 4,
+    "now": 1731536000000,
+    "expected": {
+      "stability": 115.03230460467242,
+      "difficulty": 5.988539800000001,
+      "lastReviewedAt": 1731536000000,
+      "reviews": 6,
+      "lapses": 0,
+      "dueAt": 1741472000000
+    }
+  }
+]

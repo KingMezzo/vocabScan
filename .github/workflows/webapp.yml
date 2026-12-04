@@ -1,0 +1,79 @@
+name: Webapp checks and Pages
+
+on:
+  push:
+    branches: [webapp]
+    paths: ["web/**", ".github/workflows/webapp.yml"]
+  pull_request:
+    branches: [webapp]
+    paths: ["web/**", ".github/workflows/webapp.yml"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to GitHub Pages (Pages must use GitHub Actions)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: webapp-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-fund
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: webapp-test-results
+          path: |
+            web/playwright-report/
+            web/test-results/
+          retention-days: 7
+      - uses: actions/upload-artifact@v6
+        with:
+          name: webapp-dist
+          path: web/dist/
+          retention-days: 7
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/webapp' && github.event_name != 'pull_request' && (vars.WEBAPP_PAGES_ENABLED == 'true' || inputs.publish == true)
+        with:
+          path: web/dist
+
+  deploy:
+    needs: checks
+    if: github.ref == 'refs/heads/webapp' && github.event_name != 'pull_request' && (vars.WEBAPP_PAGES_ENABLED == 'true' || inputs.publish == true)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy Webapp
+        id: deployment
+        uses: actions/deploy-pages@v4

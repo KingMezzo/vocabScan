@@ -1,0 +1,16 @@
+{
+  "versionCode": 1,
+  "versionName": "1.3.0",
+  "changelog": [
+    "VocabScan ist als installierbare Webapp verfügbar: lokal, ohne Konto und nach dem ersten Laden auch offline.",
+    "Du kannst Vokabeln und Lernkarten mit denselben Lernabständen, Antwortregeln und getrennten Lernrichtungen wie in Android üben.",
+    "Importiere Lernmaterialien über deinen KI-Chat mit passender Anleitung, Antwortprüfung, Kartenvorschau und Duplikaterkennung.",
+    "Organisiere deine Karten in Listen und Ordnern, suche nach Inhalten und nutze Favoriten und Archiv.",
+    "Übertrage Listen per CSV, JSON oder mehrteiligen QR-Codes; ZIP-Sicherungen bewahren auch Lernstände, Bewertungen und Originalbilder.",
+    "Deine Lernrunde und dein Importentwurf bleiben beim Wechsel zwischen Apps und nach einem Neuladen erhalten.",
+    "Tagesziel, Lernkalender und Auswertungen zeigen deinen Fortschritt; wähle Hell-, Dunkel- oder Systemmodus.",
+    "Sichere deinen Bestand als ZIP-Datei und prüfe eine Sicherung vor der vollständigen Wiederherstellung.",
+    "Die Offline-Anzeige bleibt nach dem Neuladen erhalten; während des Speicherns verhindert die Navigation unterbrochene Aktionen.",
+    "Fällige Karten und Tagesstatistik aktualisieren sich auch bei länger geöffneter App und nach der Rückkehr aus einer anderen App."
+  ]
+}
