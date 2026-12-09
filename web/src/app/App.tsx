@@ -22,7 +22,7 @@ import {
 import AutoStories from "@mui/icons-material/AutoStories";
 import SchoolOutlined from "@mui/icons-material/SchoolOutlined";
 import LibraryBooksOutlined from "@mui/icons-material/LibraryBooksOutlined";
-import UploadFileOutlined from "@mui/icons-material/UploadFileOutlined";
+import AutoAwesomeOutlined from "@mui/icons-material/AutoAwesomeOutlined";
 import BarChartOutlined from "@mui/icons-material/BarChartOutlined";
 import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -38,7 +38,7 @@ import { Insights, Settings } from "../features/Insights";
 const tabs = [
   { path: "learn", label: "Lernen", icon: <SchoolOutlined /> },
   { path: "library", label: "Bibliothek", icon: <LibraryBooksOutlined /> },
-  { path: "import", label: "Importieren", icon: <UploadFileOutlined /> },
+  { path: "import", label: "KI-Import", icon: <AutoAwesomeOutlined /> },
   { path: "insights", label: "Fortschritt", icon: <BarChartOutlined /> },
   { path: "settings", label: "Einstellungen", icon: <SettingsOutlined /> },
 ];
@@ -259,6 +259,14 @@ export default function App() {
                 {t.label}
               </Button>
             ))}
+            <Box className="nav-note">
+              <strong>Dein Wissen bleibt bei dir.</strong>
+              <p>
+                Ohne Konto. Ohne Werbung.
+                <br />
+                Auch ohne Internet.
+              </p>
+            </Box>
           </Box>
           <Box component="main" id="main" className="content" key={active}>
             {route.startsWith("deck/") ? (
@@ -311,12 +319,15 @@ export default function App() {
             <AutoStories color="primary" /> Willkommen bei VocabScan
           </DialogTitle>
           <DialogContent>
-            <Typography variant="h5" sx={{ my: 2 }}>
-              Karten importieren oder eine Liste anlegen
+            <Typography variant="h4" sx={{ my: 2 }}>
+              Deine Wörter.
+              <br />
+              Dein Wissen wächst.
             </Typography>
             <Typography>
-              Karten und Lernstand bleiben auf diesem Gerät. Du brauchst kein
-              Konto.
+              Erstelle Lernkarten aus deinen Materialien, importiere eine
+              Android-Sicherung oder lege deine erste Liste an. Dein Lernstand
+              bleibt lokal auf diesem Gerät.
             </Typography>
             <Alert severity="info" sx={{ mt: 3 }}>
               Sichere deine Daten regelmäßig als ZIP-Datei. Beim Löschen von
