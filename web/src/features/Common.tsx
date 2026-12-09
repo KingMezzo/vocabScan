@@ -28,13 +28,13 @@ export function PageTitle({
   title,
   subtitle,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   subtitle?: string;
 }) {
   return (
     <>
-      <Typography className="eyebrow">{eyebrow}</Typography>
+      {eyebrow ? <Typography className="eyebrow">{eyebrow}</Typography> : null}
       <Typography variant="h4" component="h1" className="page-title">
         {title}
       </Typography>
