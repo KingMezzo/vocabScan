@@ -13,11 +13,31 @@ import {
   FormControlLabel,
   LinearProgress,
   MenuItem,
+  Tooltip,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
-import AutoAwesomeOutlined from "@mui/icons-material/AutoAwesomeOutlined";
+import SentimentVerySatisfiedOutlined from "@mui/icons-material/SentimentVerySatisfiedOutlined";
+import StyleOutlined from "@mui/icons-material/StyleOutlined";
+import KeyboardOutlined from "@mui/icons-material/KeyboardOutlined";
+import TodayOutlined from "@mui/icons-material/TodayOutlined";
+import FitnessCenter from "@mui/icons-material/FitnessCenter";
+import FiberNewOutlined from "@mui/icons-material/FiberNewOutlined";
+import SelectAll from "@mui/icons-material/SelectAll";
+import Tune from "@mui/icons-material/Tune";
+import Star from "@mui/icons-material/Star";
+import StarOutline from "@mui/icons-material/StarOutline";
+import PlayArrow from "@mui/icons-material/PlayArrow";
+import LocalFireDepartmentOutlined from "@mui/icons-material/LocalFireDepartmentOutlined";
+import CheckCircleOutlined from "@mui/icons-material/CheckCircleOutlined";
+import Add from "@mui/icons-material/Add";
+import {
+  ChoiceGroup,
+  ChoiceTile,
+  DirectionGraphic,
+  MoreOptions,
+} from "./Visuals";
 import Replay from "@mui/icons-material/Replay";
 import CheckCircleOutline from "@mui/icons-material/CheckCircleOutline";
 import VolumeUpOutlined from "@mui/icons-material/VolumeUpOutlined";
@@ -25,7 +45,6 @@ import { useApp } from "../app/context";
 import { db } from "../data/db";
 import {
   buildRound,
-  candidates,
   cardSides,
   checkAnswer,
   statistics,
@@ -38,11 +57,11 @@ import { WordEditor } from "./Library";
 const filterLabels = {
   DUE: "Fällig",
   WEAK: "Schwach",
-  NEW: "Noch neu",
-  ALL: "Alle üben",
+  NEW: "Neu",
+  ALL: "Alle",
 };
 export function Learn() {
-  const { data, session, run, navigate, route, settings } = useApp();
+  const { data, session, run, navigate, route, settings, busy } = useApp();
   const selectedDeck = route.split("/")[1];
   const [options, setOptions] = useState<StudyOptions>({
       deckId: selectedDeck,
@@ -53,7 +72,6 @@ export function Learn() {
     }),
     [mode, setMode] = useState<Session["mode"]>("CARDS");
   const stats = statistics(data, Date.now()),
-    available = candidates(data, options, Date.now()),
     round = buildRound(data, options, Date.now(), () => 0.5),
     words = data.words.filter(
       (w) => !options.deckId || w.deckId === options.deckId,
@@ -72,271 +90,343 @@ export function Learn() {
     ];
   if (session && !session.endedAt) return <Study session={session} />;
   if (session?.endedAt) return <Summary session={session} />;
+  const decks = data.decks.filter((d) =>
+    options.deckId ? d.id === options.deckId : !d.isArchived,
+  );
+  const languageDecks = decks.filter((d) => d.type === "SPRACHE");
+  const sharedLanguages =
+    languageDecks.length === decks.length &&
+    languageDecks.length > 0 &&
+    languageDecks.every(
+      (d) =>
+        d.language === languageDecks[0].language &&
+        d.targetLanguage === languageDecks[0].targetLanguage,
+    );
+  const source = sharedLanguages ? languageDecks[0].language : undefined;
+  const target = sharedLanguages ? languageDecks[0].targetLanguage : undefined;
+  const activeFilters =
+    Number(!!options.chapter) +
+    Number(!!options.tag) +
+    Number(options.favoritesOnly) +
+    Number(options.scanGroupIds !== undefined);
+  const filterIcons = {
+    DUE: <TodayOutlined />,
+    WEAK: <FitnessCenter />,
+    NEW: <FiberNewOutlined />,
+    ALL: <SelectAll />,
+  };
   return (
     <>
-      <PageTitle
-        eyebrow="Ein bisschen jeden Tag"
-        title="Was möchtest du heute lernen?"
-      />
-      <Box className="hero">
-        <Typography
-          variant="overline"
-          sx={{ color: "#dbe2a5", letterSpacing: 2 }}
-        >
-          DEIN NÄCHSTER SCHRITT
-        </Typography>
-        <Typography
-          variant="h3"
-          component="h2"
-          sx={{ fontSize: { xs: 32, sm: 42 }, mt: 1, mb: 2 }}
-        >
-          {stats.due
-            ? `${stats.due} Karten warten auf dich.`
-            : "Kleine Schritte. Großes Wissen."}
-        </Typography>
-        <Typography sx={{ opacity: 0.75, maxWidth: 440, mb: 3 }}>
-          {data.words.length
-            ? "Wiederhole, was gerade wichtig ist. Deine Lernabstände passen sich deinen Antworten an."
-            : "Bring deine Lernmaterialien mit. VocabScan macht daraus deine tägliche Lernroutine."}
-        </Typography>
-        <Button
-          variant="contained"
-          onClick={() =>
-            data.words.length
-              ? document
-                  .getElementById("study-setup")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              : navigate("import")
-          }
-        >
-          {data.words.length
-            ? "Lernrunde zusammenstellen"
-            : "Erste Karten importieren"}
-        </Button>
-      </Box>
-      <Box className="three-grid" sx={{ mt: 2 }}>
+      <PageTitle title="Lernen" />
+      <Box className="three-grid learning-stats">
         {[
-          [stats.today + "/" + settings.dailyGoal, "Heute gelernt"],
-          [stats.streak, "Tage in Folge"],
-          [stats.studiedWords, "Karten gelernt"],
-        ].map(([value, label]) => (
+          {
+            value: stats.today + "/" + settings.dailyGoal,
+            label: "Heute",
+            icon: <CheckCircleOutlined />,
+          },
+          { value: stats.due, label: "Fällig", icon: <TodayOutlined /> },
+          {
+            value: stats.streak,
+            label: "Tage in Folge",
+            icon: <LocalFireDepartmentOutlined />,
+          },
+        ].map(({ value, label, icon }) => (
           <Card variant="outlined" className="stat" key={label}>
+            <Box className="stat-heading">
+              {icon}
+              <Typography variant="body2" color="text.secondary">
+                {label}
+              </Typography>
+            </Box>
             <Typography className="stat-number">{value}</Typography>
-            <Typography variant="body2" color="text.secondary">
-              {label}
-            </Typography>
           </Card>
         ))}
       </Box>
-      <Card
-        variant="outlined"
-        id="study-setup"
-        sx={{
-          p: { xs: 2.5, sm: 4 },
-          mt: 4,
-          borderRadius: "24px",
-          scrollMarginTop: 100,
-        }}
-      >
-        <Typography variant="h5" sx={{ mb: 3 }}>
-          Deine Lernrunde
-        </Typography>
-        <Stack gap={2.5}>
-          <TextField
-            select
-            label="Liste"
-            value={options.deckId ?? ""}
-            onChange={(e) =>
-              setOptions({
-                ...options,
-                deckId: e.target.value || undefined,
-                chapter: undefined,
-                tag: undefined,
-                scanGroupIds: undefined,
-              })
-            }
+      {!data.words.length ? (
+        <Box className="empty" sx={{ my: 3 }}>
+          <StyleOutlined sx={{ fontSize: 48, color: "primary.main", mb: 1 }} />
+          <Typography variant="h6">Noch keine Karten</Typography>
+          <Button
+            startIcon={<Add />}
+            variant="contained"
+            sx={{ mt: 2 }}
+            onClick={() => navigate("import")}
           >
-            <MenuItem value="">Alle aktiven Listen</MenuItem>
-            {data.decks.map((d) => (
-              <MenuItem key={d.id} value={d.id}>
-                {d.name}
-                {d.isArchived ? " · Archiv" : ""}
-              </MenuItem>
-            ))}
-          </TextField>
-          <Box className="grid">
-            <TextField
-              select
-              label="Lernrichtung"
-              value={options.direction}
-              onChange={(e) =>
-                setOptions({
-                  ...options,
-                  direction: e.target.value as StudyOptions["direction"],
-                })
-              }
-            >
-              <MenuItem value="FORWARD">Vorwärts</MenuItem>
-              <MenuItem value="REVERSE">Umgekehrt</MenuItem>
-              <MenuItem value="MIXED">Gemischt · beide Richtungen</MenuItem>
-            </TextField>
-            <TextField
-              select
-              label="Karten auswählen"
-              value={options.filter}
-              onChange={(e) =>
-                setOptions({
-                  ...options,
-                  filter: e.target.value as StudyOptions["filter"],
-                })
-              }
-            >
-              {Object.entries(filterLabels).map(([v, l]) => (
-                <MenuItem key={v} value={v}>
-                  {l}
-                </MenuItem>
-              ))}
-            </TextField>
-          </Box>
-          <Typography variant="body2" color="text.secondary">
-            {options.filter === "DUE"
-              ? "Fällige Karten und noch nicht gelernte Richtungen."
-              : options.filter === "WEAK"
-                ? "Bereits gelernte Karten mit kurzen Lernabständen oder hoher Schwierigkeit."
-                : options.filter === "NEW"
-                  ? "Nur Richtungen, die du noch nicht gelernt hast."
-                  : "Alle passenden Karten, unabhängig vom nächsten Termin."}
+            Karten importieren
+          </Button>
+        </Box>
+      ) : null}
+      {data.words.length ? (
+        <Card
+          variant="outlined"
+          id="study-setup"
+          sx={{ p: { xs: 2, sm: 3 }, mt: 3, borderRadius: "24px" }}
+        >
+          <Typography variant="h5" sx={{ mb: 3 }}>
+            Deine Lernrunde
           </Typography>
-          <Box className="grid">
+          <Stack gap={2.5}>
             <TextField
               select
-              label="Kapitel"
-              value={options.chapter ?? ""}
+              label="Liste"
+              value={options.deckId ?? ""}
               onChange={(e) =>
-                setOptions({ ...options, chapter: e.target.value || undefined })
+                setOptions({
+                  ...options,
+                  deckId: e.target.value || undefined,
+                  chapter: undefined,
+                  tag: undefined,
+                  scanGroupIds: undefined,
+                })
               }
             >
-              <MenuItem value="">Alle Kapitel</MenuItem>
-              {chapters.map((c) => (
-                <MenuItem key={c} value={c}>
-                  {c}
+              <MenuItem value="">Alle aktiven Listen</MenuItem>
+              {data.decks.map((d) => (
+                <MenuItem key={d.id} value={d.id}>
+                  <Box component="span" className="list-option">
+                    {d.type === "SPRACHE" ? (
+                      <DirectionGraphic
+                        source={d.language}
+                        target={d.targetLanguage}
+                      />
+                    ) : (
+                      <StyleOutlined />
+                    )}
+                    {d.name}
+                    {d.isArchived ? " · Archiv" : ""}
+                  </Box>
                 </MenuItem>
               ))}
             </TextField>
-            <TextField
-              select
-              label="Tag"
-              value={options.tag ?? ""}
-              onChange={(e) =>
-                setOptions({ ...options, tag: e.target.value || undefined })
-              }
-            >
-              <MenuItem value="">Alle Tags</MenuItem>
-              {tags.map((t) => (
-                <MenuItem key={t} value={t}>
-                  {t}
-                </MenuItem>
-              ))}
-            </TextField>
-          </Box>
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={options.favoritesOnly}
-                onChange={(e) =>
-                  setOptions({ ...options, favoritesOnly: e.target.checked })
-                }
-              />
-            }
-            label="Nur Favoriten"
-          />
-          {groups.some(Boolean) ? (
-            <Box>
-              <Typography variant="subtitle2">Importgruppen</Typography>
-              <Stack>
-                {groups.map((group, i) => (
-                  <FormControlLabel
-                    key={group ?? "manual"}
-                    control={
-                      <Checkbox
-                        checked={
-                          options.scanGroupIds === undefined ||
-                          options.scanGroupIds.includes(group)
-                        }
-                        onChange={(e) => {
-                          const current = options.scanGroupIds ?? groups;
-                          setOptions({
-                            ...options,
-                            scanGroupIds: e.target.checked
-                              ? [...current, group]
-                              : current.filter((g) => g !== group),
-                          });
-                        }}
+            <Box className="study-options-grid">
+              <ChoiceGroup label="Lernrichtung">
+                {(["FORWARD", "REVERSE", "MIXED"] as const).map((direction) => (
+                  <ChoiceTile
+                    key={direction}
+                    label={
+                      direction === "FORWARD"
+                        ? "Vorwärts"
+                        : direction === "REVERSE"
+                          ? "Umgekehrt"
+                          : "Gemischt"
+                    }
+                    icon={
+                      <DirectionGraphic
+                        source={source}
+                        target={target}
+                        reverse={direction === "REVERSE"}
+                        mixed={direction === "MIXED"}
                       />
                     }
-                    label={`${group ? `Import ${i + 1}` : "Manuell hinzugefügt"} · ${words.filter((w) => w.scanGroupId === group).length} Karten`}
+                    selected={options.direction === direction}
+                    onClick={() => setOptions({ ...options, direction })}
                   />
                 ))}
-              </Stack>
+              </ChoiceGroup>
+              <ChoiceGroup label="Karten auswählen" compact>
+                {(Object.keys(filterLabels) as StudyOptions["filter"][]).map(
+                  (filter) => (
+                    <Tooltip
+                      key={filter}
+                      title={
+                        filter === "DUE"
+                          ? "Fällige und noch nicht gelernte Richtungen"
+                          : filter === "WEAK"
+                            ? "Gelernte Karten mit kurzen Lernabständen oder hoher Schwierigkeit"
+                            : filter === "NEW"
+                              ? "Noch nicht gelernte Richtungen"
+                              : "Unabhängig vom nächsten Termin"
+                      }
+                    >
+                      <Box>
+                        <ChoiceTile
+                          label={filterLabels[filter]}
+                          icon={filterIcons[filter]}
+                          selected={options.filter === filter}
+                          onClick={() => setOptions({ ...options, filter })}
+                        />
+                      </Box>
+                    </Tooltip>
+                  ),
+                )}
+              </ChoiceGroup>
             </Box>
-          ) : null}
-          <TextField
-            select
-            label="Verschiedene Karten pro Runde"
-            value={options.limit}
-            onChange={(e) =>
-              setOptions({ ...options, limit: Number(e.target.value) })
-            }
-          >
-            {[5, 10, 20, 40, 0].map((n) => (
-              <MenuItem key={n} value={n}>
-                {n || "Alle passenden Karten"}
-              </MenuItem>
-            ))}
-          </TextField>
-          <Box className="grid">
-            {(["CARDS", "INPUT"] as const).map((m) => (
-              <Button
-                variant={mode === m ? "contained" : "outlined"}
-                key={m}
-                sx={{ p: 2.5 }}
-                onClick={() => setMode(m)}
-              >
-                {m === "CARDS"
-                  ? "Karteikarten · umdrehen"
-                  : "Eingeben · Antwort prüfen"}
-              </Button>
-            ))}
-          </Box>
-          <Stack
-            direction="row"
-            justifyContent="space-between"
-            alignItems="center"
-            flexWrap="wrap"
-            gap={2}
-          >
-            <Typography color="text.secondary">
-              {new Set(round.map((c) => c.wordId)).size} Karten · {round.length}{" "}
-              Abfragen
-              <br />
-              <Typography variant="caption" component="span">
-                {new Set(available.map((c) => c.wordId)).size} Karten passen zu
-                deiner Auswahl.
-              </Typography>
-            </Typography>
-            <Button
-              variant="contained"
-              disabled={!round.length}
-              onClick={() => void run(() => db.startSession(options, mode))}
+            <MoreOptions
+              label={
+                activeFilters
+                  ? "Filter · " + activeFilters + " aktiv"
+                  : "Filter"
+              }
+              icon={<Tune />}
             >
-              Lernrunde starten
-            </Button>
+              <Stack gap={2}>
+                <Box className="grid">
+                  <TextField
+                    select
+                    label="Kapitel"
+                    value={options.chapter ?? ""}
+                    onChange={(e) =>
+                      setOptions({
+                        ...options,
+                        chapter: e.target.value || undefined,
+                      })
+                    }
+                  >
+                    <MenuItem value="">Alle Kapitel</MenuItem>
+                    {chapters.map((c) => (
+                      <MenuItem key={c} value={c}>
+                        {c}
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                  <TextField
+                    select
+                    label="Tag"
+                    value={options.tag ?? ""}
+                    onChange={(e) =>
+                      setOptions({
+                        ...options,
+                        tag: e.target.value || undefined,
+                      })
+                    }
+                  >
+                    <MenuItem value="">Alle Tags</MenuItem>
+                    {tags.map((t) => (
+                      <MenuItem key={t} value={t}>
+                        {t}
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                </Box>
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      icon={<StarOutline />}
+                      checkedIcon={<Star />}
+                      checked={options.favoritesOnly}
+                      onChange={(e) =>
+                        setOptions({
+                          ...options,
+                          favoritesOnly: e.target.checked,
+                        })
+                      }
+                    />
+                  }
+                  label="Nur Favoriten"
+                />
+                {groups.some(Boolean) ? (
+                  <Box>
+                    <Typography variant="subtitle2">Importgruppen</Typography>
+                    <Stack>
+                      {groups.map((group, i) => (
+                        <FormControlLabel
+                          key={group ?? "manual"}
+                          control={
+                            <Checkbox
+                              checked={
+                                options.scanGroupIds === undefined ||
+                                options.scanGroupIds.includes(group)
+                              }
+                              onChange={(e) => {
+                                const current = options.scanGroupIds ?? groups;
+                                setOptions({
+                                  ...options,
+                                  scanGroupIds: e.target.checked
+                                    ? [...current, group]
+                                    : current.filter((g) => g !== group),
+                                });
+                              }}
+                            />
+                          }
+                          label={
+                            (group ? "Import " + (i + 1) : "Manuell") +
+                            " · " +
+                            words.filter((w) => w.scanGroupId === group)
+                              .length +
+                            " Karten"
+                          }
+                        />
+                      ))}
+                    </Stack>
+                  </Box>
+                ) : null}
+                {activeFilters ? (
+                  <Button
+                    onClick={() =>
+                      setOptions({
+                        ...options,
+                        chapter: undefined,
+                        tag: undefined,
+                        favoritesOnly: false,
+                        scanGroupIds: undefined,
+                      })
+                    }
+                  >
+                    Filter zurücksetzen
+                  </Button>
+                ) : null}
+              </Stack>
+            </MoreOptions>
+            <ChoiceGroup label="Karten pro Runde" compact>
+              {[5, 10, 20, 40, 0].map((limit) => (
+                <Button
+                  key={limit}
+                  variant={options.limit === limit ? "contained" : "outlined"}
+                  aria-pressed={options.limit === limit}
+                  onClick={() => setOptions({ ...options, limit })}
+                >
+                  {limit || "Alle"}
+                </Button>
+              ))}
+            </ChoiceGroup>
+            <ChoiceGroup label="Lernmodus">
+              <ChoiceTile
+                label="Karteikarten"
+                icon={<StyleOutlined />}
+                selected={mode === "CARDS"}
+                onClick={() => setMode("CARDS")}
+              />
+              <ChoiceTile
+                label="Eingeben"
+                icon={<KeyboardOutlined />}
+                selected={mode === "INPUT"}
+                onClick={() => setMode("INPUT")}
+              />
+            </ChoiceGroup>
+            <Stack
+              direction="row"
+              justifyContent="space-between"
+              alignItems="center"
+              flexWrap="wrap"
+              gap={2}
+            >
+              <Typography color="text.secondary">
+                {new Set(round.map((c) => c.wordId)).size} Karten ·{" "}
+                {round.length} Abfragen
+              </Typography>
+              <Button
+                startIcon={<PlayArrow />}
+                variant="contained"
+                disabled={busy || !round.length}
+                onClick={() => void run(() => db.startSession(options, mode))}
+              >
+                Lernrunde starten
+              </Button>
+            </Stack>
+            {!round.length && data.words.length ? (
+              <Alert severity="info">
+                Keine passenden Karten. Wähle eine andere Liste, „Alle“ oder
+                setze die Filter zurück.
+              </Alert>
+            ) : null}
           </Stack>
-        </Stack>
-      </Card>
+        </Card>
+      ) : null}
     </>
   );
 }
+
 function Study({ session }: { session: Session }) {
   const card = session.queue[0];
   return card ? (
@@ -399,7 +489,11 @@ function StudyCard({ session }: { session: Session }) {
           {session.completed} von {session.total} Abfragen
         </Typography>
         <Typography color="text.secondary">
-          {card.direction === 0 ? "Vorwärts" : "Umgekehrt"}
+          <DirectionGraphic
+            source={deck.language || undefined}
+            target={deck.targetLanguage || undefined}
+            reverse={card.direction === 1}
+          />
         </Typography>
       </Stack>
       {cardsMode ? (
@@ -590,7 +684,7 @@ function StudyCard({ session }: { session: Session }) {
                 {
                   rating: 4,
                   label: "Leicht",
-                  icon: <AutoAwesomeOutlined />,
+                  icon: <SentimentVerySatisfiedOutlined />,
                   color: "success",
                 },
               ] as const
@@ -654,7 +748,7 @@ function StudyCard({ session }: { session: Session }) {
   );
 }
 function Summary({ session }: { session: Session }) {
-  const { run, data } = useApp(),
+  const { run, data, busy } = useApp(),
     first = session.results.filter(
       (attempt, index, all) =>
         all.findIndex((a) => a.card.key === attempt.card.key) === index,
@@ -671,21 +765,15 @@ function Summary({ session }: { session: Session }) {
     );
   return (
     <>
-      <PageTitle
-        eyebrow="Ein Schritt weiter"
-        title="Gut, dass du gelernt hast."
-      />
+      <PageTitle title="Runde beendet" />
       <Box className="hero">
         <Typography variant="h3">{words.size} Karten geübt.</Typography>
-        <Typography sx={{ mt: 2, opacity: 0.75 }}>
-          Jede Wiederholung hilft deinem Wissen, zu bleiben.
-        </Typography>
       </Box>
       <Box className="three-grid" sx={{ mt: 2 }}>
         {[
-          [session.completed, "Abfragen geschafft"],
+          [session.completed, "Abfragen"],
           [session.results.length - first.length, "Wiederholungen"],
-          [minutes + " min", "Zeit für dich"],
+          [minutes + " min", "Dauer"],
         ].map(([n, l]) => (
           <Card className="stat" variant="outlined" key={l}>
             <Typography className="stat-number">{n}</Typography>
@@ -719,6 +807,7 @@ function Summary({ session }: { session: Session }) {
       </Stack>
       <Button
         variant="contained"
+        disabled={busy}
         onClick={() => void run(() => db.meta.delete("session"))}
       >
         Runde abschließen
