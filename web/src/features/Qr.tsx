@@ -12,6 +12,11 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import PhotoCameraOutlined from "@mui/icons-material/PhotoCameraOutlined";
+import ImageOutlined from "@mui/icons-material/ImageOutlined";
+import ContentPasteOutlined from "@mui/icons-material/ContentPasteOutlined";
+import RestartAlt from "@mui/icons-material/RestartAlt";
+import { MoreOptions } from "./Visuals";
 import type { IScannerControls } from "@zxing/browser";
 import { useApp } from "../app/context";
 import type { SharedDeck } from "../domain/models";
@@ -206,14 +211,18 @@ function QrContent({
   return (
     <Stack gap={2}>
       <Typography>
-        {received} von {expected || "…"} Codes empfangen. Fehlende Codes können
-        in beliebiger Reihenfolge ergänzt werden.
+        {expected ? received + " von " + expected : received} Codes empfangen
       </Typography>
       <LinearProgress
         variant="determinate"
         value={expected ? (100 * received) / expected : 0}
       />
-      <Button disabled={!restored} onClick={() => setCamera(!camera)}>
+      <Button
+        startIcon={<PhotoCameraOutlined />}
+        variant="contained"
+        disabled={!restored}
+        onClick={() => setCamera(!camera)}
+      >
         {camera ? "Kamera schließen" : "QR-Kamera öffnen"}
       </Button>
       {camera ? (
@@ -226,7 +235,11 @@ function QrContent({
           sx={{ width: "100%", borderRadius: 3 }}
         />
       ) : null}
-      <Button component="label">
+      <Button
+        component="label"
+        startIcon={<ImageOutlined />}
+        variant="outlined"
+      >
         QR-Bild öffnen
         <input
           hidden
@@ -250,19 +263,23 @@ function QrContent({
           }}
         />
       </Button>
-      <TextField
-        label="QR-Inhalt einfügen"
-        value={raw}
-        onChange={(e) => setRaw(e.target.value)}
-        multiline
-      />
+      <MoreOptions label="QR-Inhalt einfügen" icon={<ContentPasteOutlined />}>
+        <TextField
+          label="QR-Inhalt einfügen"
+          value={raw}
+          onChange={(e) => setRaw(e.target.value)}
+          multiline
+        />
+        <Button
+          disabled={!raw || !restored}
+          onClick={() => void accept(raw.trim())}
+        >
+          Code übernehmen
+        </Button>
+      </MoreOptions>
       <Button
-        disabled={!raw || !restored}
-        onClick={() => void accept(raw.trim())}
-      >
-        Code übernehmen
-      </Button>
-      <Button
+        startIcon={<RestartAlt />}
+        disabled={!received}
         color="error"
         onClick={() => {
           collector.current = new QrCollector();
