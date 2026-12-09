@@ -2,141 +2,117 @@
 
 # VocabScan
 
-**Vokabelliste fotografieren. Wörter prüfen. Loslernen.**
+**Vokabeln und Lernkarten auf deinem Android-Handy.**
 
-Arbeitsblätter in Lernkarten verwandeln und Vokabeln gezielt wiederholen – auf deinem Android-Gerät, ohne Konto.
+Vom Arbeitsblatt, Foto oder PDF direkt in deine Lernliste.
+Wörter prüfen, Karten umdrehen oder Antworten eintippen – auch offline.
 
 [![APK herunterladen](https://img.shields.io/badge/APK_herunterladen-2563eb?style=for-the-badge&logo=android&logoColor=white)](https://github.com/KingMezzo/vocabScan/releases/latest/download/vocabscan.apk)
-
 [![Aktuelle Version](https://img.shields.io/github/v/release/KingMezzo/vocabScan?label=Version&color=2563eb)](https://github.com/KingMezzo/vocabScan/releases/latest)
 [![Downloads gesamt](https://img.shields.io/github/downloads/KingMezzo/vocabScan/total?label=Downloads%20gesamt&color=2563eb)](https://github.com/KingMezzo/vocabScan/releases)
 [![Downloads der aktuellen Version](https://img.shields.io/github/downloads/KingMezzo/vocabScan/latest/total?label=Downloads%20aktuelle%20Version&color=2563eb)](https://github.com/KingMezzo/vocabScan/releases/latest)
 
-Android 8.0+ · Deutsch, Englisch, Französisch & Latein · Hell- und Dunkelmodus
+**Kostenlos · Ohne Konto · Android 8.0+**
 
-[Installation](#installation) · [Screenshots](#screenshots) · [Alle Funktionen](#funktionen)
+[📲 Installation](#-so-startest-du) · [📸 Einblicke](#-ein-blick-in-die-app) · [🌐 Webapp öffnen](https://kingmezzo.github.io/vocabScan/)
+
+<img src="docs/readme/vocabscan-mockups.png" alt="Illustrative VocabScan-Mockups: Foto- und PDF-Import, eine französische Lernkarte und die Auswahl einer Lernrunde" width="100%">
+
+<sub>Illustrative Mockups mit Beispieldaten. Originalansichten findest du weiter unten.</sub>
 
 </div>
 
-## Das Wichtigste
+## 📥 Deine Materialien rein, deine Karten raus
 
-- **Weniger abtippen:** Gedruckte Vokabellisten scannen oder als Bild importieren. Erkannte Wortpaare vor dem Speichern korrigieren.
-- **Passend wiederholen:** Die App plant Wiederholungen nach deiner Bewertung – für jede Lernrichtung getrennt.
-- **So lernen, wie es dir hilft:** Antworten eintippen oder Lernkarten umdrehen. Auch Begriffe und Erklärungen für andere Fächer sind möglich.
-- **Listen weitergeben:** Per QR-Code oder CSV teilen; mit einer ZIP-Sicherung auch Lernstände und Scanbilder mitnehmen.
-- **Ohne Konto lernen:** Deine Lerndaten bleiben auf dem Gerät. Texterkennung und Lernen funktionieren lokal.
+| 📷 Foto & Bild | 📄 PDF | 💬 Dein KI-Chat |
+| :--- | :--- | :--- |
+| Vokabellisten fotografieren oder ein Bild auswählen. | Vokabeln aus PDFs übernehmen – auch aus mehreren Seiten. | Eine passende Anleitung kopieren und die Antwort als Karten importieren. |
 
-## Screenshots
+**Vor dem Speichern hast du das letzte Wort:** Erkannte Wörter und Zuordnungen prüfen, korrigieren und dann in die Liste übernehmen. Identische Wortpaare werden beim KI-Import übersprungen.
+
+Du kannst Karten auch selbst schreiben oder eine vorhandene Liste per **QR-Code, CSV oder JSON** übernehmen.
+
+## 🃏 So übst du
+
+- **Umdrehen oder eintippen:** Karteikarten nutzen oder deine Antwort direkt prüfen lassen.
+- **🇫🇷 ↔ 🇩🇪 Beide Richtungen:** Vorwärts, rückwärts oder gemischt lernen. Jede Richtung hat ihren eigenen Lernstand.
+- **🎯 Selbst auswählen:** Fällige, neue oder noch unsichere Karten üben. Listen, Scans, Kapitel, Tags und Favoriten helfen beim Eingrenzen.
+- **📅 Wiederholen:** Deine Bewertungen bestimmen, wann eine Karte wieder dran ist. Tagesziel, Lernkalender und Statistik zeigen, was du geübt hast.
+- **🔊 Anhören:** Wörter mit einer passenden installierten Android-Stimme vorlesen lassen.
+
+**Deutsch, Englisch, Französisch und Latein** lassen sich frei kombinieren. Für Geschichte, Bio oder andere Fächer gibt es eigene Lernkarten mit Begriff und Erklärung. Notizen und zusätzliche richtige Antworten passen ebenfalls dazu.
+
+## ✨ Neu in 1.3.0
+
+📄 **Mehrseitige PDFs scannen** · 🗂️ **Scangruppen auf- und zuklappen** · 🎛️ **Übersichtlichere Lernrunden** · 💬 **Kürzerer Weg zum KI-Import**
+
+## 📸 Ein Blick in die App
 
 <table>
   <tr>
-    <th width="25%">Liste anlegen</th>
-    <th width="25%">Importieren</th>
-    <th width="25%">Lernrunde starten</th>
-    <th width="25%">Karten üben</th>
+    <td align="center" width="33%"><strong>🇫🇷 Sprachen wählen</strong></td>
+    <td align="center" width="33%"><strong>☀️ Hell lernen</strong></td>
+    <td align="center" width="33%"><strong>🌙 Karten umdrehen</strong></td>
   </tr>
   <tr>
-    <td align="center"><a href="docs/screenshots/sprachliste-dunkel.png"><img src="docs/screenshots/sprachliste-dunkel.png" alt="Sprachen für eine neue Liste auswählen, im Dunkelmodus" width="210"></a></td>
-    <td align="center"><a href="docs/screenshots/importieren-hell.png"><img src="docs/screenshots/importieren-hell.png" alt="Auswahl der Importmöglichkeiten im Hellmodus" width="210"></a></td>
-    <td align="center"><a href="docs/screenshots/lernen-hell.png"><img src="docs/screenshots/lernen-hell.png" alt="Startansicht für Lernrunden im Hellmodus" width="210"></a></td>
-    <td align="center"><a href="docs/screenshots/lernkarte-dunkel.png"><img src="docs/screenshots/lernkarte-dunkel.png" alt="Lernkarte im Dunkelmodus" width="210"></a></td>
+    <td align="center"><a href="docs/screenshots/sprachliste-dunkel.png"><img src="docs/screenshots/sprachliste-dunkel.png" alt="Originalansicht: Sprachliste mit Deutsch und Französisch anlegen" width="230"></a></td>
+    <td align="center"><a href="docs/screenshots/lernen-hell.png"><img src="docs/screenshots/lernen-hell.png" alt="Originalansicht: Lernstart und Tagesziel im Hellmodus" width="230"></a></td>
+    <td align="center"><a href="docs/screenshots/lernkarte-dunkel.png"><img src="docs/screenshots/lernkarte-dunkel.png" alt="Originalansicht: Lernkarte im Dunkelmodus" width="230"></a></td>
   </tr>
 </table>
 
-<p align="center"><sub>Zum Vergrößern anklicken. Alle Inhalte sind Beispieldaten.</sub></p>
+<p align="center"><sub>Zum Vergrößern antippen. Die Screenshots zeigen Beispieldaten; einzelne Ansichten können je nach Version abweichen.</sub></p>
 
-## Installation
+## 📲 So startest du
 
-1. **[Aktuelle APK herunterladen](https://github.com/KingMezzo/vocabScan/releases/latest/download/vocabscan.apk)** – benötigt Android 8.0 oder neuer.
-2. Die heruntergeladene Datei öffnen und Android bei Nachfrage die Installation aus dieser Quelle erlauben.
-3. VocabScan installieren, eine Liste anlegen und Wörter scannen oder selbst eintragen.
+1. **[APK herunterladen](https://github.com/KingMezzo/vocabScan/releases/latest/download/vocabscan.apk)** und die Datei auf deinem Android-Gerät öffnen.
+2. Falls Android nachfragt, die Installation aus dieser Quelle erlauben und VocabScan installieren.
+3. Eine Liste anlegen, Materialien importieren und die erste Runde starten.
 
-**Updates:** In den Einstellungen kannst du nach neuen Versionen suchen und die automatische Updateprüfung ein- oder ausschalten. Alternativ die neueste APK über die vorhandene App installieren; deine Daten bleiben dabei erhalten.
+Updates findest du in den **Einstellungen** oder über den Download oben. Installiere die neue Version über die vorhandene App, damit deine Daten erhalten bleiben.
 
-<sub>Die Downloadzahlen oben werden von Shields.io aus den GitHub-Releases geladen. Sie zählen Downloads von Release-Dateien, keine installierten Apps. Die Anzeige kann durch Zwischenspeicherung verzögert sein.</sub>
+## 🗂️ Sortieren, teilen, mitnehmen
 
-## Funktionen
+Ordner halten deine Listen zusammen. Mit Kapiteln, Tags und ⭐ Favoriten findest du die passenden Karten wieder. Listen, die du gerade nicht brauchst, kommen ins Archiv.
 
-### Scannen & Erfassen
+| Du möchtest … | Nimm … |
+| :--- | :--- |
+| Eine Liste direkt mit jemandem teilen | **QR-Code** – große Listen werden auf mehrere Codes verteilt. |
+| Karten als Datei weitergeben | **CSV** – ohne Lernstände und Scanbilder. |
+| Eine fertige KI-Antwort übernehmen | **JSON** – einfügen, Datei öffnen oder über Android mit VocabScan teilen. |
+| Alles sichern oder auf ein anderes Gerät umziehen | **ZIP** – mit Listen, Lernständen, Bewertungen und Originalbildern. |
 
-- Arbeitsblätter fotografieren oder vorhandene Bilder importieren.
-- Zwei Spalten automatisch als Wortpaare erkennen lassen.
-- Erkannte Wörter und Zuordnungen vor dem Speichern prüfen und korrigieren.
-- Originalseiten in der Liste behalten und später nachsehen.
-- Vokabeln und eigene Lernkarten auch von Hand anlegen und bearbeiten.
-
-Am besten klappt die Erkennung mit **gedruckten Zwei-Spalten-Tabellen**. Handschrift braucht mehr Nacharbeit.
-
-### Mit KI importieren
-
-1. In der Bibliothek **Liste importieren → Lernmaterialien importieren** öffnen. Über **Vokabeln Importieren** bzw. **Lernkarten Importieren** heißt der Einstieg passend **Vokabeln aus Materialien** oder **Lernkarten aus Materialien**.
-2. Die Grafik zeigt den Ablauf: Materialien im KI-Chat → Prompt hier kopieren → KI-Antwort hier einfügen. Kurz auswählen, ob die Materialien schon im Chat liegen.
-3. Kartenart und Sprachen wählen. Für Lernkarten lassen sich die ungefähre Anzahl (4–60, nur ein Richtwert) und Stichpunkte, kurze oder detaillierte Sätze einstellen. **Prompt kopieren** antippen. Die App wechselt fließend zur Antwort-Eingabe.
-4. Die Anweisung im KI-Chat einfügen. Falls die Materialien dort fehlen, Dateien oder Bilder manuell an dieselbe Nachricht anhängen oder den Lerntext darunter einfügen.
-5. Im JSON-Codefenster der KI **Kopieren** wählen, zur App zurückkehren und **Antwort aus Zwischenablage einfügen** wählen.
-6. Vorschau prüfen und **Vokabeln importieren** bzw. **Lernkarten importieren** antippen. Identische Paare werden übersprungen.
-
-Bereits vorhandene Antworten lassen sich direkt einfügen, als JSON-Datei öffnen oder über Android mit VocabScan teilen. Pro Import sind bis zu 300 Karten und 1 MB möglich.
-
-Die App ruft selbst keine KI auf und benötigt dafür keinen API-Schlüssel. [JSON-Format und Beispiele](docs/json-import.md).
-
-### Lernen & Wiederholen
-
-- Antworten eintippen oder Karten umdrehen und selbst bewerten.
-- Vorwärts, rückwärts oder in gemischter Richtung üben.
-- Wiederholungsabstände nach deiner Bewertung planen lassen; der Lernstand wird pro Richtung geführt.
-- Runden mit fälligen Karten, neuen Wörtern oder Favoriten zusammenstellen.
-- Nach Liste, Kapitel oder Tag auswählen, was du üben möchtest.
-- Tagesziel setzen, Statistik und Lernkalender ansehen, tägliche Erinnerung einstellen.
-
-### Sprachen & Eigene Inhalte
-
-- Deutsch, Englisch, Französisch und Latein auf beiden Seiten einer Liste frei kombinieren.
-- Dieselbe Sprache auf beiden Seiten nutzen, etwa für Synonyme oder Begriffserklärungen.
-- Allgemeine Lernkarten für beliebige Themen anlegen.
-- Notizen und zusätzliche erlaubte Antworten pro Vokabel hinterlegen.
-- Kleine Tippfehler bei der Antwortprüfung tolerieren lassen.
-- Wörter über die Android-Sprachausgabe anhören, sofern eine passende Stimme installiert ist.
-
-### Listen organisieren
-
-- Listen in Ordnern ablegen und mit Kapiteln und Tags gliedern.
-- Wichtige Wörter als Favoriten markieren.
-- Nicht mehr benötigte Listen archivieren.
-- In der Bibliothek suchen.
-
-### Teilen & Sichern
-
-| Format | Wofür? | Enthalten |
-| --- | --- | --- |
-| **QR-Code** | Eine Liste direkt weitergeben; große Listen über mehrere Codes | Liste ohne Lernverlauf |
-| **JSON-Import** | KI-Ergebnisse, Text oder JSON-Dateien importieren | Karten, Sprachen und optionale Notizen, ohne Lernstände und Bilder |
-| **CSV** | Listen als Datei importieren, exportieren oder teilen | Karten und Notizen, ohne Lernstände und Bilder |
-| **ZIP** | Vollständige Sicherung oder Umzug auf ein anderes Gerät | Listen, Lernstände, Bewertungen und Scanbilder |
-
-**Vor dem Deinstallieren als ZIP sichern:** Beim Deinstallieren werden die lokalen Daten gelöscht. Eine Wiederherstellung ersetzt den aktuellen Datenbestand; ZIP-Sicherungen sind unverschlüsselt.
+**Vor dem Deinstallieren eine ZIP-Sicherung speichern.** Beim Deinstallieren gehen die lokalen Daten verloren. Eine Wiederherstellung ersetzt den aktuellen Bestand; ZIP-Dateien sind unverschlüsselt.
 
 <details>
-<summary>Datenschutz & technische Hinweise</summary>
+<summary><strong>💬 Wie funktioniert der KI-Import?</strong></summary>
 
-- Kein Konto nötig; Lerndaten werden lokal gespeichert.
-- Die Texterkennung läuft auf dem Gerät. Zum Lernen ist keine dauerhafte Internetverbindung nötig.
-- Dokumenten- und QR-Scanner benötigen Google Play-Dienste. Für zusätzliche Scanner-Komponenten kann ein Download nötig sein.
-- Verfügbare Sprachen und Stimmen der Aussprache hängen von der installierten Android-Sprachausgabe ab.
-- Die Updateprüfung und der Download neuer Versionen benötigen Internet. Die automatische Prüfung lässt sich in den Einstellungen ausschalten.
+Materialien in deinem KI-Chat öffnen → Anleitung in VocabScan kopieren → im Chat einfügen → Antwort zurück nach VocabScan kopieren → Karten prüfen und importieren.
+
+VocabScan stellt selbst keine KI-Anfragen. Du wählst deinen Chat und entscheidest, welche Materialien du dort teilst. Für Lernkarten kannst du auch Anzahl und Antwortlänge vorgeben.
+
+[Mehr zum unterstützten Dateiformat](docs/json-import.md)
 
 </details>
 
 <details>
-<summary>Fehler melden & Wünsche vorschlagen</summary>
+<summary><strong>🔒 Was bleibt auf meinem Gerät?</strong></summary>
 
-[Issue erstellen](https://github.com/KingMezzo/vocabScan/issues) und kurz beschreiben, was passiert ist oder welche Funktion fehlt. Bei Fehlern helfen die Android-Version und die Schritte zum Nachstellen. Bei Scanner-Problemen kannst du einen anonymisierten Ausschnitt des Arbeitsblatts anhängen.
+Deine Karten und Lernstände werden lokal gespeichert. Texterkennung und Lernen laufen auf dem Gerät. Für Dokumenten- und QR-Scanner werden Google Play-Dienste benötigt; beim ersten Einsatz können zusätzliche Komponenten geladen werden.
+
+Die Updateprüfung braucht Internet und lässt sich ausschalten. Wenn du einen externen KI-Chat nutzt, gelten dort dessen Datenschutzbedingungen.
 
 </details>
 
 <details>
-<summary>Für Entwickler</summary>
+<summary><strong>📷 Tipps für lesbare Scans</strong></summary>
 
-Kotlin, Jetpack Compose und Material 3. Die bestehenden Workflows für [CI](.github/workflows/ci.yml) und [Release-Builds](.github/workflows/release.yml) liegen im Repository. Releases werden in GitHub Actions signiert; **VocabScan DEV** lässt sich parallel zur Release-App installieren.
+Gedruckte Zwei-Spalten-Tabellen, gutes Licht und ein gerades Foto liefern die besten Ergebnisse. Prüfe die Wortpaare vor dem Speichern. Bei Handschrift ist meist mehr Nacharbeit nötig. Die Originalseiten bleiben zum Nachsehen in deiner Liste.
 
 </details>
+
+## 🛠️ Etwas fehlt oder klappt nicht?
+
+[Fehler melden oder eine Idee vorschlagen](https://github.com/KingMezzo/vocabScan/issues). Schreib kurz dazu, was passiert ist und welches Android-Gerät du nutzt. Bei Scanproblemen hilft ein Ausschnitt ohne persönliche Daten.
+
+<sub>Die shields.io-Anzeigen oben zählen Downloads der Release-Dateien, keine installierten Apps. Die Zahlen können etwas verzögert erscheinen.</sub>
